@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.18.0">
+<meta name="alhuda-app" content="2.18.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -862,6 +862,110 @@ html.desk[data-gaya=ios] .app.shell .nav button .pill{color:var(--pri)}
 html.desk[data-gaya=ios] .app.shell .nav button.on{background:var(--pri);color:#fff}
 html.desk[data-gaya=ios] .app.shell .nav button.on .pill{color:#fff}
 html.desk[data-gaya=ios] .app.shell .nav button.on svg.i{fill:none}
+
+/* =====================================================================
+ *  v2.18.1 — iOS ELEGAN: hero bergradasi lembut, ikon bergradasi khas iOS,
+ *  widget ringkasan, kartu melayang halus, tipografi lebih rapi.
+ * ===================================================================== */
+[data-gaya=ios]{--iosshadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -14px rgba(16,24,40,.18);--g1:linear-gradient(180deg,#4aa8ff,#0a6cff);--g2:linear-gradient(180deg,#62e283,#1fb04a);--g3:linear-gradient(180deg,#ffbb4d,#ff8400);--g4:linear-gradient(180deg,#d68cff,#a33ee0);--g5:linear-gradient(180deg,#ff7593,#ff2d55);--g6:linear-gradient(180deg,#72ddff,#1ea7e6);--g7:linear-gradient(180deg,#8f8dff,#524ed8);--g8:linear-gradient(180deg,#b9b9bf,#86868c)}
+[data-gaya=ios][data-theme=gelap]{--iosshadow:none}
+[data-gaya=ios] .view{padding-left:16px;padding-right:16px}
+/* judul */
+[data-gaya=ios] .top .tt:first-child .t1{font-size:24px;font-weight:800;letter-spacing:-.6px}
+[data-gaya=ios] .top .tt:first-child .t2{font-weight:500;letter-spacing:.2px;opacity:.55}
+[data-gaya=ios] .sec{margin:26px 4px 10px}
+[data-gaya=ios] .sec h3{font-size:20px;font-weight:700;text-transform:none;color:var(--text);letter-spacing:-.45px}
+[data-gaya=ios] .sheet .sec h3{font-size:17px}
+[data-gaya=ios] .sec .link{font-size:15px}
+/* kartu melayang halus */
+[data-gaya=ios] .card,[data-gaya=ios] .stat,[data-gaya=ios] .notif-btn,[data-gaya=ios] .kas,[data-gaya=ios] .svc .s{box-shadow:var(--iosshadow)}
+[data-gaya=ios][data-theme=gelap] .card,[data-gaya=ios][data-theme=gelap] .stat,[data-gaya=ios][data-theme=gelap] .notif-btn,[data-gaya=ios][data-theme=gelap] .kas,[data-gaya=ios][data-theme=gelap] .svc .s{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.06)}
+[data-gaya=ios] .card{border-radius:14px}
+[data-gaya=ios] .sheet .card{box-shadow:none}
+
+/* ---- Hero sambutan ---- */
+[data-gaya=ios] .banner{border-radius:24px;padding:20px 18px 18px;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 42%),radial-gradient(90% 120% at 0% 110%,rgba(94,92,230,.75) 0%,rgba(94,92,230,0) 62%),linear-gradient(135deg,#0646c9 0%,#0a7aff 58%,#43a1ff 100%);
+  box-shadow:0 18px 36px -18px rgba(10,104,255,.7),inset 0 0 0 .5px rgba(255,255,255,.25)}
+[data-gaya=ios][data-theme=gelap] .banner{background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 42%),radial-gradient(90% 120% at 0% 110%,rgba(94,92,230,.6) 0%,rgba(94,92,230,0) 62%),linear-gradient(135deg,#0a1f55 0%,#0b47b8 60%,#2c6cff 100%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
+[data-gaya=ios] .banner:after{width:180px;height:180px;right:-60px;top:-70px;background:transparent;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 26px rgba(255,255,255,.05)}
+[data-gaya=ios] .banner .hi{font-size:13px;font-weight:500;opacity:.8}
+[data-gaya=ios] .banner .nm{font-size:22px;font-weight:700;letter-spacing:-.5px}
+[data-gaya=ios] .banner .un{opacity:.7}
+[data-gaya=ios] .banner .av{box-shadow:0 0 0 2.5px rgba(255,255,255,.6);background:rgba(255,255,255,.22)}
+[data-gaya=ios] .banner .tag{background:rgba(255,255,255,.16);border:.5px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:600;padding:5px 11px}
+[data-gaya=ios] .banner .dt{margin-top:14px;padding-top:12px;border-top:.5px solid rgba(255,255,255,.25);opacity:.85;font-weight:500}
+
+/* ---- Ikon bergradasi khas iOS ---- */
+[data-gaya=ios] .quick .qa .ic{width:58px;height:58px;border-radius:15px;box-shadow:0 6px 14px -6px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.25)}
+[data-gaya=ios] .quick .qa .ic svg.i{width:27px;height:27px;stroke-width:1.9}
+[data-gaya=ios] .quick{gap:4px;margin-top:16px}
+[data-gaya=ios] .qa{font-size:11.5px;font-weight:500;gap:7px;letter-spacing:-.1px}
+[data-gaya=ios] .quick .qa:nth-child(8n+1) .ic,[data-gaya=ios] .menu .it:nth-child(8n+1) .ic,[data-gaya=ios] .grid2 .stat:nth-child(4n+1) .ic{background:var(--g1)}
+[data-gaya=ios] .quick .qa:nth-child(8n+2) .ic,[data-gaya=ios] .menu .it:nth-child(8n+2) .ic,[data-gaya=ios] .grid2 .stat:nth-child(4n+3) .ic{background:var(--g2)}
+[data-gaya=ios] .quick .qa:nth-child(8n+3) .ic,[data-gaya=ios] .menu .it:nth-child(8n+3) .ic,[data-gaya=ios] .grid2 .stat:nth-child(4n+4) .ic{background:var(--g3)}
+[data-gaya=ios] .quick .qa:nth-child(8n+4) .ic,[data-gaya=ios] .menu .it:nth-child(8n+4) .ic{background:var(--g4)}
+[data-gaya=ios] .quick .qa:nth-child(8n+5) .ic,[data-gaya=ios] .menu .it:nth-child(8n+5) .ic{background:var(--g5)}
+[data-gaya=ios] .quick .qa:nth-child(8n+6) .ic,[data-gaya=ios] .menu .it:nth-child(8n+6) .ic{background:var(--g6)}
+[data-gaya=ios] .quick .qa:nth-child(8n+7) .ic,[data-gaya=ios] .menu .it:nth-child(8n+7) .ic,[data-gaya=ios] .grid2 .stat:nth-child(4n+2) .ic{background:var(--g7)}
+[data-gaya=ios] .quick .qa:nth-child(8n+8) .ic,[data-gaya=ios] .menu .it:nth-child(8n+8) .ic{background:var(--g8)}
+[data-gaya=ios] .menu .it .ic{width:31px;height:31px;border-radius:8px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+[data-gaya=ios] .notif-btn .ic{background:var(--g3)}[data-gaya=ios] .notif-btn.adm .ic{background:var(--g4)}[data-gaya=ios] .notif-btn.vf .ic{background:var(--g1)}
+[data-gaya=ios] .pic{background:var(--g1)}
+[data-gaya=ios] .pic.j-topup,[data-gaya=ios] .pic.j-iuran,[data-gaya=ios] .pic.j-tahunan{background:var(--g3)}[data-gaya=ios] .pic.j-pelanggaran{background:var(--g5)}
+[data-gaya=ios] .pic.j-izin_pulang,[data-gaya=ios] .pic.j-izin_keluar,[data-gaya=ios] .pic.j-kembali{background:var(--g6)}[data-gaya=ios] .pic.j-nilai,[data-gaya=ios] .pic.j-pengganti{background:var(--g4)}
+[data-gaya=ios] .ujic{background:var(--g7)}
+[data-gaya=ios] .notif-btn .ic,[data-gaya=ios] .pic,[data-gaya=ios] .ujic{border-radius:10px}
+
+/* ---- Widget ringkasan ---- */
+[data-gaya=ios] .grid2{gap:12px}
+[data-gaya=ios] .stat{flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;padding:14px 14px 13px;border-radius:18px;min-height:92px}
+[data-gaya=ios] .stat .ic{width:30px;height:30px;border-radius:9px}[data-gaya=ios] .stat .ic svg.i{width:17px;height:17px}
+[data-gaya=ios] .stat .v{font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1}
+[data-gaya=ios] .stat .l{font-size:12.5px;font-weight:500;margin-top:6px}
+
+/* ---- Keuangan ---- */
+[data-gaya=ios] .kas{background:var(--card);border:0;border-radius:18px;color:var(--text);padding:16px}
+[data-gaya=ios] .kas .ic{background:var(--g2)!important;color:#fff;border-radius:12px!important;box-shadow:0 6px 14px -6px rgba(31,176,74,.6)}
+[data-gaya=ios] .kas .small.b{color:var(--sub);font-weight:500}
+[data-gaya=ios] .kas .v{font-size:26px;font-weight:700;letter-spacing:-.8px}
+[data-gaya=ios] .svc{gap:10px;margin-top:12px}
+[data-gaya=ios] .svc .s{background:var(--card)!important;border-radius:16px;padding:13px 12px;position:relative;overflow:hidden}
+[data-gaya=ios] .svc .s::before{content:"";position:absolute;left:12px;top:13px;width:8px;height:8px;border-radius:50%}
+[data-gaya=ios] .svc .s .l{color:var(--sub);opacity:1;font-weight:500;padding-left:14px;font-size:11.5px}
+[data-gaya=ios] .svc .s .v{font-size:14px;font-weight:700;letter-spacing:-.2px}
+[data-gaya=ios] .svc .p1::before{background:#34c759}[data-gaya=ios] .svc .p1 .v{color:#248a3d}
+[data-gaya=ios] .svc .p2::before{background:#007aff}[data-gaya=ios] .svc .p2 .v{color:#0062cc}
+[data-gaya=ios] .svc .p3::before{background:#ff2d55}[data-gaya=ios] .svc .p3 .v{color:#d70040}
+[data-gaya=ios][data-theme=gelap] .svc .p1 .v{color:#30d158}[data-gaya=ios][data-theme=gelap] .svc .p2 .v{color:#64b5ff}[data-gaya=ios][data-theme=gelap] .svc .p3 .v{color:#ff6482}
+
+/* ---- Pemberitahuan & pengumuman ---- */
+[data-gaya=ios] .notif-btn{border-radius:16px;margin-top:14px}
+[data-gaya=ios] .notif-btn>svg.i:last-child{color:#c4c4c7}
+[data-gaya=ios] .ann{border-radius:16px}
+
+/* ---- Tombol utama lebih berkelas ---- */
+[data-gaya=ios] .btn:not(.sec):not(.red):not(.sm){box-shadow:0 8px 18px -10px rgba(0,122,255,.75)}
+[data-gaya=ios] .btn.full{min-height:50px}
+
+/* ---- Tab bar & bilah atas berkaca ---- */
+[data-gaya=ios] .nav{border-top:.5px solid var(--iossep)}
+[data-gaya=ios] .nav button{font-size:10.5px}
+
+/* ---- Halaman login (HP): terpusat, lembut, bersih ---- */
+html[data-gaya=ios]:not(.desk) .login{background:radial-gradient(130% 55% at 50% 0%,rgba(10,132,255,.16) 0%,rgba(10,132,255,0) 70%),var(--bg)}
+html[data-gaya=ios]:not(.desk) .login .hd{display:flex!important;flex-direction:column;align-items:center;text-align:center}
+html[data-gaya=ios]:not(.desk) .login .lg{width:92px;height:92px;border-radius:24px;margin:0 auto 14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(0,0,0,.06)}
+html[data-gaya=ios]:not(.desk) .login h1{font-size:30px;font-weight:800;letter-spacing:-.8px}
+html[data-gaya=ios]:not(.desk) .login .yy{font-weight:500;letter-spacing:.3px;margin-top:6px}
+html[data-gaya=ios]:not(.desk) .login .card{border-radius:18px;box-shadow:var(--iosshadow)}
+html[data-gaya=ios]:not(.desk) .login .daftar-cta{flex-direction:column;align-items:stretch;text-align:center;gap:10px}
+html[data-gaya=ios]:not(.desk) .login .daftar-cta .btn{width:100%}
+[data-gaya=ios] .sec h3{font-size:19px;flex:1;min-width:0}
+[data-gaya=ios] .sec .link{white-space:nowrap;flex:none}
+[data-gaya=ios] .svc .s .v{font-size:13.5px}
+html[data-gaya=ios]:not(.desk) .login .hd .lg{width:96px!important;height:96px!important;background:#fff!important;border-radius:26px!important;display:grid!important;place-items:center;overflow:hidden}
+html[data-gaya=ios]:not(.desk) .login .hd .lg img,html[data-gaya=ios]:not(.desk) .login .hd .lg svg{width:80px!important;height:80px!important;object-fit:contain}
 </style>
 </head>
 <body>
