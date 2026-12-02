@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.20.0">
+<meta name="alhuda-app" content="2.20.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -5937,7 +5937,9 @@ async function aturSantriAdmin(un, aktif) {
 }
 
 /* ---------- kop surat bergambar ---------- */
-const KOP_LBL = [['salafi', 'Yayasan / Salafi', 'Raport Salafi, laporan iuran, uang tahunan & laporan lainnya'], ['wustha', 'PDF Wustha', 'Raport santri PDF Wustha'], ['ulya', 'PDF Ulya', 'Raport santri PDF Ulya']];
+const KOP_LBL = [['salafi', 'Yayasan / Salafi', 'Raport Salafi, laporan iuran, uang tahunan & laporan lainnya'], ['wustha', 'PDF Wustha', 'Raport santri PDF Wustha'], ['ulya', 'PDF Ulya', 'Raport santri PDF Ulya'],
+  ['wustha_l', 'PDF Wustha — Landscape', 'Rekap Nilai Seluruh Santri (halaman melebar) bagian PDF Wustha'], ['ulya_l', 'PDF Ulya — Landscape', 'Rekap Nilai Seluruh Santri (halaman melebar) bagian PDF Ulya'],
+  ['salafi_l', 'Yayasan / Salafi — Landscape', 'Rekap Nilai Seluruh Santri (halaman melebar) bagian Salafi']];
 function openKopSurat() { push('Kop Surat', pKopSurat, { sub: 'Gambar kop pada raport & laporan PDF' }); }
 async function pKopSurat() {
   const t = loading(3); let d;
