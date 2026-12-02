@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.19.0">
+<meta name="alhuda-app" content="2.20.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -971,6 +971,8 @@ html[data-gaya=ios]:not(.desk) .login .hd .lg img,html[data-gaya=ios]:not(.desk)
 [data-theme=gelap] .ujdg{background:#3a2c06;color:#fcd34d}
 .ujsaya .link{display:inline;padding:0;font-size:inherit;white-space:nowrap}
 .gabp{background:#ede9fe!important;color:#6d28d9!important;margin-top:4px}[data-theme=gelap] .gabp{background:#2e1f5e!important;color:#c4b5fd!important}
+.ujtutup{text-align:center;padding:22px 18px}.ujtutup .ujic{margin:0 auto;width:52px;height:52px;border-radius:16px}
+.rkcard .in{min-width:0}
 </style>
 </head>
 <body>
@@ -2611,7 +2613,17 @@ PAGES.akademik = async function () {
   try { const h = await fn(t); if (alive(t) && typeof h === 'string') { $('#tc').innerHTML = h; if (S.ui.afterTc) { S.ui.afterTc(); S.ui.afterTc = null; } } } catch (e) { if (alive(t)) $('#tc').innerHTML = errBox(e.message); }
 };
 // Hak akses tab Akademik
-function bolehNilaiUI() { return isSantri() || P().nilaiSemua || P().aksesNilai; }
+function bolehNilaiUI() { return isSantri() || P().nilaiSemua || P().aksesNilai || P().rosterUjian; }
+/* v2.20: Rekap nilai seluruh santri (PDF) — Admin, Kabag Pendidikan, Operator Dayah */
+function rekapNilaiCard() {
+  if (isSantri() || !P().rosterUjian) return '';
+  const ta = S.ui.rkTa || S.B.settings.tahun_ajaran || '', sm = S.ui.rkSem || String(S.B.settings.semester || '1');
+  return '<div class="card rkcard"><div class="row" style="gap:12px;align-items:center;margin-bottom:10px"><div class="ujic">' + ic('file') + '</div><div class="grow"><div class="b">Rekap Nilai Seluruh Santri</div>' +
+    '<div class="small muted">PDF semua santri & mata pelajaran: PDF Wustha → PDF Ulya → Salafi, masing-masing dengan kopnya.</div></div></div>' +
+    '<div class="row" style="gap:8px"><input class="in" id="rkta" value="' + esc(ta) + '" placeholder="Tahun ajaran" style="flex:1.3" onchange="S.ui.rkTa=this.value">' +
+    '<select class="in" id="rksm" style="flex:1" onchange="S.ui.rkSem=this.value">' + opt('1', 'Semester 1', sm) + opt('2', 'Semester 2', sm) + '</select></div>' +
+    '<button class="btn full" style="margin-top:10px" onclick="pdf(\'nilai.rekapPdf\',{tahun_ajaran:val(\'rkta\'),semester:val(\'rksm\')},this)">' + ic('dl') + ' Unduh Rekap Nilai (PDF)</button></div>';
+}
 function bolehUangUI() { return isSantri() || P().keuangan; }
 function kelasNilaiSaya() { return P().nilaiSemua ? null : (S.B.kelasSaya || []); }
 function akTabs() {
@@ -2630,7 +2642,8 @@ function pilihSantriBar(key, kelasBoleh) {
 }
 function targetSantri(key) { return isSantri() ? me().username : S.ui[key]; }
 async function tNilai() {
-  let h = '';
+  let h = rekapNilaiCard();
+  if (!isSantri() && !P().nilaiSemua && !P().aksesNilai) return h;   // Operator Dayah: hanya rekap
   if (!isSantri()) { uiState('nMode', 'lihat'); h += seg('nMode', [['lihat', 'Lihat Raport'], ['input', 'Input Nilai']], 'refresh()'); if (S.ui.nMode === 'input') return h + await tInputNilai(); }
   let kb = null;
   if (!isSantri()) {
@@ -6297,11 +6310,14 @@ async function tNilaiUjian() {
   if (!L.length) return '<div class="card">' + empty('Anda belum ditugaskan sebagai pengawas ujian.', 'shield') + '</div>';
   let k = uiState('nujK', 0); if (k >= L.length) k = S.ui.nujK = 0;
   const g = L[k];
-  let h = '<div class="ujsaya" style="margin-bottom:12px">' + ic('shield') + ' Sebagai pengawas, Anda hanya dapat mengisi nilai raport mata pelajaran yang Anda awasi.</div>';
+  let h = '<div class="ujsaya" style="margin-bottom:12px">' + ic('shield') + ' Sebagai pengawas, Anda hanya dapat mengisi nilai raport mata pelajaran yang Anda awasi — mulai saat ujian berlangsung hingga roster ujian dikosongkan Admin.</div>';
   h += '<div class="card" style="padding:0 14px"><div class="list">' + L.map((x, i) => '<div class="it' + (i === k ? ' ujpil' : '') + '" onclick="S.ui.nujK=' + i + ';refresh()">' +
     '<div class="ujic sm">' + ic('book') + '</div><div class="grow" style="min-width:0"><div class="t ell">' + esc(x.mapel) + ' • ' + esc(x.kelas) + '</div>' +
     '<div class="s ell">' + esc(x.jadwal.map(j => tgl(j.tanggal) + ' ' + j.sesi).join(', ')) + ' • Smt ' + esc(x.semester) + ' ' + esc(x.tahun_ajaran) + '</div></div>' +
-    '<span class="st ' + (x.terisi >= x.jumlah && x.jumlah ? 'ok' : 'w') + '">' + x.terisi + '/' + x.jumlah + '</span></div>').join('') + '</div></div>';
+    (x.bolehIsi ? '<span class="st ' + (x.terisi >= x.jumlah && x.jumlah ? 'ok' : 'w') + '">' + x.terisi + '/' + x.jumlah + '</span>' : '<span class="st">' + ic('lock') + ' Belum dibuka</span>') + '</div>').join('') + '</div></div>';
+  if (!g.bolehIsi) return h + '<div class="card ujtutup"><div class="ujic">' + ic('clock') + '</div><div class="b" style="margin:10px 0 6px">Pengisian nilai belum dibuka</div>' +
+    '<div class="small" style="line-height:1.6">' + esc(g.pesanTutup) + '</div>' +
+    '<div class="small muted" style="margin-top:10px">Pengisian nilai dibuka saat ujian dimulai dan ditutup otomatis setelah Admin mengosongkan roster ujian.</div></div>';
   const p = { kelas: g.kelas, mapel: g.mapel, tahun_ajaran: g.tahun_ajaran, semester: g.semester };
   S.ui.nuj = p;
   const grid = await api('nilai.grid', p);
