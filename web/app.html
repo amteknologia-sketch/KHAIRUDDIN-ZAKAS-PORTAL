@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.18.1">
+<meta name="alhuda-app" content="2.19.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -966,6 +966,11 @@ html[data-gaya=ios]:not(.desk) .login .daftar-cta .btn{width:100%}
 [data-gaya=ios] .svc .s .v{font-size:13.5px}
 html[data-gaya=ios]:not(.desk) .login .hd .lg{width:96px!important;height:96px!important;background:#fff!important;border-radius:26px!important;display:grid!important;place-items:center;overflow:hidden}
 html[data-gaya=ios]:not(.desk) .login .hd .lg img,html[data-gaya=ios]:not(.desk) .login .hd .lg svg{width:80px!important;height:80px!important;object-fit:contain}
+.ujcoret{opacity:.55;font-weight:500}.ujdg{font-size:10.5px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:8px;padding:1px 6px}
+.ujpg{color:var(--pri2)!important}.ujbg{margin-top:8px}
+[data-theme=gelap] .ujdg{background:#3a2c06;color:#fcd34d}
+.ujsaya .link{display:inline;padding:0;font-size:inherit;white-space:nowrap}
+.gabp{background:#ede9fe!important;color:#6d28d9!important;margin-top:4px}[data-theme=gelap] .gabp{background:#2e1f5e!important;color:#c4b5fd!important}
 </style>
 </head>
 <body>
@@ -1137,7 +1142,7 @@ function rawApi(action, params, silent) {
  *  - Setiap perubahan membawa _cid unik → server tidak mencatat dua kali.
  * ============================================================= */
 const WRITE_RE = /\.(save|delete|send|kembali|naik)$/;
-const ONLINE_ONLY = { 'ujian.save': 'Menyimpan roster ujian', 'ujian.delete': 'Menghapus jadwal ujian', 'ujian.bersihkan': 'Mengosongkan roster ujian', 'ujian.sesi.save': 'Menyimpan sesi ujian', 'ujian.sesi.delete': 'Menghapus sesi ujian', 'rosterAju.save': 'Mengajukan roster', 'rosterAju.putuskan': 'Memutuskan pengajuan roster', 'rosterAju.batal': 'Membatalkan pengajuan', 'kop.contoh': 'Cetak PDF', 'kop.upload': 'Mengunggah kop surat', 'kop.reset': 'Menghapus kop surat', 'dev.santriAdmin.set': 'Mengatur santri admin', 'kelasSaya.vote': 'Voting pengurus', 'kelasSaya.voteReset': 'Mengulang voting', 'kelasSaya.kasSave': 'Mencatat kas', 'kelasSaya.kasDelete': 'Menghapus kas', 'kelasSaya.piketSave': 'Mengatur piket', 'kelasSaya.petugasAbsen': 'Menunjuk petugas absen', 'kelasPost.umum': 'Mengatur postingan kelas', 'chat.arsip': 'Mengarsipkan chat', 'chat.bersihkan': 'Menghapus chat', 'chat.blokir': 'Memblokir pengguna', 'guruKhusus.set': 'Mengatur Guru Khusus', 'gh.save': 'Mengubah file di GitHub', 'gh.delete': 'Menghapus file di GitHub', 'gh.config.save': 'Mengatur GitHub', 'gh.banner.upload': 'Mengunggah banner', 'gh.banner.save': 'Mengatur banner', 'gh.banner.hapus': 'Menghapus banner', 'dev.login.save': 'Mengatur login pengembang', 'dev.tema.save': 'Mengatur tema aplikasi', 'sesi.save': 'Mengatur sesi', 'sesi.delete': 'Menghapus sesi', 'wali.save': 'Mengatur wali kelas', 'peran.save': 'Mengatur peran', 'peran.delete': 'Menghapus peran', 'peran.pulihkan': 'Memulihkan peran', 'admin.resetSandi': 'Reset kata sandi', 'admin.aktif': 'Mengunci / membuka akun', 'post.fotoTambah': 'Mengunggah foto', 'publik.ajukan': 'Mengajukan ke layar utama', 'publik.turunkan': 'Menurunkan dari layar utama', 'publik.putuskan': 'Verifikasi layar utama', 'publik.komentarPutuskan': 'Verifikasi komentar', 'profil.publik': 'Mengubah visibilitas akun', 'profil.password': 'Ganti kata sandi', 'profil.photo': 'Unggah foto profil', 'raport.pdf': 'Cetak PDF', 'iuran.pdf': 'Cetak PDF', 'tahunan.pdf': 'Cetak PDF', 'settings.save': 'Mengubah pengaturan aplikasi', 'logo.upload': 'Mengganti logo', 'logo.reset': 'Mengganti logo', 'profil.galeriAdd': 'Menambah foto galeri', 'profil.galeriDelete': 'Menghapus foto galeri', 'chat.file': 'Mengirim foto, video, atau dokumen', 'iuran.laporan': 'Cetak laporan PDF', 'tahunan.laporan': 'Cetak laporan PDF', 'grup.save': 'Menyimpan grup', 'grup.keluar': 'Keluar dari grup', 'chat.forward': 'Meneruskan pesan', 'chat.edit': 'Mengedit pesan', 'chat.hapus': 'Menghapus pesan', 'haris.save': 'Menyimpan daftar haris', 'haris.delete': 'Menghapus kelompok haris', 'asrama.save': 'Menyimpan asrama', 'asrama.delete': 'Menghapus asrama', 'asrama.dokAdd': 'Mengunggah dokumentasi', 'asrama.dokDelete': 'Menghapus dokumentasi', 'kabilah.save': 'Menyimpan kabilah', 'kabilah.delete': 'Menghapus kabilah', 'post.save': 'Menyimpan postingan', 'post.delete': 'Menghapus postingan', 'post.bagikan': 'Membagikan postingan', 'pengajuan.terima': 'Menerima santri baru', 'pengajuan.tolak': 'Menolak pengajuan', 'verif.save': 'Menyimpan data verifikasi', 'verif.upload': 'Mengunggah dokumen', 'verif.hapusFile': 'Menghapus dokumen', 'kelas.save': 'Menyimpan kelas', 'kelas.delete': 'Menghapus kelas' };
+const ONLINE_ONLY = { 'gabungan.save': 'Menyimpan kelas gabungan', 'gabungan.delete': 'Menghapus kelas gabungan', 'ujian.ganti': 'Menetapkan guru pengganti', 'ujian.ganti.batal': 'Membatalkan guru pengganti', 'ujian.save': 'Menyimpan roster ujian', 'ujian.delete': 'Menghapus jadwal ujian', 'ujian.bersihkan': 'Mengosongkan roster ujian', 'ujian.sesi.save': 'Menyimpan sesi ujian', 'ujian.sesi.delete': 'Menghapus sesi ujian', 'rosterAju.save': 'Mengajukan roster', 'rosterAju.putuskan': 'Memutuskan pengajuan roster', 'rosterAju.batal': 'Membatalkan pengajuan', 'kop.contoh': 'Cetak PDF', 'kop.upload': 'Mengunggah kop surat', 'kop.reset': 'Menghapus kop surat', 'dev.santriAdmin.set': 'Mengatur santri admin', 'kelasSaya.vote': 'Voting pengurus', 'kelasSaya.voteReset': 'Mengulang voting', 'kelasSaya.kasSave': 'Mencatat kas', 'kelasSaya.kasDelete': 'Menghapus kas', 'kelasSaya.piketSave': 'Mengatur piket', 'kelasSaya.petugasAbsen': 'Menunjuk petugas absen', 'kelasPost.umum': 'Mengatur postingan kelas', 'chat.arsip': 'Mengarsipkan chat', 'chat.bersihkan': 'Menghapus chat', 'chat.blokir': 'Memblokir pengguna', 'guruKhusus.set': 'Mengatur Guru Khusus', 'gh.save': 'Mengubah file di GitHub', 'gh.delete': 'Menghapus file di GitHub', 'gh.config.save': 'Mengatur GitHub', 'gh.banner.upload': 'Mengunggah banner', 'gh.banner.save': 'Mengatur banner', 'gh.banner.hapus': 'Menghapus banner', 'dev.login.save': 'Mengatur login pengembang', 'dev.tema.save': 'Mengatur tema aplikasi', 'sesi.save': 'Mengatur sesi', 'sesi.delete': 'Menghapus sesi', 'wali.save': 'Mengatur wali kelas', 'peran.save': 'Mengatur peran', 'peran.delete': 'Menghapus peran', 'peran.pulihkan': 'Memulihkan peran', 'admin.resetSandi': 'Reset kata sandi', 'admin.aktif': 'Mengunci / membuka akun', 'post.fotoTambah': 'Mengunggah foto', 'publik.ajukan': 'Mengajukan ke layar utama', 'publik.turunkan': 'Menurunkan dari layar utama', 'publik.putuskan': 'Verifikasi layar utama', 'publik.komentarPutuskan': 'Verifikasi komentar', 'profil.publik': 'Mengubah visibilitas akun', 'profil.password': 'Ganti kata sandi', 'profil.photo': 'Unggah foto profil', 'raport.pdf': 'Cetak PDF', 'iuran.pdf': 'Cetak PDF', 'tahunan.pdf': 'Cetak PDF', 'settings.save': 'Mengubah pengaturan aplikasi', 'logo.upload': 'Mengganti logo', 'logo.reset': 'Mengganti logo', 'profil.galeriAdd': 'Menambah foto galeri', 'profil.galeriDelete': 'Menghapus foto galeri', 'chat.file': 'Mengirim foto, video, atau dokumen', 'iuran.laporan': 'Cetak laporan PDF', 'tahunan.laporan': 'Cetak laporan PDF', 'grup.save': 'Menyimpan grup', 'grup.keluar': 'Keluar dari grup', 'chat.forward': 'Meneruskan pesan', 'chat.edit': 'Mengedit pesan', 'chat.hapus': 'Menghapus pesan', 'haris.save': 'Menyimpan daftar haris', 'haris.delete': 'Menghapus kelompok haris', 'asrama.save': 'Menyimpan asrama', 'asrama.delete': 'Menghapus asrama', 'asrama.dokAdd': 'Mengunggah dokumentasi', 'asrama.dokDelete': 'Menghapus dokumentasi', 'kabilah.save': 'Menyimpan kabilah', 'kabilah.delete': 'Menghapus kabilah', 'post.save': 'Menyimpan postingan', 'post.delete': 'Menghapus postingan', 'post.bagikan': 'Membagikan postingan', 'pengajuan.terima': 'Menerima santri baru', 'pengajuan.tolak': 'Menolak pengajuan', 'verif.save': 'Menyimpan data verifikasi', 'verif.upload': 'Mengunggah dokumen', 'verif.hapusFile': 'Menghapus dokumen', 'kelas.save': 'Menyimpan kelas', 'kelas.delete': 'Menghapus kelas' };
 S.online = true;
 function isOnline() { try { if (BR && BR.isOnline) return !!BR.isOnline(); } catch (e) {} return navigator.onLine !== false; }
 function uname() { return (S.B && S.B.user && S.B.user.username) || store.get('alhuda_uname') || '_'; }
@@ -1860,6 +1865,39 @@ const opt = (v, label, sel) => '<option value="' + esc(v) + '"' + (String(v) ===
 const sel = (id, opts, val, attrs) => '<select class="in" id="' + id + '" ' + (attrs || '') + '>' + opts.map(o => Array.isArray(o) ? opt(o[0], o[1], val) : opt(o, o, val)).join('') + '</select>';
 const val = id => { const e = $('#' + id); return e ? e.value.trim() : ''; };
 function kelasOpts(withAll) { return (withAll ? [['', withAll]] : []).concat(S.B.kelas.map(k => k.nama)); }
+/* v2.19: kelas gabungan (mis. Kelas 2 Wustha = 2 Wustha Putra + 2 Wustha Putri) */
+function gabList() { return S.B.gabungan || []; }
+function kelasGabOpts() { return kelasOpts().concat(gabList().map(g => ['g:' + g.id, '⧉ ' + g.nama + ' (gabungan ' + g.kelas.length + ' kelas)'])); }
+function kelasDasar(k) { if (String(k).indexOf('g:') !== 0) return k; const g = gabList().find(x => x.id === String(k).slice(2)); return g && g.kelas[0] ? g.kelas[0] : S.B.kelas[0].nama; }
+function gabTeks(x) { return x.gabunganNama ? x.gabunganNama + ' (' + (x.gabunganKelas || []).join(' + ') + ')' : ''; }
+function gabPill(x) { return x.gabunganNama ? '<span class="pillx gabp" title="' + esc(gabTeks(x)) + '">⧉ Gabungan: ' + esc(x.gabunganNama) + '</span>' : ''; }
+/** Kelola kelas gabungan (Kabag Pendidikan, Operator Dayah, Admin) */
+function gabunganKelola(i) {
+  const x = i === undefined || i === null ? { kelas: [] } : REG[i];
+  const L = gabList();
+  const s = sheet('Kelas Gabungan',
+    '<div class="muted small" style="margin-bottom:10px">Gabungkan beberapa kelas yang belajar / ujian bersama, mis. <b>Kelas 2 Wustha</b> = Kelas 2 Wustha Putra + Kelas 2 Wustha Putri. Kelas gabungan dapat dipilih di Roster Pelajaran & Roster Ujian; absensi & nilai tetap per kelas.</div>' +
+    (L.length ? '<div class="card" style="padding:0 14px"><div class="list">' + L.map(g => '<div class="it" onclick="gabunganKelola(' + reg(g) + ')"><div class="ujic sm">' + ic('users') + '</div><div class="grow" style="min-width:0"><div class="t">' + esc(g.nama) + '</div><div class="s">' + esc(g.kelas.join(' + ')) + '</div></div>' + ic('edit') + '</div>').join('') + '</div></div>' : '') +
+    '<div class="sec"><h3>' + (x.id ? 'Ubah ' + esc(x.nama) : 'Tambah Kelas Gabungan') + '</h3>' + (x.id ? '<button class="link" onclick="gabunganKelola()">＋ Baru</button>' : '') + '</div>' +
+    fld('Nama Kelas Gabungan', inp('gbn', x.nama || '', 'placeholder="Mis. Kelas 2 Wustha"')) +
+    '<div class="f"><label>Kelas yang digabungkan (minimal 2)</label><div class="checks" id="gbk">' + S.B.kelas.map(k => { const on = x.kelas.indexOf(k.nama) >= 0;
+      return '<label class="' + (on ? 'on' : '') + '"><input type="checkbox" value="' + esc(k.nama) + '"' + (on ? ' checked' : '') + ' onchange="this.parentNode.classList.toggle(\'on\',this.checked)">' + esc(k.nama) + '</label>'; }).join('') + '</div></div>' +
+    '<button class="btn full" id="gbs">Simpan</button>' + (x.id ? '<button class="btn red full" style="margin-top:8px" id="gbd">Hapus</button>' : ''));
+  $('#gbs', s).onclick = async e => {
+    const kelas = $$('#gbk input', s).filter(c => c.checked).map(c => c.value);
+    if (!val('gbn')) return toast('Isi nama kelas gabungan.', 'err');
+    if (kelas.length < 2) return toast('Pilih minimal 2 kelas.', 'err');
+    busy(e.target, true);
+    try { S.B.gabungan = await rawApi('gabungan.save', { id: x.id, nama: val('gbn'), kelas: kelas }); S.fetchedAt = {}; toast('Kelas gabungan disimpan.', 'ok'); gabunganKelola(); }
+    catch (z) { toast(z.message, 'err'); busy(e.target, false); }
+  };
+  if (x.id) $('#gbd', s).onclick = async () => {
+    if (!await ask('Hapus kelas gabungan ' + x.nama + '?', 'Ya, hapus')) return gabunganKelola(i);
+    try { S.B.gabungan = await rawApi('gabungan.delete', { id: x.id }); S.fetchedAt = {}; toast('Kelas gabungan dihapus.', 'ok'); } catch (z) { toast(z.message, 'err'); }
+    gabunganKelola();
+  };
+  s.addEventListener('click', e => { if (e.target === s) refresh(); });
+}
 function guruOpts(blank, denganSantri) {
   const L = (blank ? [['', blank]] : []).concat(S.B.users.filter(u => u.tipe === 'Guru').sort((a, b) => a.nama.localeCompare(b.nama)).map(u => [u.username, u.nama]));
   if (denganSantri) S.B.users.filter(u => u.tipe === 'Santri' && u.guruKhusus).sort((a, b) => a.nama.localeCompare(b.nama)).forEach(u => L.push([u.username, u.nama + ' — Santri ' + (u.kelas || '') + ' (Guru Khusus)']));
@@ -1995,7 +2033,7 @@ PAGES.beranda = async function () {
   h += '<div class="sec"><h3>Jadwal Saya Hari Ini</h3><button class="link" onclick="openRoster()">Roster lengkap</button></div><div class="card">' +
     (d.rosterSaya.length ? '<div class="list">' + d.rosterSaya.sort((a, b) => a.sesi.localeCompare(b.sesi)).map(r =>
       '<div class="it" style="flex-wrap:wrap" onclick="' + (isSantri() ? 'openRoster()' : 'absenDari(' + reg(r) + ')') + '"><div class="ic" style="width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--pri2);display:grid;place-items:center">' + ic('clock') + '</div>' +
-      '<div class="grow"><div class="t">' + esc(r.mapel) + '</div><div class="s">' + esc(sesiJam(r.sesi)) + ' • ' + esc(isSantri() ? (r.penggantiNama ? r.penggantiNama + ' (pengganti)' : r.guruNama) : r.kelas) + '</div>' +
+      '<div class="grow"><div class="t">' + esc(r.mapel) + '</div><div class="s">' + esc(sesiJam(r.sesi)) + ' • ' + esc(isSantri() ? (r.penggantiNama ? r.penggantiNama + ' (pengganti)' : r.guruNama) : r.kelas) + (r.gabunganNama ? ' • ⧉ ' + esc(r.gabunganNama) : '') + '</div>' +
       (r.menggantikan ? '<span class="st w">Pengganti untuk ' + esc(r.menggantikan) + '</span>' : '') +
       (!isSantri() && r.penggantiNama ? '<span class="st I">Digantikan: ' + esc(r.penggantiNama) + '</span>' : '') + '</div>' +
       (isSantri() ? '' : '<span class="st ok">Absen</span>' +
@@ -2100,7 +2138,7 @@ async function pRoster() {
       const hariIni = G.list.some(g => g.rows.some(x => x.hari === 'Setiap Hari' || x.hari === namaHari()));
       h += '<div class="ent"><div class="grow" style="min-width:0">' + G.list.map(g => '<div class="row rmp"><div class="b grow">' + esc(g.mapel) + '</div>' +
           (P().roster ? '<button class="ibtn sm" title="Edit ' + esc(g.mapel) + '" onclick="rosterForm(' + reg(g) + ')">' + ic('edit') + '</button>' : '') + '</div>').join('') +
-        '<div class="small muted">' + esc(G.guruNama) + ' • ' + esc(G.hari.join(', ')) + '</div>' +
+        '<div class="small muted">' + esc(G.guruNama) + ' • ' + esc(G.hari.join(', ')) + '</div>' + gabPill(G.list[0]) +
         (r.penggantiNama ? '<span class="st I">Hari ini digantikan: ' + esc(r.penggantiNama) + '</span>' : '') + '</div>' +
         (mine ? '<button class="btn sm" onclick="absenDari(' + reg(r) + ')">Absen</button>' : '') +
         ((mine || P().nilaiSemua) && hariIni && !isSantri() ? '<button class="ibtn" title="Guru Pengganti" onclick="penggantiForm(' + reg(r) + ')">' + ic('users') + '</button>' : '') + '</div>';
@@ -2111,6 +2149,7 @@ async function pRoster() {
   h += '<div class="sess" style="border-color:#a78bfa"><div class="jam">' + esc(jamIstilah()) + ' • ' + esc(istilah()) + '</div><div class="small muted" style="margin-top:4px">Lihat menu Absen & Izin → ' + esc(istilah()) + '.</div></div></div>';
   h += '<div class="muted small" style="padding:0 4px">Guru yang mengajar pada sesi 19.30 - 22.00 otomatis menjadi wali kelas.</div>';
   if (!isSantri() && (P().nilaiSemua || isAdminApp())) h = '<button class="link" style="display:flex;align-items:center;gap:6px;margin:0 4px 10px" onclick="openAjuRoster()">' + ic('cal') + ' Pengajuan Roster dari pengurus kelas</button>' + h;
+  if (P().roster) h = '<button class="link" style="display:flex;align-items:center;gap:6px;margin:0 4px 6px" onclick="gabunganKelola()">' + ic('users') + ' Kelas Gabungan' + (gabList().length ? ' (' + gabList().length + ')' : '') + '</button>' + h;
   view(h);
   if (P().roster) fab(() => rosterForm(null));
 }
@@ -2120,7 +2159,7 @@ function rosterGrup(rows) {
   const m = {}, out = [];
   rows.forEach(r => {
     const k = String(r.mapel).trim().toLowerCase() + '|' + String(r.guru).toLowerCase();
-    if (!m[k]) { m[k] = { kelas: r.kelas, sesi: r.sesi, mapel: r.mapel, guru: r.guru, guruNama: r.guruNama, rows: [] }; out.push(m[k]); }
+    if (!m[k]) { m[k] = { kelas: r.kelas, sesi: r.sesi, mapel: r.mapel, guru: r.guru, guruNama: r.guruNama, gabungan: r.gabungan, gabunganNama: r.gabunganNama, gabunganKelas: r.gabunganKelas, rows: [] }; out.push(m[k]); }
     m[k].rows.push(r);
   });
   out.forEach(g => {
@@ -2156,7 +2195,8 @@ async function rosterForm(i) {
   const adaMapel = !g.mapel || mapelList.some(x => x.toLowerCase() === String(g.mapel).trim().toLowerCase());
   const hariSel = g.hari || [];
   const d = sheet(g.rows.length ? 'Edit Roster' : 'Tambah Roster',
-    fld('Kelas', sel('fk', kelasOpts(), g.kelas, 'onchange="fillSesi()"')) +
+    fld('Kelas', sel('fk', kelasGabOpts(), g.gabungan ? 'g:' + g.gabungan : g.kelas, 'onchange="fillSesi()"') +
+      (P().roster ? '<button class="link small" style="margin-top:4px" onclick="gabunganKelola()">⧉ Atur kelas gabungan</button>' : '')) +
     fld('Sesi / Jam', '<select class="in" id="fs"></select>') +
     '<div class="f"><label>Hari <span style="font-weight:500">(boleh pilih lebih dari satu)</span></label><div class="checks" id="fh">' +
       S.B.hari.map(h => { const on = hariSel.indexOf(h) >= 0; return '<label class="' + (on ? 'on' : '') + '"><input type="checkbox" value="' + esc(h) + '"' + (on ? ' checked' : '') + ' onchange="hariPilih(this)">' + esc(h) + '</label>'; }).join('') + '</div></div>' +
@@ -2167,7 +2207,7 @@ async function rosterForm(i) {
     fld('Guru Kelas', sel('fg', guruOpts('— Pilih guru terdaftar —', true), g.guru || '')) +
     '<div class="muted small" style="margin:-4px 0 14px">Hanya guru yang memiliki akun, atau santri yang ditandai <b>Guru Khusus</b> di profilnya, yang dapat dipilih.</div>' +
     '<button class="btn full" id="fsv">Simpan</button>' + (g.rows.length ? '<button class="btn red full" style="margin-top:8px" id="fdl">Hapus</button>' : ''));
-  window.fillSesi = () => { $('#fs').innerHTML = sesiFor(val('fk')).map(s => opt(s.kode, s.jam, g.sesi)).join(''); };
+  window.fillSesi = () => { $('#fs').innerHTML = sesiFor(kelasDasar(val('fk'))).map(s => opt(s.kode, s.jam, g.sesi)).join(''); };
   fillSesi();
   $('#fsv', d).onclick = async e => {
     const days = $$('#fh input', d).filter(x => x.checked).map(x => x.value);
@@ -2190,7 +2230,7 @@ async function rosterForm(i) {
     try {
       for (const o of ops) { const x = await api(o.a, o.p); if (x && x._queued) antre = true; }
       toast(antre && !isOnline() ? 'Tersimpan di perangkat. Akan dikirim otomatis saat online.' : 'Roster disimpan (' + days.join(', ') + ').', 'ok');
-      S.ui.rosterKelas = val('fk'); closeSheet();
+      S.ui.rosterKelas = kelasDasar(val('fk')); closeSheet();
     } catch (x) { toast(x.message, 'err'); }
     busy(e.target, false); S.fetchedAt = {}; refresh();
   };
@@ -5703,12 +5743,12 @@ function pRosterKelas() {
     const per = [], ps = {};
     L.forEach(r => { if (!ps[r.sesi]) { ps[r.sesi] = { sesi: r.sesi, jam: r.jam, guru: [], gm: {} }; per.push(ps[r.sesi]); }
       const S1 = ps[r.sesi], k = String(r.guru).toLowerCase() + (ROSTER_SATUKAN ? '' : '|' + String(r.mapel).toLowerCase());
-      if (!S1.gm[k]) { S1.gm[k] = { nama: r.guruNama, mapel: [], rows: [] }; S1.guru.push(S1.gm[k]); }
+      if (!S1.gm[k]) { S1.gm[k] = { nama: r.guruNama, mapel: [], rows: [], gab: r.gabunganNama }; S1.guru.push(S1.gm[k]); }
       S1.gm[k].rows.push(Object.assign({}, r, { hari: hr }));
       if (S1.gm[k].mapel.indexOf(r.mapel) < 0) S1.gm[k].mapel.push(r.mapel); });
     h += '<div class="sec"><h3>' + esc(hr) + (ini ? ' <span class="pillx" style="background:var(--pri2);color:#fff">Hari ini</span>' : '') + '</h3></div><div class="card' + (ini ? ' ksini' : '') + '">' +
       (per.length ? '<div class="list">' + per.map(x => '<div class="it" style="cursor:default;align-items:flex-start"><div class="ksjam">' + esc(x.jam) + '</div><div class="grow" style="min-width:0">' +
-        x.guru.map(G => '<div class="ksgr"' + (d.bolehAjuRoster ? ' onclick="ajuPilihan(' + reg(G.rows[0]) + ')" style="cursor:pointer"' : '') + '>' + G.mapel.map(mp => '<div class="t">' + esc(mp) + '</div>').join('') + '<div class="s">' + esc(G.nama) + '</div></div>').join('') + '</div>' +
+        x.guru.map(G => '<div class="ksgr"' + (d.bolehAjuRoster ? ' onclick="ajuPilihan(' + reg(G.rows[0]) + ')" style="cursor:pointer"' : '') + '>' + G.mapel.map(mp => '<div class="t">' + esc(mp) + '</div>').join('') + '<div class="s">' + esc(G.nama) + (G.gab ? ' • ⧉ Gabungan ' + esc(G.gab) : '') + '</div></div>').join('') + '</div>' +
         (ini && d.sayaPetugas ? '<button class="btn sm" onclick="openAbsenKelas(\'' + esc(x.sesi) + '\')">Absen</button>' : '') + '</div>').join('') + '</div>' : '<div class="small muted">Tidak ada pelajaran.</div>') + '</div>';
   });
   if (!d.roster.length) h = '<div class="card">' + empty('Roster kelas ini belum diisi oleh Kabag Pendidikan.', 'cal') + '</div>';
@@ -6045,10 +6085,24 @@ function tglRelatif(s, hi) {
   return n === 1 ? 'Besok' : n === 2 ? 'Lusa' : n > 0 ? n + ' hari lagi' : 'Selesai';
 }
 function pengawasTeks(x) { return [x.pengawasNama, x.pengawas2Nama].filter(Boolean).join(' & ') || '-'; }
+function penggantiTeks(x) { return x.penggantiNama ? ' • Pengganti: ' + x.penggantiNama : ''; }
+function tugasLabel(x) { return x.peran === 'Pengganti' ? 'Anda Pengganti' : x.peran === 'Digantikan' ? 'Anda Digantikan' : 'Tugas Anda'; }
+function tugasSt(x) { return '<span class="st ' + (x.peran === 'Digantikan' ? 'w' : 'ok') + '">' + tugasLabel(x) + '</span>'; }
+/** Nama pengawas; yang berhalangan dicoret & diberi keterangan "digantikan". */
+function pengawasHtml(x) {
+  return [[x.pengawas, x.pengawasNama], [x.pengawas2, x.pengawas2Nama]].filter(a => a[0]).map(a =>
+    x.pengganti && a[0] === x.digantikan ? '<s class="ujcoret">' + esc(a[1]) + '</s> <span class="ujdg">digantikan</span>' : esc(a[1])).join(' & ') || '-';
+}
+function ujianTombolGanti(x) {
+  if (x.bisaGanti) return '<button class="btn sec sm ujbg" onclick="event.stopPropagation();ujianGanti(' + reg(x) + ')">' + ic('users') + ' Guru Pengganti</button>';
+  if (x.bisaBatal) return '<button class="btn red sm ujbg" onclick="event.stopPropagation();ujianGantiBatal(' + reg(x) + ',this)">' + ic('x') + ' Batalkan Pengganti</button>';
+  return '';
+}
 
 /* ---------- Beranda: kartu Roster Ujian (tampil hanya bila ada jadwal ujian mendatang) ---------- */
 function ujianCard(r) {
   if (!r || !r.items || !r.items.length) return '';
+  r = Object.assign({}, r, { items: ujianSatukan(r.items) });
   const rel = tglRelatif(r.tanggal, r.hariIni), maks = 6;
   const rentang = r.mulai && r.sampai && r.mulai !== r.sampai ? tgl(r.mulai) + ' – ' + tgl(r.sampai) : '';
   return '<div class="sec"><h3>Roster Ujian</h3><button class="link" onclick="goAkademik(\'ujian\')">Lihat semua</button></div>' +
@@ -6056,20 +6110,25 @@ function ujianCard(r) {
     '<div class="small muted">' + esc(tglPanjang(r.tanggal)) + (rentang ? ' • ' + esc(rentang) : '') + '</div></div><span class="ujrel' + (rel === 'Hari ini' ? ' on' : '') + '">' + esc(rel) + '</span></div>' +
     (r.tugasSaya ? '<div class="ujsaya">' + ic('shield') + ' Anda bertugas sebagai pengawas pada ' + r.tugasSaya + ' jadwal ujian.</div>' : '') +
     '<div class="list">' + r.items.slice(0, maks).map(x => '<div class="it ujit' + (x.saya ? ' saya' : '') + '" onclick="goAkademik(\'ujian\')"><div class="ujj"><b>' + esc(x.sesiNama) + '</b><span>' + esc(x.jam) + '</span></div>' +
-      '<div class="grow" style="min-width:0"><div class="t ell">' + esc(x.mapel) + '</div><div class="s ell">' + esc(x.kelas) + ' • Pengawas: ' + esc(pengawasTeks(x)) + '</div></div>' +
-      (x.saya ? '<span class="st ok">Tugas Anda</span>' : '') + '</div>').join('') + '</div>' +
+      '<div class="grow" style="min-width:0"><div class="t ell">' + esc(x.mapel) + '</div><div class="s ell">' + esc(x.gabunganNama || x.kelas) + ' • Pengawas: ' + esc(pengawasTeks(x)) + esc(penggantiTeks(x)) + '</div></div>' +
+      (x.saya ? tugasSt(x) : '') + '</div>').join('') + '</div>' +
     (r.items.length > maks ? '<button class="link small" style="margin-top:8px" onclick="goAkademik(\'ujian\')">dan ' + (r.items.length - maks) + ' jadwal lainnya pada hari ini…</button>' : '') + '</div>';
 }
 
 /* ---------- Akademik → Roster Ujian ---------- */
+function ujianSatukan(L) {   // baris kelas gabungan (satu ruang) ditampilkan sekali
+  const lihat = {};
+  return L.filter(x => { if (!x.gabungId) return true; if (lihat[x.gabungId]) return false; lihat[x.gabungId] = 1; return true; });
+}
 async function tUjian(t) {
   const d = await api('ujian.list', {});
   S.ui.uj = d;
   if (S.B.ujian) S.B.ujian.ada = d.items.length > 0;
   const hi = d.hariIni || todayStr();
   let h = '';
-  if (d.boleh) h += '<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn grow" onclick="ujianForm(null)">' + ic('plus') + ' Tambah Jadwal</button>' +
-    '<button class="btn sec grow" onclick="ujianSesiKelola()">' + ic('clock') + ' Sesi Ujian</button></div>';
+  if (d.boleh) h += '<div class="row" style="gap:8px;margin-bottom:8px"><button class="btn grow" onclick="ujianForm(null)">' + ic('plus') + ' Tambah Jadwal</button>' +
+    '<button class="btn sec grow" onclick="ujianSesiKelola()">' + ic('clock') + ' Sesi Ujian</button></div>' +
+    '<button class="link" style="display:flex;align-items:center;gap:6px;margin:0 4px 10px" onclick="gabunganKelola()">' + ic('users') + ' Kelas Gabungan' + (gabList().length ? ' (' + gabList().length + ')' : '') + '</button>';
   if (!d.items.length) return h + '<div class="card">' + empty(d.boleh ? 'Belum ada roster ujian. Tambahkan sesi ujian lalu jadwal ujian per kelas.' : 'Belum ada roster ujian.', 'cal') + '</div>';
   // filter
   const kelasAda = S.B.kelas.map(k => k.nama).filter(k => d.items.some(x => x.kelas === k));
@@ -6082,9 +6141,9 @@ async function tUjian(t) {
   const mendatang = L.filter(x => x.tanggal >= hi), lewat = L.length - mendatang.length;
   const lihatLewat = uiState('ujLewat', !mendatang.length);
   if (!lihatLewat) L = mendatang;
-  if (!isSantri() && (S.B.ujian || {}).pengawas) h += '<div class="ujsaya" style="margin-bottom:12px">' + ic('shield') + ' Isi nilai mata pelajaran yang Anda awasi di <button class="link" onclick="goAkademik(\'nujian\')">Nilai Ujian</button>.</div>';
+  if (!isSantri() && (S.B.ujian || {}).pengawas) h += '<div class="ujsaya" style="margin-bottom:12px">' + ic('shield') + '<span>Isi nilai mata pelajaran yang Anda awasi di <button class="link" onclick="goAkademik(\'nujian\')">Nilai Ujian</button>.</span></div>';
   const per = {};
-  L.forEach(x => { (per[x.tanggal] = per[x.tanggal] || []).push(x); });
+  ujianSatukan(L).forEach(x => { (per[x.tanggal] = per[x.tanggal] || []).push(x); });
   Object.keys(per).sort().forEach(tg => {
     const rel = tglRelatif(tg, hi);
     h += '<div class="sec"><h3>' + esc(tglPanjang(tg)) + '</h3><span class="ujrel' + (rel === 'Hari ini' ? ' on' : '') + (rel === 'Selesai' ? ' old' : '') + '">' + esc(rel) + '</span></div><div class="card"><div class="list">';
@@ -6092,9 +6151,11 @@ async function tUjian(t) {
     per[tg].forEach(x => {
       if (x.sesi !== sesiLama) { sesiLama = x.sesi; h += '<div class="grp ujgrp">' + esc(x.sesiNama) + (x.jam ? ' • ' + esc(x.jam) : '') + '</div>'; }
       h += '<div class="it ujit' + (x.saya ? ' saya' : '') + '"' + (d.boleh ? ' onclick="ujianForm(' + reg(x) + ')"' : ' style="cursor:default"') + '>' +
-        '<div class="grow" style="min-width:0"><div class="t">' + esc(x.mapel) + '</div><div class="s">' + esc(x.kelas) + (x.ujian ? ' • ' + esc(x.ujian) : '') + '</div>' +
-        '<div class="s">' + ic('shield') + ' Pengawas: <b>' + esc(pengawasTeks(x)) + '</b></div>' + (x.catatan ? '<div class="s">' + esc(x.catatan) + '</div>' : '') + '</div>' +
-        (x.saya ? '<span class="st ok">Tugas Anda</span>' : '') + (d.boleh ? ic('right') : '') + '</div>';
+        '<div class="grow" style="min-width:0"><div class="t">' + esc(x.mapel) + '</div><div class="s">' + (x.gabunganNama ? '<b>⧉ ' + esc(gabTeks(x)) + '</b>' : esc(x.kelas)) + (x.ujian ? ' • ' + esc(x.ujian) : '') + '</div>' +
+        '<div class="s">' + ic('shield') + ' Pengawas: <b>' + pengawasHtml(x) + '</b></div>' +
+        (x.penggantiNama ? '<div class="s ujpg">' + ic('users') + ' Guru Pengganti: <b>' + esc(x.penggantiNama) + '</b>' + (x.digantikanNama ? ' (menggantikan ' + esc(x.digantikanNama) + ')' : '') + (x.alasanGanti ? '<br><i>' + esc(x.alasanGanti) + '</i>' : '') + '</div>' : '') +
+        ujianTombolGanti(x) + (x.catatan ? '<div class="s">' + esc(x.catatan) + '</div>' : '') + '</div>' +
+        (x.saya ? tugasSt(x) : '') + (d.boleh ? ic('right') : '') + '</div>';
     });
     h += '</div></div>';
   });
@@ -6125,7 +6186,8 @@ async function ujianForm(i) {
   const s = sheet(x.id ? 'Edit Jadwal Ujian' : 'Tambah Jadwal Ujian',
     fld('Nama Ujian', '<input class="in" id="ujn" list="ujnl" value="' + esc(x.ujian || '') + '" placeholder="Mis. Ujian Akhir Semester Ganjil"><datalist id="ujnl">' + d.ujianNama.map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>') +
     '<div class="row" style="gap:10px"><div class="grow">' + fld('Tanggal', '<input class="in" type="date" id="ujt" value="' + esc(x.tanggal || '') + '">') + '</div>' +
-    '<div class="grow">' + fld('Kelas', sel('ujkl', kelasOpts(), x.kelas)) + '</div></div>' +
+    '<div class="grow">' + fld('Kelas', sel('ujkl', kelasGabOpts(), x.gabungan ? 'g:' + x.gabungan : x.kelas)) + '</div></div>' +
+    (d.boleh ? '<button class="link small" style="margin:-6px 0 10px" onclick="gabunganKelola()">⧉ Atur kelas gabungan</button>' : '') +
     fld('Sesi / Jam Ujian', '<select class="in" id="ujs" onchange="ujianSesiPilih(this)">' + ujianSesiOpts(x.sesi) + '</select>' +
       '<div id="ujsb" class="ujmini hide"><div class="small b" style="margin-bottom:8px">Sesi ujian baru</div>' + inp('ujsn', '', 'placeholder="Nama sesi, mis. Sesi 1"') +
       '<div class="row" style="gap:8px;margin-top:8px"><input class="in" id="ujsm" placeholder="Mulai 08.00" inputmode="decimal"><input class="in" id="ujss" placeholder="Selesai 10.00" inputmode="decimal"></div>' +
@@ -6135,6 +6197,7 @@ async function ujianForm(i) {
       '<div id="ujmw" class="' + (adaMapel ? 'hide' : '') + '" style="margin-top:8px">' + inp('ujmb', adaMapel ? '' : x.mapel, 'placeholder="Ketik nama pelajaran baru"') + '</div>') +
     fld('Guru Pengawas', sel('ujp', guruOpts('— Pilih guru pengawas —', true), x.pengawas || '')) +
     fld('Pengawas Kedua (opsional)', sel('ujp2', guruOpts('— Tidak ada —', true), x.pengawas2 || '')) +
+
     fld('Catatan (opsional)', inp('ujc', x.catatan || '', 'placeholder="Mis. Ruang 2, membawa kartu ujian"')) +
     '<div class="muted small" style="margin:-4px 0 14px">Pengawas dapat mengisi nilai raport <b>hanya</b> untuk mata pelajaran & kelas yang diawasinya (menu Akademik → Nilai Ujian), tanpa dapat melihat nilai lain maupun raport.</div>' +
     '<button class="btn full" id="ujsv">Simpan</button>' + (x.id ? '<button class="btn red full" style="margin-top:8px" id="ujdl">Hapus</button>' : ''));
@@ -6163,7 +6226,7 @@ async function ujianForm(i) {
     busy(e.target, true);
     try {
       await rawApi('ujian.save', p);
-      S.ui.ujAkhir = { tanggal: p.tanggal, ujian: p.ujian, sesi: p.sesi, kelas: p.kelas };
+      S.ui.ujAkhir = { tanggal: p.tanggal, ujian: p.ujian, sesi: p.sesi, kelas: kelasDasar(p.kelas) };
       if (S.B.ujian) S.B.ujian.ada = true;
       S.fetchedAt = {}; closeSheet(); toast(x.id ? 'Jadwal ujian diperbarui.' : 'Jadwal ujian ditambahkan.', 'ok'); refresh();
     } catch (z) { toast(z.message, 'err'); busy(e.target, false); }
@@ -6172,6 +6235,33 @@ async function ujianForm(i) {
     if (!await ask('Hapus jadwal ujian ' + x.mapel + ' (' + x.kelas + ')?', 'Ya, hapus')) return;
     try { await rawApi('ujian.delete', { id: x.id }); S.fetchedAt = {}; toast('Jadwal ujian dihapus.', 'ok'); refresh(); } catch (z) { toast(z.message, 'err'); }
   };
+}
+/* Guru pengganti: ditunjuk pengawas yang berhalangan (atau pengatur roster) */
+function ujianGanti(i) {
+  const x = REG[i], mgr = !!(S.ui.uj && S.ui.uj.boleh), sayaUtama = [x.pengawas, x.pengawas2].indexOf(me().username) >= 0;
+  const pilihDiganti = mgr && !sayaUtama && x.pengawas2;
+  const sh = sheet('Guru Pengganti',
+    '<div class="card"><div class="b">' + esc(x.mapel) + ' • ' + esc(x.kelas) + '</div><div class="small muted">' + esc(tglPanjang(x.tanggal)) + ' • ' + esc(x.sesiNama) + (x.jam ? ' • ' + esc(x.jam) : '') + '</div>' +
+    '<div class="small" style="margin-top:6px">Pengawas: <b>' + esc(pengawasTeks(x)) + '</b></div></div>' +
+    (pilihDiganti ? fld('Pengawas yang berhalangan', sel('ujgd', [[x.pengawas, x.pengawasNama], [x.pengawas2, x.pengawas2Nama]], x.pengawas)) : '') +
+    fld('Pilih Guru Pengganti', sel('ujgp', guruOpts('— Pilih guru pengganti —', true).filter(o => [x.pengawas, x.pengawas2].indexOf(o[0]) < 0), '')) +
+    fld('Keterangan (opsional)', inp('ujga', '', 'placeholder="Mis. sakit, ada keperluan keluarga"')) +
+    '<div class="muted small" style="margin:-4px 0 14px">Setelah disimpan, di roster pengawas tersebut ditandai <b>digantikan</b>. Guru pengganti mendapat pemberitahuan, jadwal tugas, dan dapat mengisi nilai mata pelajaran ini.</div>' +
+    '<button class="btn full" id="ujgs">' + ic('users') + ' Tetapkan Guru Pengganti</button>');
+  $('#ujgs', sh).onclick = async e => {
+    if (!val('ujgp')) return toast('Pilih guru pengganti.', 'err');
+    busy(e.target, true);
+    try {
+      await rawApi('ujian.ganti', { id: x.id, pengganti: val('ujgp'), alasan: val('ujga'), digantikan: pilihDiganti ? val('ujgd') : '' });
+      S.fetchedAt = {}; closeSheet(); toast('Guru pengganti ditetapkan.', 'ok'); refresh();
+    } catch (z) { toast(z.message, 'err'); busy(e.target, false); }
+  };
+}
+async function ujianGantiBatal(i, btn) {
+  const x = REG[i];
+  if (!await ask('Batalkan ' + x.penggantiNama + ' sebagai guru pengganti? Tugas kembali ke ' + (x.digantikanNama || 'pengawas semula') + '.', 'Ya, batalkan')) return;
+  busy(btn, true);
+  try { await rawApi('ujian.ganti.batal', { id: x.id }); S.fetchedAt = {}; toast('Guru pengganti dibatalkan.', 'ok'); refresh(); } catch (z) { toast(z.message, 'err'); busy(btn, false); }
 }
 /* Kelola sesi ujian */
 function ujianSesiKelola() {
