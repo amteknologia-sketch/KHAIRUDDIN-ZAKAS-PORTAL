@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.21.0">
+<meta name="alhuda-app" content="2.22.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -974,6 +974,7 @@ html[data-gaya=ios]:not(.desk) .login .hd .lg img,html[data-gaya=ios]:not(.desk)
 .ujtutup{text-align:center;padding:22px 18px}.ujtutup .ujic{margin:0 auto;width:52px;height:52px;border-radius:16px}
 .rkcard .in{min-width:0}
 .rlh{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rlh>div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.rlh b{display:block;font-size:20px;color:var(--pri2)}.rlh span{font-size:11px;color:var(--sub)}
+.ujjj{margin:22px 4px 0;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--pri2);border-bottom:2px solid var(--soft);padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -1995,7 +1996,7 @@ PAGES.beranda = async function () {
     '<div class="tags"><span class="tag">' + (isSantri() ? 'Santri' : 'Dewan Guru') + '</span>' + peran.map(p => '<span class="tag">' + esc(p) + '</span>').join('') + (isSantri() && isAdminApp() ? '<span class="tag gk">' + ic('shield') + ' Admin</span>' : '') + (d.guruKhusus ? '<span class="tag gk">' + ic('grad') + ' Guru Khusus</span>' : '') + (d.jabatanKelas ? '<span class="tag gk">' + ic('flag') + ' ' + esc(d.jabatanKelas) + '</span>' : '') + (d.petugasAbsen ? '<span class="tag gk">' + ic('check') + ' Petugas Absen</span>' : '') + '</div>' +
     '<div class="dt">' + ic('cal') + esc(tanggal) + '</div></div>';
   h += '<div class="quick">' +
-    (isSantri() ? qa('users', 'Kelas Saya', 'openKelasSaya()') : qa('cal', 'Roster Pelajaran', 'openRoster()')) + qa('chat', 'Room Chat', 'openChat()', d.unread) +
+    (isSantri() ? qa('users', 'Kelas Saya', 'openKelasSaya()') : d.ujianAktif ? qa('file', 'Roster Ujian', 'openRosterUjian()') : qa('cal', 'Roster Pelajaran', 'openRoster()')) + qa('chat', 'Room Chat', 'openChat()', d.unread) +
     qa('repeat', esc(istilah()), "go('absen');S.ui.absTab='mengulang';refresh()") + qa('post', 'Postingan', 'openPostingan()', jmlBaru('post')) + '</div>';
   if (ann) h += '<div class="sec"><h3>Pengumuman Terbaru</h3><button class="link" onclick="openPengumuman()">Lihat semua</button></div>' +
     '<div class="card ann"><div class="h">' + ic('bell') + esc(ann.judul) + '</div><div style="margin:6px 0 4px;line-height:1.45">' + esc(ann.isi) + '</div><div class="muted small">' + tgl(ann.tanggal) + ' • ' + esc(ann.oleh) + '</div></div>';
@@ -2017,7 +2018,7 @@ PAGES.beranda = async function () {
     h += '<button class="notif-btn" onclick="openPemberitahuan()"><span class="ic">' + ic('bell') + (n.total ? '<span class="badge">' + n.total + '</span>' : '') + '</span>' +
       '<span class="grow" style="text-align:left"><span class="b" style="display:block;font-size:14px">Pemberitahuan Hari Ini</span><span class="small muted">' + (part.length ? esc(part.join(' • ')) : 'Belum ada catatan hari ini') + '</span></span>' + ic('right') + '</button>';
   }
-  if (d.rosterUjian) h += ujianCard(d.rosterUjian);
+  if (d.rosterUjian && !d.ujianAktif) h += ujianCard(d.rosterUjian);
   h += '<div class="sec"><h3>Ringkasan Hari Ini</h3></div><div class="grid2">' +
     stat('users', 'c1', d.jumlahSantri, 'Jumlah Santri') + stat('grad', 'c2', d.jumlahGuru, 'Jumlah Guru') +
     stat('check', 'c3', d.hadir, 'Santri Hadir') + stat('door', 'c4', d.izinSakit, 'Santri Izin/Sakit') + '</div>';
@@ -2033,7 +2034,8 @@ PAGES.beranda = async function () {
     '<div class="grow"><div class="small b">' + esc(d.saldoLabel) + '</div><div class="v">' + rp(d.saldo) + '</div></div>' +
     '<button class="btn sm" onclick="goAkademik(\'saldo\')">' + (P().keuangan ? 'Kelola Saldo' : 'Lihat') + '</button></div>') +
     (svc ? '<div class="svc"' + (bolehUangUI() && bolehNilaiUI() ? '' : ' style="grid-template-columns:repeat(' + (bolehUangUI() ? 2 : 1) + ',1fr)"') + '>' + svc + '</div>' : '');
-  h += '<div class="sec"><h3>Jadwal Saya Hari Ini</h3><button class="link" onclick="openRoster()">Roster lengkap</button></div><div class="card">' +
+  if (d.ujianAktif) h += jadwalUjianSayaHtml(d);
+  else h += '<div class="sec"><h3>Jadwal Saya Hari Ini</h3><button class="link" onclick="openRoster()">Roster lengkap</button></div><div class="card">' +
     (d.rosterSaya.length ? '<div class="list">' + d.rosterSaya.sort((a, b) => a.sesi.localeCompare(b.sesi)).map(r =>
       '<div class="it" style="flex-wrap:wrap" onclick="' + (isSantri() ? 'openRoster()' : 'absenDari(' + reg(r) + ')') + '"><div class="ic" style="width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--pri2);display:grid;place-items:center">' + ic('clock') + '</div>' +
       '<div class="grow"><div class="t">' + esc(r.mapel) + '</div><div class="s">' + esc(sesiJam(r.sesi)) + ' • ' + esc(isSantri() ? (r.penggantiNama ? r.penggantiNama + ' (pengganti)' : r.guruNama) : r.kelas) + (r.gabunganNama ? ' • ⧉ ' + esc(r.gabunganNama) : '') + '</div>' +
@@ -6373,6 +6375,57 @@ function raportLengkapForm() {
       S.fetchedAt = {}; closeSheet(); toast('Data raport tersimpan.', 'ok'); refresh();
     } catch (z) { toast(z.message, 'err'); busy(e.target, false); }
   };
+}
+
+/* =============================================================
+ *  v2.22: BERANDA MODE UJIAN — Jadwal Pengawas Saya & halaman Roster Ujian (semua kelas)
+ * ============================================================= */
+function ujianBarisHtml(x, hi, tampilKelas) {
+  const rel = tglRelatif(x.tanggal, hi);
+  return '<div class="it ujit' + (x.saya ? ' saya' : '') + '" style="cursor:default"><div class="ujj"><b>' + esc(x.sesiNama) + '</b><span>' + esc(x.jam) + '</span></div>' +
+    '<div class="grow" style="min-width:0"><div class="t">' + esc(x.mapel) + '</div>' +
+    '<div class="s">' + esc(tglPanjang(x.tanggal)) + (tampilKelas ? ' • ' + esc(x.gabunganNama ? gabTeks(x) : x.kelas) : (x.gabunganNama ? ' • ⧉ ' + esc(x.gabunganNama) : '')) + '</div>' +
+    '<div class="s">' + ic('shield') + ' Pengawas: <b>' + pengawasHtml(x) + '</b>' + (x.penggantiNama ? ' • Pengganti: <b>' + esc(x.penggantiNama) + '</b>' : '') + '</div>' +
+    (x.catatan ? '<div class="s">' + esc(x.catatan) + '</div>' : '') + ujianTombolGanti(x) + '</div>' +
+    '<span class="ujrel' + (rel === 'Hari ini' ? ' on' : '') + '">' + esc(rel) + '</span></div>';
+}
+function jadwalUjianSayaHtml(d) {
+  const L = d.ujianSaya || [], hi = d.ujianHariIni || todayStr(), santri = isSantri();
+  const judul = santri ? 'Jadwal Ujian Saya' : 'Jadwal Pengawas Saya';
+  return '<div class="sec"><h3>' + judul + '</h3><button class="link" onclick="openRosterUjian()">Roster ujian</button></div><div class="card">' +
+    (L.length ? '<div class="list">' + L.map(x => ujianBarisHtml(x, hi, true)).join('') + '</div>'
+      : empty(santri ? 'Belum ada jadwal ujian untuk kelas Anda.' : 'Anda tidak bertugas sebagai pengawas pada ujian kali ini.', 'shield')) + '</div>';
+}
+function openRosterUjian() { push('Roster Ujian', pRosterUjian, { sub: 'Semua kelas • Wustha, Ulya, Salafi' }); }
+function urutKelasUjian(a, b) {
+  const J = { Wustha: 0, Ulya: 1, Salafi: 2 }, ka = S.B.kelas.find(k => k.nama === a) || {}, kb = S.B.kelas.find(k => k.nama === b) || {};
+  const na = parseInt((String(a).match(/\d+/) || [99])[0], 10), nb = parseInt((String(b).match(/\d+/) || [99])[0], 10);
+  return ((J[ka.jenjang] === undefined ? 3 : J[ka.jenjang]) - (J[kb.jenjang] === undefined ? 3 : J[kb.jenjang])) || (na - nb) || String(a).localeCompare(String(b), 'id');
+}
+async function pRosterUjian() {
+  const t = loading(3); let d;
+  try { d = await api('ujian.list', {}); } catch (e) { if (alive(t)) view('<div class="card">' + empty(e.message, 'info') + '</div>'); return; }
+  if (!alive(t)) return;
+  const hi = d.hariIni || todayStr(), santri = isSantri(), me_ = me().username;
+  let h = '';
+  if (d.boleh) h += '<button class="link" style="display:flex;align-items:center;gap:6px;margin:0 4px 10px" onclick="goAkademik(\'ujian\')">' + ic('edit') + ' Kelola roster ujian (Akademik)</button>';
+  // Jadwal saya di atas
+  const saya = d.items.filter(x => santri ? (x.kelas === me().kelas || x.saya) : x.saya).filter(x => x.tanggal >= hi);
+  h += '<div class="sec"><h3>' + (santri ? 'Jadwal Ujian Saya' : 'Jadwal Pengawas Saya') + '</h3></div><div class="card">' +
+    (saya.length ? '<div class="list">' + ujianSatukan(saya).map(x => ujianBarisHtml(x, hi, true)).join('') + '</div>'
+      : empty(santri ? 'Belum ada jadwal ujian untuk kelas Anda.' : 'Anda tidak bertugas sebagai pengawas.', 'shield')) + '</div>';
+  // Semua kelas: Wustha → Ulya → Salafi, kelas 1 → 6
+  const kelasAda = Array.from(new Set(d.items.map(x => x.kelas))).sort(urutKelasUjian);
+  if (!kelasAda.length) h += '<div class="card">' + empty('Belum ada roster ujian.', 'cal') + '</div>';
+  let jjLama = '';
+  kelasAda.forEach(k => {
+    const kj = (S.B.kelas.find(z => z.nama === k) || {}).jenjang || 'Lainnya';
+    if (kj !== jjLama) { jjLama = kj; h += '<div class="ujjj">' + esc(kj === 'Wustha' ? 'PDF Wustha' : kj === 'Ulya' ? 'PDF Ulya' : kj) + '</div>'; }
+    const L = d.items.filter(x => x.kelas === k);
+    h += '<div class="sec"><h3>' + esc(k) + '</h3><span class="small muted">' + L.length + ' ujian</span></div><div class="card"><div class="list">' +
+      L.map(x => ujianBarisHtml(x, hi, false)).join('') + '</div></div>';
+  });
+  view(h);
 }
 </script>
 </body>
