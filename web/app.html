@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.24.0">
+<meta name="alhuda-app" content="2.25.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -1195,7 +1195,8 @@ const Q = {
 
 const NO_CACHE = { 'chat.unread': 1 };
 const FRESH_MS = { 'chat.contacts': 6000, 'chat.thread': 3000, 'dashboard': 10000, boot: 30000 };
-S.fetchedAt = {};
+let FA_ = {};
+Object.defineProperty(S, 'fetchedAt', { configurable: true, get() { return FA_; }, set(v) { FA_ = v || {}; if (!Object.keys(FA_).length && S.B) cekVersi(true); } });
 async function api(action, params, silent) {
   params = params || {};
   if (action === 'login' || action === 'publicInfo') return rawApi(action, params, silent);
@@ -1212,12 +1213,13 @@ async function readApi(action, params, silent) {
   }
   const k = ckey(action, params);
   const c = cget(k);
-  if (c !== undefined) { bgFetch(action, params, k, c); return c; }
+  if (c !== undefined) { segarkan(action, params, k, c); return c; }
   if (!isOnline()) { setOnline(false); throw new Error('Anda sedang offline dan data ini belum tersimpan di perangkat. Sambungkan internet lalu coba lagi.'); }
   try {
     S.fetchedAt[k] = Date.now();
-    const d = withPending(action, params, await rawApi(action, params, silent));
-    cset(k, d, action, params); setOnline(true); return d;
+    const r = await ambilSatu(action, params, silent);
+    const d = withPending(action, params, r.data);
+    cset(k, d, action, params); if (r.dep) metaSet(k, r.dep, r.vt); setOnline(true); return d;
   } catch (e) {
     delete S.fetchedAt[k];
     if (e.net) { setOnline(false); throw new Error('Koneksi bermasalah dan data ini belum tersimpan di perangkat. Coba lagi sebentar lagi.'); }
@@ -1231,14 +1233,126 @@ function bgFetch(action, params, k, old) {
   // perubahan di antrean belum terkirim → kirim dulu, baru ambil data baru (agar tampilan tidak mundur)
   if (hasPending() && action.indexOf('chat.') !== 0) { flush(); return; }
   S.fetchedAt[k] = now;
-  rawApi(action, params, true).then(d => {
+  ambilSatu(action, params, true).then(r => {
     setOnline(true);
-    d = withPending(action, params, d);
+    const d = withPending(action, params, r.data);
     const changed = JSON.stringify(d) !== JSON.stringify(old);
-    cset(k, d, action, params);
+    cset(k, d, action, params); if (r.dep) metaSet(k, r.dep, r.vt);
     if (changed) onFresh(action, params, d);
   }).catch(e => { delete S.fetchedAt[k]; if (e.net) setOnline(false); });
 }
+/* =============================================================
+ *  v2.25: SINKRON CERDAS — data cukup diunduh sekali.
+ *  Tiap data menyimpan sumbernya (sheet) & waktu diambil. Aplikasi hanya menanyakan
+ *  "sheet mana yang berubah" (sync.versi, sangat ringan), lalu mengunduh ulang data
+ *  yang sumbernya berubah saja. Data lain dibuka langsung dari perangkat.
+ * ============================================================= */
+const SINKRON = { 'absen.form': 1, 'absen.rekap': 1, 'absen.rekapKelas': 1, 'asrama.dok': 1, 'asrama.list': 1, 'asrama.piket': 1, boot: 1, 'chat.contacts': 1, 'chat.thread': 1,
+  dashboard: 1, 'grup.info': 1, 'haris.catatan': 1, 'haris.list': 1, 'iuran.get': 1, 'izinKeluar.list': 1, 'izinPulang.list': 1, 'jamaah.akses': 1, 'jamaah.form': 1, 'kabilah.list': 1,
+  'kelas.list': 1, 'logo.get': 1, 'mengulang.list': 1, 'nilai.grid': 1, 'nilai.mapel': 1, 'pelanggaran.list': 1, 'pemberitahuan': 1, 'pengajuan.list': 1, 'pengumuman.list': 1,
+  'portal.list': 1, 'post.list': 1, 'profil.get': 1, 'raport.data': 1, 'raport.periods': 1, 'roster.list': 1, 'saldo.get': 1, 'saldo.summary': 1, 'settings.get': 1, 'tahunan.get': 1,
+  'users.list': 1, 'verif.get': 1, 'publik.kelola': 1, 'notif.saya': 1, 'peran.list': 1, 'wali.list': 1, 'ujian.list': 1, 'ujian.pengawas': 1, 'gabungan.list': 1,
+  'kelasSaya.info': 1, 'kelasSaya.kas': 1, 'kelasSaya.piket': 1 };
+/** Selalu diperbarui berkala (data langsung / bergantung jam). */
+const VOLATIL = { dashboard: 1, 'chat.contacts': 1, 'chat.thread': 1, 'grup.info': 1, 'notif.saya': 1, 'ujian.pengawas': 1 };
+/** Bergantung tanggal hari ini → diperiksa ulang sekali sehari. */
+const HARIAN = { boot: 1, 'ujian.list': 1, pemberitahuan: 1, 'absen.form': 1, 'jamaah.form': 1, 'nilai.grid': 1, 'kelasSaya.info': 1 };
+function metaKunci() { return 'alhuda_meta_' + String(uname()).toLowerCase(); }
+function verKunci() { return 'alhuda_ver_' + String(uname()).toLowerCase(); }
+function metaAll() {
+  if (!S.M || S.Mu !== uname()) { S.Mu = uname(); try { S.M = JSON.parse(store.get(metaKunci()) || '{}') || {}; } catch (e) { S.M = {}; } }
+  return S.M;
+}
+function verAll() {
+  if (!S.V || S.Vu !== uname()) { S.Vu = uname(); try { S.V = JSON.parse(store.get(verKunci()) || '{}') || {}; } catch (e) { S.V = {}; } }
+  return S.V;
+}
+let metaT_ = null;
+function metaSet(k, dep, vt, unduh) {
+  const M = metaAll(), lama = M[k];
+  M[k] = { d: (dep || []).join('|'), t: +vt || 0, h: todayStr(), u: unduh ? APP_VER : (lama && lama.u) || '' };
+  clearTimeout(metaT_); metaT_ = setTimeout(metaSimpan, 500);
+}
+function metaSimpan() { try { store.set(metaKunci(), JSON.stringify(metaAll())); } catch (e) {} }
+/** true bila data tersimpan perlu diambil ulang (sumbernya berubah / belum diketahui). */
+function basi(k, action) {
+  const m = metaAll()[k];
+  if (!m) return true;
+  if (HARIAN[action] && m.h !== todayStr()) return true;
+  const V = verAll();
+  return String(m.d || '').split('|').some(sh => sh && V[sh] && V[sh] > m.t);
+}
+/** Ambil satu data dari server beserta sumbernya. */
+async function ambilSatu(action, params, silent) {
+  if (SINKRON[action] && !S.tanpaSinkron) {
+    const res = await rawApi('sync.batch', { items: [[action, params]] }, silent), r = res && res[0];
+    if (r && r.ok) return r;
+    if (r && /^Aksi tidak diizinkan/.test(r.error || '')) { /* server lama → cara biasa */ }
+    else throw new Error((r && r.error) || 'Gagal memuat data.');
+  }
+  return { data: await rawApi(action, params, silent) };
+}
+/** Data dibuka dari perangkat; diambil ulang dari server hanya bila perlu. */
+function segarkan(action, params, k, old) {
+  if (VOLATIL[action] || S.tanpaSinkron) return bgFetch(action, params, k, old);
+  if (basi(k, action)) {
+    if (S.fetchedAt[k] && Date.now() - S.fetchedAt[k] < 5000) return;
+    delete S.fetchedAt[k]; return bgFetch(action, params, k, old);
+  }
+  cekVersi();
+}
+/** Tanyakan ke server sheet mana yang berubah; ambil ulang hanya data yang terdampak. */
+function cekVersi(paksa) {
+  if (!S.token || !S.B) return;
+  if (paksa) { clearTimeout(S.cvT); S.cvT = setTimeout(cekVersiJalan, 350); return; }
+  if (S.versiAt && Date.now() - S.versiAt < 20000) return;
+  cekVersiJalan();
+}
+async function cekVersiJalan() {
+  if (!S.token || !S.B || !isOnline() || S.tanpaSinkron) return;
+  if (S.cvJalan) { S.cvLagi = true; return; }
+  S.cvJalan = true; S.versiAt = Date.now();
+  try {
+    const r = await rawApi('sync.versi', {}, true);
+    if (!r || !r.v) return;
+    S.V = r.v; S.Vu = uname(); store.set(verKunci(), JSON.stringify(S.V));
+    const M = metaAll(), pre = CP(), list = [];
+    Object.keys(M).forEach(k => {
+      if (k.indexOf(pre) !== 0) return;
+      const rest = k.slice(pre.length), i = rest.indexOf(':'), a = rest.slice(0, i);
+      if (VOLATIL[a] || !SINKRON[a] || !basi(k, a)) return;
+      let p; try { p = JSON.parse(rest.slice(i + 1)); } catch (e) { return; }
+      list.push([a, p]);
+    });
+    if (list.length) {
+      list.sort((x, y) => (y[0] === 'boot') - (x[0] === 'boot'));
+      // sisanya (bila sangat banyak) diambil saat halamannya dibuka
+      const berubah = await ambilBanyak(list.slice(0, 120));
+      if (berubah) softRefresh();
+    }
+  } catch (e) { if (e && /Aksi tidak dikenal/.test(e.message || '')) S.tanpaSinkron = true; if (e && e.net) setOnline(false); }
+  finally { S.cvJalan = false; if (S.cvLagi) { S.cvLagi = false; setTimeout(cekVersiJalan, 300); } }
+}
+/** Ambil banyak data sekaligus (20 per permintaan). Mengembalikan true bila ada yang berubah. */
+async function ambilBanyak(list, unduh, onBatch) {
+  let berubah = false;
+  for (let i = 0; i < list.length; i += 20) {
+    const b = list.slice(i, i + 20);
+    if (!S.B || !isOnline()) { const e = new Error('offline'); e.net = true; throw e; }
+    const res = await rawApi('sync.batch', { items: b }, true);
+    res.forEach((r, j) => {
+      if (!r || !r.ok) return;
+      const [a, p] = b[j], k = ckey(a, p), lama = cgetRaw(k), d = withPending(a, p, r.data);
+      if (lama !== JSON.stringify(d)) { cset(k, d, a, p); if (lama) berubah = true; if (a === 'boot') { S.B = d; VMAP_B = null; } }
+      if (r.dep) metaSet(k, r.dep, r.vt, unduh);
+      S.fetchedAt[k] = Date.now();
+    });
+    if (onBatch) onBatch(b.length);
+  }
+  return berubah;
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.B) cekVersi(); });
+setInterval(() => { if (!document.hidden && S.B) cekVersi(); }, 60000);
 /** Pesan chat yang masih di antrean tetap ditampilkan walau data server diperbarui. */
 function withPending(action, params, d) {
   if (action !== 'chat.thread' || !Array.isArray(d)) return d;
@@ -1660,6 +1774,7 @@ async function startApp() {
   try { BR && BR.setUser && BR.setUser(S.B.user.username); } catch (e) {}
   // Unduh SEMUA data cukup sekali: saat aplikasi pertama dipasang / dibuka di akun ini, atau setelah aplikasi diperbarui.
   if (!unduhSelesai()) setTimeout(() => unduhSemua(), 1200);
+  else setTimeout(() => cekVersi(true), 1500);
 }
 const APP_VER = ((document.querySelector('meta[name="alhuda-app"]') || {}).content) || '1';
 function unduhKunci() { return 'alhuda_unduh_' + (S.B ? String(S.B.user.username).toLowerCase() : ''); }
@@ -1732,7 +1847,10 @@ async function unduhSemua() {
   let gagalJaringan = false, berubah = false;
   const jalankan = async list => {
     const sudah = S.unduhSudah || (S.unduhSudah = {});
-    list = list.filter(x => { const k = ckey(x[0], x[1]); if (sudah[k]) return false; sudah[k] = 1; return true; });
+    const M = metaAll();
+    list = list.filter(x => { const k = ckey(x[0], x[1]); if (sudah[k]) return false; sudah[k] = 1;
+      const m = M[k]; if (m && m.u === APP_VER && cgetRaw(k) && !basi(k, x[0])) return false;   // sudah terunduh sebelumnya (dilanjutkan)
+      return true; });
     S.syncTot += list.length; setSync(0);
     const batch = []; for (let i = 0; i < list.length; i += 20) batch.push(list.slice(i, i + 20));
     let bi = 0;
@@ -1746,6 +1864,7 @@ async function unduhSemua() {
             if (!r || !r.ok) return;
             const [a, p] = b[i], k = ckey(a, p), lama = cgetRaw(k), d = withPending(a, p, r.data);
             if (lama !== JSON.stringify(d)) { cset(k, d, a, p); if (lama) berubah = true; if (a === 'boot') S.B = d; }
+            if (r.dep) metaSet(k, r.dep, r.vt, true);
             S.fetchedAt[k] = Date.now();
           });
         } catch (e) { if (e.net) { gagalJaringan = true; return; } b.forEach(x => delete sudah[ckey(x[0], x[1])]); }
@@ -1758,7 +1877,7 @@ async function unduhSemua() {
     if (hasPending()) await flush();
     await jalankan(daftarUnduh());
     if (!gagalJaringan) await jalankan(daftarUnduh2());
-    if (!gagalJaringan) { store.set(unduhKunci(), APP_VER); S.unduhSudah = null; toast('Semua data sudah tersimpan di perangkat.', 'ok'); }
+    if (!gagalJaringan) { store.set(unduhKunci(), APP_VER); S.unduhSudah = null; metaSimpan(); toast('Semua data sudah tersimpan di perangkat.', 'ok'); }
     if (berubah) { try { topBar(); const nb = $('#nbrand'); if (nb) nb.innerHTML = brandHtml(); } catch (e) {} softRefresh(); }
   } catch (e) {}
   setSync(-1); S.sinkronJalan = false;
@@ -5379,7 +5498,7 @@ function pindahServer(url) {
   try { BR && BR.setApiUrl && BR.setApiUrl(url || ''); } catch (e) {}
   ['alhuda_token', 'alhuda_tema_app', 'alhuda_tema_kunci', 'alhuda_istilah_lembaga'].forEach(k => store.set(k, null));
   try { BR && BR.setToken && BR.setToken(''); } catch (e) {}
-  try { Object.keys(localStorage).filter(k => k.indexOf('alhuda_unduh_') === 0 || k.indexOf('c:') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { Object.keys(localStorage).filter(k => k.indexOf('alhuda_unduh_') === 0 || k.indexOf('alhuda_meta_') === 0 || k.indexOf('alhuda_ver_') === 0 || k.indexOf('c:') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {}
   toast('Server diganti. Memuat ulang…', 'ok');
   setTimeout(() => location.reload(), 900);
 }
