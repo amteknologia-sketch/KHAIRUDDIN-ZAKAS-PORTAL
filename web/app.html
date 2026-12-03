@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.25.0">
+<meta name="alhuda-app" content="2.29.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -42,6 +42,9 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .banner:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
 .banner .hi{font-size:12px;opacity:.9}.banner .nm{font-size:18px;font-weight:800;margin:2px 0}
 .banner .un{font-size:12px;opacity:.85}
+.card.izlw{background:rgba(239,68,68,.08)!important;border:1px solid rgba(239,68,68,.35)!important}.izlwb{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#b91c1c;background:rgba(239,68,68,.14);border-radius:999px;padding:2px 9px;margin-top:6px}
+.izbt{font-size:12.5px;opacity:.85;margin-top:2px}.izlbl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;cursor:pointer;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:inherit}
+.izlbl.lw{background:#fee2e2;color:#b91c1c}.izlbl svg{width:13px;height:13px}.izr{margin-top:4px;border-radius:12px;background:var(--soft,#f1f5f3);padding:10px 12px;font-size:12.5px}.izr .it2{padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}.izr .it2:first-of-type{border-top:0}.izr .it2.lw{color:#b91c1c}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tag{background:rgba(255,255,255,.18);padding:4px 9px;border-radius:20px;font-size:11px;font-weight:600}
 .banner .dt{margin-top:10px;font-size:11.5px;opacity:.9;display:flex;gap:6px;align-items:center}
@@ -1146,7 +1149,7 @@ function rawApi(action, params, silent) {
  *  - Setiap perubahan membawa _cid unik → server tidak mencatat dua kali.
  * ============================================================= */
 const WRITE_RE = /\.(save|delete|send|kembali|naik)$/;
-const ONLINE_ONLY = { 'raport.lengkap.save': 'Menyimpan data raport', 'gabungan.save': 'Menyimpan kelas gabungan', 'gabungan.delete': 'Menghapus kelas gabungan', 'ujian.ganti': 'Menetapkan guru pengganti', 'ujian.ganti.batal': 'Membatalkan guru pengganti', 'ujian.save': 'Menyimpan roster ujian', 'ujian.delete': 'Menghapus jadwal ujian', 'ujian.bersihkan': 'Mengosongkan roster ujian', 'ujian.sesi.save': 'Menyimpan sesi ujian', 'ujian.sesi.delete': 'Menghapus sesi ujian', 'rosterAju.save': 'Mengajukan roster', 'rosterAju.putuskan': 'Memutuskan pengajuan roster', 'rosterAju.batal': 'Membatalkan pengajuan', 'kop.contoh': 'Cetak PDF', 'kop.upload': 'Mengunggah kop surat', 'kop.reset': 'Menghapus kop surat', 'dev.santriAdmin.set': 'Mengatur santri admin', 'kelasSaya.vote': 'Voting pengurus', 'kelasSaya.voteReset': 'Mengulang voting', 'kelasSaya.kasSave': 'Mencatat kas', 'kelasSaya.kasDelete': 'Menghapus kas', 'kelasSaya.piketSave': 'Mengatur piket', 'kelasSaya.petugasAbsen': 'Menunjuk petugas absen', 'kelasPost.umum': 'Mengatur postingan kelas', 'chat.arsip': 'Mengarsipkan chat', 'chat.bersihkan': 'Menghapus chat', 'chat.blokir': 'Memblokir pengguna', 'guruKhusus.set': 'Mengatur Guru Khusus', 'gh.save': 'Mengubah file di GitHub', 'gh.delete': 'Menghapus file di GitHub', 'gh.config.save': 'Mengatur GitHub', 'gh.banner.upload': 'Mengunggah banner', 'gh.banner.save': 'Mengatur banner', 'gh.banner.hapus': 'Menghapus banner', 'dev.login.save': 'Mengatur login pengembang', 'dev.tema.save': 'Mengatur tema aplikasi', 'sesi.save': 'Mengatur sesi', 'sesi.delete': 'Menghapus sesi', 'wali.save': 'Mengatur wali kelas', 'peran.save': 'Mengatur peran', 'peran.delete': 'Menghapus peran', 'peran.pulihkan': 'Memulihkan peran', 'admin.resetSandi': 'Reset kata sandi', 'admin.aktif': 'Mengunci / membuka akun', 'post.fotoTambah': 'Mengunggah foto', 'publik.ajukan': 'Mengajukan ke layar utama', 'publik.turunkan': 'Menurunkan dari layar utama', 'publik.putuskan': 'Verifikasi layar utama', 'publik.komentarPutuskan': 'Verifikasi komentar', 'profil.publik': 'Mengubah visibilitas akun', 'profil.password': 'Ganti kata sandi', 'profil.photo': 'Unggah foto profil', 'raport.pdf': 'Cetak PDF', 'iuran.pdf': 'Cetak PDF', 'tahunan.pdf': 'Cetak PDF', 'settings.save': 'Mengubah pengaturan aplikasi', 'logo.upload': 'Mengganti logo', 'logo.reset': 'Mengganti logo', 'profil.galeriAdd': 'Menambah foto galeri', 'profil.galeriDelete': 'Menghapus foto galeri', 'chat.file': 'Mengirim foto, video, atau dokumen', 'iuran.laporan': 'Cetak laporan PDF', 'tahunan.laporan': 'Cetak laporan PDF', 'grup.save': 'Menyimpan grup', 'grup.keluar': 'Keluar dari grup', 'chat.forward': 'Meneruskan pesan', 'chat.edit': 'Mengedit pesan', 'chat.hapus': 'Menghapus pesan', 'haris.save': 'Menyimpan daftar haris', 'haris.delete': 'Menghapus kelompok haris', 'asrama.save': 'Menyimpan asrama', 'asrama.delete': 'Menghapus asrama', 'asrama.dokAdd': 'Mengunggah dokumentasi', 'asrama.dokDelete': 'Menghapus dokumentasi', 'kabilah.save': 'Menyimpan kabilah', 'kabilah.delete': 'Menghapus kabilah', 'post.save': 'Menyimpan postingan', 'post.delete': 'Menghapus postingan', 'post.bagikan': 'Membagikan postingan', 'pengajuan.terima': 'Menerima santri baru', 'pengajuan.tolak': 'Menolak pengajuan', 'verif.save': 'Menyimpan data verifikasi', 'verif.upload': 'Mengunggah dokumen', 'verif.hapusFile': 'Menghapus dokumen', 'kelas.save': 'Menyimpan kelas', 'kelas.delete': 'Menghapus kelas' };
+const ONLINE_ONLY = { 'raport.lengkap.save': 'Menyimpan data raport', 'gabungan.save': 'Menyimpan kelas gabungan', 'gabungan.delete': 'Menghapus kelas gabungan', 'ujian.ganti': 'Menetapkan guru pengganti', 'ujian.ganti.batal': 'Membatalkan guru pengganti', 'ujian.save': 'Menyimpan roster ujian', 'ujian.delete': 'Menghapus jadwal ujian', 'ujian.bersihkan': 'Mengosongkan roster ujian', 'ujian.sesi.save': 'Menyimpan sesi ujian', 'ujian.sesi.delete': 'Menghapus sesi ujian', 'rosterAju.save': 'Mengajukan roster', 'rosterAju.putuskan': 'Memutuskan pengajuan roster', 'rosterAju.batal': 'Membatalkan pengajuan', 'kop.contoh': 'Cetak PDF', 'kop.upload': 'Mengunggah kop surat', 'kop.reset': 'Menghapus kop surat', 'dev.santriAdmin.set': 'Mengatur santri admin', 'kelasSaya.vote': 'Voting pengurus', 'kelasSaya.voteReset': 'Mengulang voting', 'kelasSaya.kasSave': 'Mencatat kas', 'kelasSaya.kasDelete': 'Menghapus kas', 'kelasSaya.piketSave': 'Mengatur piket', 'kelasSaya.petugasAbsen': 'Menunjuk petugas absen', 'kelasPost.umum': 'Mengatur postingan kelas', 'chat.arsip': 'Mengarsipkan chat', 'chat.bersihkan': 'Menghapus chat', 'chat.blokir': 'Memblokir pengguna', 'guruKhusus.set': 'Mengatur Guru Khusus', 'gh.save': 'Mengubah file di GitHub', 'gh.delete': 'Menghapus file di GitHub', 'gh.config.save': 'Mengatur GitHub', 'gh.banner.upload': 'Mengunggah banner', 'gh.banner.save': 'Mengatur banner', 'gh.banner.hapus': 'Menghapus banner', 'dev.login.save': 'Mengatur login pengembang', 'dev.tema.save': 'Mengatur tema aplikasi', 'sesi.save': 'Mengatur sesi', 'sesi.delete': 'Menghapus sesi', 'wali.save': 'Mengatur wali kelas', 'peran.save': 'Mengatur peran', 'peran.delete': 'Menghapus peran', 'peran.pulihkan': 'Memulihkan peran', 'admin.resetSandi': 'Reset kata sandi', 'admin.aktif': 'Mengunci / membuka akun', 'post.fotoTambah': 'Mengunggah foto', 'publik.ajukan': 'Mengajukan ke layar utama', 'publik.turunkan': 'Menurunkan dari layar utama', 'publik.putuskan': 'Verifikasi layar utama', 'publik.komentarPutuskan': 'Verifikasi komentar', 'profil.publik': 'Mengubah visibilitas akun', 'profil.password': 'Ganti kata sandi', 'profil.photo': 'Unggah foto profil', 'raport.pdf': 'Cetak PDF', 'iuran.pdf': 'Cetak PDF', 'tahunan.pdf': 'Cetak PDF', 'saldo.pdf': 'Cetak PDF', 'izin.riwayatPdf': 'Cetak PDF', 'cetak.roster': 'Cetak PDF', 'cetak.ujian': 'Cetak PDF', 'cetak.data': 'Cetak PDF', 'nilai.rekapPdf': 'Cetak PDF', 'settings.save': 'Mengubah pengaturan aplikasi', 'logo.upload': 'Mengganti logo', 'logo.reset': 'Mengganti logo', 'profil.galeriAdd': 'Menambah foto galeri', 'profil.galeriDelete': 'Menghapus foto galeri', 'chat.file': 'Mengirim foto, video, atau dokumen', 'iuran.laporan': 'Cetak laporan PDF', 'tahunan.laporan': 'Cetak laporan PDF', 'grup.save': 'Menyimpan grup', 'grup.keluar': 'Keluar dari grup', 'chat.forward': 'Meneruskan pesan', 'chat.edit': 'Mengedit pesan', 'chat.hapus': 'Menghapus pesan', 'haris.save': 'Menyimpan daftar haris', 'haris.delete': 'Menghapus kelompok haris', 'asrama.save': 'Menyimpan asrama', 'asrama.delete': 'Menghapus asrama', 'asrama.dokAdd': 'Mengunggah dokumentasi', 'asrama.dokDelete': 'Menghapus dokumentasi', 'kabilah.save': 'Menyimpan kabilah', 'kabilah.delete': 'Menghapus kabilah', 'post.save': 'Menyimpan postingan', 'post.delete': 'Menghapus postingan', 'post.bagikan': 'Membagikan postingan', 'pengajuan.terima': 'Menerima santri baru', 'pengajuan.tolak': 'Menolak pengajuan', 'verif.save': 'Menyimpan data verifikasi', 'verif.upload': 'Mengunggah dokumen', 'verif.hapusFile': 'Menghapus dokumen', 'kelas.save': 'Menyimpan kelas', 'kelas.delete': 'Menghapus kelas' };
 S.online = true;
 function isOnline() { try { if (BR && BR.isOnline) return !!BR.isOnline(); } catch (e) {} return navigator.onLine !== false; }
 function uname() { return (S.B && S.B.user && S.B.user.username) || store.get('alhuda_uname') || '_'; }
@@ -1252,11 +1255,11 @@ const SINKRON = { 'absen.form': 1, 'absen.rekap': 1, 'absen.rekapKelas': 1, 'asr
   'kelas.list': 1, 'logo.get': 1, 'mengulang.list': 1, 'nilai.grid': 1, 'nilai.mapel': 1, 'pelanggaran.list': 1, 'pemberitahuan': 1, 'pengajuan.list': 1, 'pengumuman.list': 1,
   'portal.list': 1, 'post.list': 1, 'profil.get': 1, 'raport.data': 1, 'raport.periods': 1, 'roster.list': 1, 'saldo.get': 1, 'saldo.summary': 1, 'settings.get': 1, 'tahunan.get': 1,
   'users.list': 1, 'verif.get': 1, 'publik.kelola': 1, 'notif.saya': 1, 'peran.list': 1, 'wali.list': 1, 'ujian.list': 1, 'ujian.pengawas': 1, 'gabungan.list': 1,
-  'kelasSaya.info': 1, 'kelasSaya.kas': 1, 'kelasSaya.piket': 1 };
+  'kelasSaya.info': 1, 'kelasSaya.kas': 1, 'kelasSaya.piket': 1, 'izin.riwayat': 1 };
 /** Selalu diperbarui berkala (data langsung / bergantung jam). */
-const VOLATIL = { dashboard: 1, 'chat.contacts': 1, 'chat.thread': 1, 'grup.info': 1, 'notif.saya': 1, 'ujian.pengawas': 1 };
+const VOLATIL = { 'izinKeluar.list': 1, 'izinPulang.list': 1, dashboard: 1, 'chat.contacts': 1, 'chat.thread': 1, 'grup.info': 1, 'notif.saya': 1, 'ujian.pengawas': 1 };
 /** Bergantung tanggal hari ini → diperiksa ulang sekali sehari. */
-const HARIAN = { boot: 1, 'ujian.list': 1, pemberitahuan: 1, 'absen.form': 1, 'jamaah.form': 1, 'nilai.grid': 1, 'kelasSaya.info': 1 };
+const HARIAN = { 'izin.riwayat': 1, boot: 1, 'ujian.list': 1, pemberitahuan: 1, 'absen.form': 1, 'jamaah.form': 1, 'nilai.grid': 1, 'kelasSaya.info': 1 };
 function metaKunci() { return 'alhuda_meta_' + String(uname()).toLowerCase(); }
 function verKunci() { return 'alhuda_ver_' + String(uname()).toLowerCase(); }
 function metaAll() {
@@ -2113,7 +2116,7 @@ PAGES.beranda = async function () {
   let h = '<div class="banner"><div class="row" style="align-items:flex-start;position:relative;z-index:1">' + avatar(u) +
     '<div class="grow"><div class="hi">Ahlan wa Sahlan,</div><div class="nm">' + esc(u.nama) + vb(u) + '</div><div class="un">@' + esc(u.username) + '</div></div></div>' +
     '<div class="tags"><span class="tag">' + (isSantri() ? 'Santri' : 'Dewan Guru') + '</span>' + peran.map(p => '<span class="tag">' + esc(p) + '</span>').join('') + (isSantri() && isAdminApp() ? '<span class="tag gk">' + ic('shield') + ' Admin</span>' : '') + (d.guruKhusus ? '<span class="tag gk">' + ic('grad') + ' Guru Khusus</span>' : '') + (d.jabatanKelas ? '<span class="tag gk">' + ic('flag') + ' ' + esc(d.jabatanKelas) + '</span>' : '') + (d.petugasAbsen ? '<span class="tag gk">' + ic('check') + ' Petugas Absen</span>' : '') + '</div>' +
-    '<div class="dt">' + ic('cal') + esc(tanggal) + '</div></div>';
+    '<div class="dt">' + ic('cal') + esc(tanggal) + '</div>' + (d.izinAktif ? '<div style="position:relative;z-index:1">' + izLabelBeranda(d.izinAktif) + '</div>' : '') + '</div>';
   h += '<div class="quick">' +
     (isSantri() ? qa('users', 'Kelas Saya', 'openKelasSaya()') : d.ujianAktif ? qa('file', 'Roster Ujian', 'openRosterUjian()') : qa('cal', 'Roster Pelajaran', 'openRoster()')) + qa('chat', 'Room Chat', 'openChat()', d.unread) +
     qa('repeat', esc(istilah()), "go('absen');S.ui.absTab='mengulang';refresh()") + qa('post', 'Postingan', 'openPostingan()', jmlBaru('post')) + '</div>';
@@ -2460,6 +2463,90 @@ async function tPelanggaran() {
       '<div class="small muted" style="margin-top:4px">Dicatat oleh ' + esc(r.oleh) + '</div></div>').join('') : '<div class="card">' + empty('Belum ada catatan pelanggaran.', 'info') + '</div>');
 }
 
+/* ---------- v2.26: Cetak Dokumen Saya ---------- */
+function tglPanjangSaja(t) { const m = String(t || '').match(/^(\d{4})-(\d{2})-(\d{2})/); const B = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']; return m ? (+m[3]) + ' ' + B[+m[2] - 1] + ' ' + m[1] : (t || ''); }
+function openCetak() { push('Cetak Dokumen Saya', pCetak, { sub: 'Disimpan sebagai PDF' }); }
+function kelasUrut() { return S.B.kelas.map(k => k.nama).sort(typeof urutKelasUjian === 'function' ? urutKelasUjian : undefined); }
+async function pCetak() {
+  const u = me(), santri = isSantri(), admin = isAdminApp(), ujianAda = !!(S.B.ujian && S.B.ujian.ada);
+  const D = [];   // [ikon, judul, keterangan, aksi]
+  if (santri || !admin) D.push(['cal', 'Roster Pelajaran', santri ? 'Roster pelajaran ' + u.kelas : 'Pilih kelas • kop lembaga, wali kelas & kepala sekolah', 'ctRoster()']);
+  else D.push(['cal', 'Roster Pelajaran', 'Pilih kelas • kop lembaga, wali kelas & kepala sekolah', 'ctRoster()']);
+  if (ujianAda) D.push(['file', 'Roster Ujian', santri ? 'Roster ujian ' + u.kelas : 'Pilih kelas • kop lembaga, wali kelas & kepala sekolah', 'ctUjian()']);
+  if (santri || admin) {
+    D.push(['wallet', 'Iuran Bulanan', santri ? 'Riwayat pembayaran iuran per tahun' : 'Pilih santri & tahun', 'ctIuran()']);
+    D.push(['wallet', 'Uang Tahunan', santri ? 'Pembayaran uang tahunan per tahun ajaran' : 'Pilih santri & tahun ajaran', 'ctTahunan()']);
+    D.push(['wallet', 'Saldo & Riwayat', santri ? 'Saldo tabungan & riwayat transaksi • ditandatangani bendahara' : 'Pilih santri • ditandatangani bendahara', 'ctSaldo()']);
+    D.push(['book', 'Raport', santri ? 'Raport per semester (2 halaman)' : 'Pilih santri & semester', 'ctRaport()']);
+  }
+  if (santri || admin || P().izinKeluar) D.push(['door', 'Riwayat Izin Keluar Sebentar', (santri ? 'Riwayat izin keluar saya' : 'Pilih santri') + ' • ditandatangani Ketua Kabag Humas', "ctIzin('keluar')"]);
+  if (santri || admin || P().izinPulang) D.push(['bus', 'Riwayat Izin Pulang', (santri ? 'Riwayat izin pulang saya' : 'Pilih santri') + ' • ditandatangani Ketua Kabag Perizinan', "ctIzin('pulang')"]);
+  if (!santri && P().rosterUjian) D.push(['book', 'Rekap Nilai', 'Rekap nilai seluruh santri (Pendidikan / Operator)', 'ctRekap()']);
+  D.push(['user', santri ? 'Data Santri' : 'Data Guru', 'Identitas dari biodata & verifikasi • kop lembaga, kepala sekolah / pimpinan', 'ctData()']);
+  if (admin) D.push(['users', 'Data Santri / Guru Lain', 'Cetak identitas pengguna mana pun (Admin)', 'ctDataLain()']);
+  let h = '<div class="card hcard small">' + ic('info') + ' Pilih dokumen, lalu PDF akan dibuat dan dapat disimpan atau dibagikan. Perlu koneksi internet.</div>';
+  h += '<div class="card menu"><div class="list">' + D.map(x => '<div class="it" onclick="' + x[3] + '"><div class="ic">' + ic(x[0]) + '</div><div class="grow"><div class="t">' + esc(x[1]) + '</div><div class="s">' + esc(x[2]) + '</div></div>' + ic('dl') + '</div>').join('') + '</div></div>';
+  if (!santri && !(S.B.verif || u.v)) h += '<div class="small muted" style="margin:0 6px">Lengkapi <a class="link" onclick="openVerif()">Verifikasi Data Saya</a> (tempat & tanggal lahir, jenis kelamin, agama) agar Data Guru tercetak lengkap.</div>';
+  else if (santri) h += '<div class="small muted" style="margin:0 6px">Data Santri diambil dari <a class="link" onclick="openVerif()">Verifikasi Data Saya</a>. Data yang belum diisi tercetak titik-titik.</div>';
+  view(h);
+}
+/** Lembar pilihan sederhana lalu cetak. fields: html; ambil(): params */
+function ctLembar(judul, isi, aksi, ambil) {
+  sheet(judul, isi + '<button class="btn full" style="margin-top:14px" id="ctgo">' + ic('dl') + ' Cetak PDF</button>');
+  $('#ctgo').onclick = function () { const p = ambil(); if (p) pdf(aksi, p, this); };
+}
+function ctPilihKelas(judul, aksi, keterangan) {
+  if (isSantri() && !isAdminApp()) return pdf(aksi, { kelas: me().kelas });
+  const ks = kelasUrut();
+  ctLembar(judul, (keterangan ? '<div class="small muted" style="margin-bottom:10px">' + esc(keterangan) + '</div>' : '') + '<div class="f"><label>Kelas</label>' + sel('ctkls', ks, S.ui.ctKls || ks[0]) + '</div>',
+    aksi, () => { S.ui.ctKls = val('ctkls'); return { kelas: S.ui.ctKls }; });
+}
+function ctRoster() { ctPilihKelas('Cetak Roster Pelajaran', 'cetak.roster'); }
+function ctUjian() { ctPilihKelas('Cetak Roster Ujian', 'cetak.ujian', 'Hanya kelas yang memiliki jadwal ujian.'); }
+function ctRekap() {
+  const ta = S.B.settings.tahun_ajaran || '', sm = String(S.B.settings.semester || '1');
+  ctLembar('Cetak Rekap Nilai', '<div class="f"><label>Tahun Ajaran</label><input class="in" id="ctta" value="' + esc(ta) + '"></div><div class="f"><label>Semester</label>' + sel('ctsm', [['1', 'Semester 1'], ['2', 'Semester 2']], sm) + '</div>',
+    'nilai.rekapPdf', () => ({ tahun_ajaran: val('ctta'), semester: val('ctsm') }));
+}
+/** Untuk admin: pilih santri dulu. */
+async function ctSantri(judul, lanjut) {
+  if (isSantri()) return lanjut(me().username);
+  let L; try { L = await api('users.list', { tipe: 'Santri' }); } catch (e) { return toast(e.message, 'err'); }
+  L = (L.items || L || []).slice().sort((a, b) => String(a.kelas).localeCompare(String(b.kelas)) || String(a.nama).localeCompare(String(b.nama)));
+  sheet(judul, '<div class="f"><label>Santri</label><select class="in" id="ctsan">' + L.map(x => opt(x.username, x.nama + ' — ' + (x.kelas || ''), S.ui.ctSan)).join('') + '</select></div><button class="btn full" id="ctnx">Lanjut</button>');
+  $('#ctnx').onclick = () => { S.ui.ctSan = val('ctsan'); closeSheet(); lanjut(S.ui.ctSan); };
+}
+function ctIuran() {
+  ctSantri('Cetak Iuran Bulanan', un => {
+    const y = new Date().getFullYear(), th = [y + 1, y, y - 1, y - 2, y - 3].map(String);
+    ctLembar('Cetak Iuran Bulanan', '<div class="f"><label>Tahun</label>' + sel('ctth', th, String(y)) + '</div>', 'iuran.pdf', () => ({ username: un, tahun: +val('ctth') }));
+  });
+}
+function ctTahunan() {
+  ctSantri('Cetak Uang Tahunan', un => {
+    const cur = S.B.settings.tahun_ajaran || '', m = cur.match(/(\d{4})/), y = m ? +m[1] : new Date().getFullYear();
+    const tas = [0, 1, 2, 3].map(i => (y - i) + '/' + (y - i + 1));
+    ctLembar('Cetak Uang Tahunan', '<div class="f"><label>Tahun Ajaran</label>' + sel('ctta', tas, cur || tas[0]) + '</div>', 'tahunan.pdf', () => ({ username: un, tahun_ajaran: val('ctta') }));
+  });
+}
+function ctIzin(j) { ctSantri(j === 'pulang' ? 'Cetak Riwayat Izin Pulang' : 'Cetak Riwayat Izin Keluar', un => pdf('izin.riwayatPdf', { username: un, jenis: j })); }
+function ctSaldo() { ctSantri('Cetak Saldo & Riwayat', un => pdf('saldo.pdf', { username: un })); }
+function ctRaport() {
+  ctSantri('Cetak Raport', async un => {
+    let P0; try { P0 = await api('raport.periods', { username: un }); } catch (e) { return toast(e.message, 'err'); }
+    if (!P0 || !P0.length) return toast('Belum ada data raport.', 'err');
+    ctLembar('Cetak Raport', '<div class="f"><label>Semester</label><select class="in" id="ctrp">' + P0.map((x, i) => opt(String(i), 'Semester ' + x.semester + ' • ' + x.tahun_ajaran + ' • ' + x.kelas, '0')).join('') + '</select></div>',
+      'raport.pdf', () => { const x = P0[+val('ctrp')]; return { username: un, kelas: x.kelas, tahun_ajaran: x.tahun_ajaran, semester: x.semester }; });
+  });
+}
+function ctData() { pdf('cetak.data', { username: me().username }); }
+async function ctDataLain() {
+  let L; try { L = await Promise.all([api('users.list', { tipe: 'Santri' }), api('users.list', { tipe: 'Guru' })]); } catch (e) { return toast(e.message, 'err'); }
+  const A = [].concat((L[0].items || L[0] || []), (L[1].items || L[1] || []));
+  ctLembar('Cetak Data Santri / Guru', '<div class="f"><label>Pengguna</label><select class="in" id="ctus">' +
+    A.map(x => opt(x.username, x.nama + ' — ' + (x.tipe === 'Guru' ? 'Guru' : (x.kelas || 'Santri')), '')).join('') + '</select></div>', 'cetak.data', () => ({ username: val('ctus') }));
+}
+
 /* ---------- Pengumuman ---------- */
 function openPengumuman() { tandaiDilihat('pengumuman'); push('Pengumuman', pPengumuman); }
 async function pPengumuman() {
@@ -2663,29 +2750,93 @@ async function tIzinKeluar() {
   const list = await api('izinKeluar.list', {});
   if (P().izinKeluar) setTimeout(() => fab(izinKeluarForm), 0);
   return (P().izinKeluar ? '<div class="muted small" style="margin:0 4px 10px">Dicatat oleh Kabag Humas. Ketuk ＋ untuk mencatat izin baru.</div>' : '') +
-    (list.length ? list.map(r => '<div class="card"><div class="row"><div class="grow"><div class="b">' + esc(r.nama) + '</div><div class="small muted">' + esc(r.kelas) + ' • ' + tgl(r.tanggal) + '</div></div><span class="st ' + (r.status === 'Kembali' ? 'ok' : 'w') + '">' + esc(r.status) + '</span></div>' +
-      '<div style="margin:8px 0">' + esc(r.keperluan) + '</div><div class="row small muted"><span>' + ic('clock') + '</span><span class="grow">Keluar ' + esc(r.jam_keluar) + (r.jam_kembali ? ' • Kembali ' + esc(r.jam_kembali) : '') + '</span>' +
+    izRiwayatTombol() +
+    (list.length ? list.map(r => '<div class="card' + (r.lewat ? ' izlw' : '') + '"><div class="row"><div class="grow"><div class="b">' + esc(r.nama) + '</div><div class="small muted">' + esc(r.kelas) + ' • ' + tgl(r.tanggal) + '</div></div><span class="st ' + (r.status === 'Kembali' ? 'ok' : r.lewat ? 'no' : 'w') + '">' + esc(r.status) + '</span></div>' +
+      '<div style="margin:8px 0">' + esc(r.keperluan) + '</div>' + (r.batasTeks ? '<div class="izbt">Batas kembali ' + esc(r.batasTeks) + '</div>' : '') + (r.lewat ? '<div class="izlwb">⚠ ' + esc(r.lewatTeks) + '</div>' : '') +
+      '<div class="row small muted" style="margin-top:6px"><span>' + ic('clock') + '</span><span class="grow">Keluar ' + esc(r.jam_keluar) + (r.jam_kembali ? ' • Kembali ' + esc(r.jam_kembali) : '') + '</span>' +
+      '<button class="btn sec sm" onclick="openRiwayatIzin(\'' + esc(r.username) + '\')">Riwayat</button>' +
       (P().izinKeluar && r.status !== 'Kembali' ? '<button class="btn sm" onclick="izinKembali(\'izinKeluar\',\'' + r.id + '\')">Tandai Kembali</button>' : '') +
       (P().hapus ? '<button class="ibtn" onclick="izinHapus(\'IzinKeluar\',\'' + r.id + '\')">' + ic('trash') + '</button>' : '') + '</div></div>').join('') : '<div class="card">' + empty('Belum ada izin keluar.', 'door') + '</div>');
 }
 function izinKeluarForm() {
-  const now = new Date(); const d = sheet('Izin Keluar Sebentar', fld('Santri', santriSelect('ks')) + fld('Keperluan', '<textarea class="in" id="kk" placeholder="Contoh: membeli kitab di pasar"></textarea>') +
-    fld('Jam Keluar', inp('kj', pad2(now.getHours()) + ':' + pad2(now.getMinutes()), 'type="time"')) + '<button class="btn full" id="ksv">Simpan</button>');
-  $('#ksv', d).onclick = async e => { busy(e.target, true); try { await run(() => api('izinKeluar.save', { username: val('ks'), keperluan: val('kk'), jam_keluar: val('kj'), tanggal: todayStr() }), 'Izin dicatat.'); refresh(); } catch (x) {} busy(e.target, false); };
+  const now = new Date(), bt = new Date(now.getTime() + 120 * 6e4);
+  const d = sheet('Izin Keluar Sebentar', fld('Santri', santriSelect('ks', '', '', un => izRiwayatMini(un))) + fld('Keperluan', '<textarea class="in" id="kk" placeholder="Contoh: membeli kitab di pasar"></textarea>') +
+    '<div id="izr"></div>' +
+    '<div class="row"><div class="grow">' + fld('Jam Keluar', inp('kj', pad2(now.getHours()) + ':' + pad2(now.getMinutes()), 'type="time"')) + '</div><div class="grow">' + fld('Batas Kembali', inp('kb', pad2(bt.getHours()) + ':' + pad2(bt.getMinutes()), 'type="time"')) + '</div></div>' +
+    '<button class="btn full" id="ksv">Simpan</button>');
+  $('#ksv', d).onclick = async e => { if (!val('ks')) return toast('Pilih santri dulu.', 'err'); busy(e.target, true); try { await run(() => api('izinKeluar.save', { username: val('ks'), keperluan: val('kk'), jam_keluar: val('kj'), batas_jam: val('kb'), tanggal: todayStr() }), 'Izin dicatat.'); refresh(); } catch (x) {} busy(e.target, false); };
 }
 async function tIzinPulang() {
   const list = await api('izinPulang.list', {});
   if (P().izinPulang) setTimeout(() => fab(izinPulangForm), 0);
   return (P().izinPulang ? '<div class="muted small" style="margin:0 4px 10px">Dicatat oleh Kabag Perizinan.</div>' : '') +
-    (list.length ? list.map(r => '<div class="card"><div class="row"><div class="grow"><div class="b">' + esc(r.nama) + '</div><div class="small muted">' + esc(r.kelas) + '</div></div><span class="st ' + (r.status === 'Kembali' ? 'ok' : 'w') + '">' + esc(r.status === 'Pulang' ? 'Sedang Pulang' : r.status) + '</span></div>' +
-      '<div style="margin:8px 0">' + esc(r.alasan) + '</div><div class="row small muted"><span class="grow">' + tgl(r.tgl_pulang) + ' → ' + (r.tgl_kembali ? tgl(r.tgl_kembali) : '?') + '</span>' +
+    izRiwayatTombol() +
+    (list.length ? list.map(r => '<div class="card' + (r.lewat ? ' izlw' : '') + '"><div class="row"><div class="grow"><div class="b">' + esc(r.nama) + '</div><div class="small muted">' + esc(r.kelas) + '</div></div><span class="st ' + (r.status === 'Kembali' ? 'ok' : r.lewat ? 'no' : 'w') + '">' + esc(r.status === 'Pulang' ? 'Sedang Pulang' : r.status) + '</span></div>' +
+      '<div style="margin:8px 0">' + esc(r.alasan) + '</div>' + (r.batasTeks ? '<div class="izbt">Batas kembali ' + esc(r.batasTeks) + '</div>' : '') + (r.lewat ? '<div class="izlwb">⚠ ' + esc(r.lewatTeks) + '</div>' : '') +
+      '<div class="row small muted" style="margin-top:6px"><span class="grow">' + tgl(r.tgl_pulang) + ' → ' + (r.status === 'Kembali' ? (r.tgl_kembali ? tgl(r.tgl_kembali) : '?') : (r.batas || r.tgl_kembali ? tgl(r.batas || r.tgl_kembali) : '?')) + '</span>' +
+      '<button class="btn sec sm" onclick="openRiwayatIzin(\'' + esc(r.username) + '\')">Riwayat</button>' +
       (P().izinPulang && r.status !== 'Kembali' ? '<button class="btn sm" onclick="izinKembali(\'izinPulang\',\'' + r.id + '\')">Sudah Kembali</button>' : '') +
       (P().hapus ? '<button class="ibtn" onclick="izinHapus(\'IzinPulang\',\'' + r.id + '\')">' + ic('trash') + '</button>' : '') + '</div></div>').join('') : '<div class="card">' + empty('Belum ada perizinan pulang.', 'bus') + '</div>');
 }
 function izinPulangForm() {
-  const d = sheet('Perizinan Pulang', fld('Santri', santriSelect('ps')) + '<div class="row"><div class="grow">' + fld('Tanggal Pulang', inp('pp', todayStr(), 'type="date"')) + '</div><div class="grow">' + fld('Rencana Kembali', inp('pk', '', 'type="date"')) + '</div></div>' +
-    fld('Alasan', '<textarea class="in" id="pa"></textarea>') + '<button class="btn full" id="psv">Simpan</button>');
-  $('#psv', d).onclick = async e => { busy(e.target, true); try { await run(() => api('izinPulang.save', { username: val('ps'), tgl_pulang: val('pp'), tgl_kembali: val('pk'), alasan: val('pa') }), 'Perizinan dicatat.'); refresh(); } catch (x) {} busy(e.target, false); };
+  const d = sheet('Perizinan Pulang', fld('Santri', santriSelect('ps', '', '', un => izRiwayatMini(un))) + '<div class="row"><div class="grow">' + fld('Tanggal Pulang', inp('pp', todayStr(), 'type="date"')) + '</div><div class="grow">' + fld('Batas Kembali', inp('pk', '', 'type="date"')) + '</div></div>' +
+    fld('Alasan', '<textarea class="in" id="pa"></textarea>') + '<div id="izr"></div><button class="btn full" id="psv" style="margin-top:12px">Simpan</button>');
+  $('#psv', d).onclick = async e => { if (!val('ps')) return toast('Pilih santri dulu.', 'err'); if (!val('pk') && !(await ask('Batas kembali belum diisi, jadi keterlambatan tidak dapat ditandai. Simpan tanpa batas?', 'Simpan'))) return; busy(e.target, true); try { await run(() => api('izinPulang.save', { username: val('ps'), tgl_pulang: val('pp'), tgl_kembali: val('pk'), alasan: val('pa') }), 'Perizinan dicatat.'); refresh(); } catch (x) {} busy(e.target, false); };
+}
+/* ---------- v2.27: Riwayat perizinan santri ---------- */
+function izLabelBeranda(z) {
+  if (!z) return '';
+  const t = z.jenis === 'Pulang' ? 'Sedang izin pulang' + (z.batasTeks ? ' • kembali ' + z.batasTeks : '') : 'Sedang izin keluar' + (z.batasTeks ? ' • kembali ' + z.batasTeks : '');
+  return '<div class="izlbl' + (z.lewat ? ' lw' : '') + '" onclick="openRiwayatIzin(me().username)">' + ic(z.lewat ? 'info' : 'clock') + esc(z.lewat ? z.lewatTeks + ' — segera kembali' : t) + '</div>';
+}
+function izRiwayatTombol() {
+  if (isSantri()) return '<button class="btn sec full" style="margin-bottom:12px" onclick="openRiwayatIzin(me().username)">' + ic('clock') + ' Riwayat Izin Saya</button>';
+  return '<button class="btn sec full" style="margin-bottom:12px" onclick="pilihRiwayatIzin()">' + ic('clock') + ' Riwayat Santri</button>';
+}
+function pilihRiwayatIzin() {
+  sheet('Riwayat Santri', '<div class="small muted" style="margin-bottom:10px">Pilih santri untuk melihat riwayat izin keluar & izin pulang, termasuk yang melewati batas.</div>' +
+    fld('Santri', santriSelect('rws', '', '', un => { closeSheet(); openRiwayatIzin(un); })));
+}
+function izItemHtml(x, ringkas) {
+  const kb = x.kembali ? (x.jenis === 'Izin Pulang' ? tgl(x.kembali) : 'pukul ' + x.kembali) : '';
+  return '<div class="' + (ringkas ? 'it2' : 'card') + (x.lewat ? (ringkas ? ' lw' : ' izlw') : '') + '">' +
+    '<div class="row" style="gap:8px"><div class="grow"><b>' + esc(tgl(x.tanggal)) + '</b>' + (x.jenis === 'Izin Keluar' && x.mulai ? ' <span class="muted small">• keluar ' + esc(x.mulai) + '</span>' : '') + '</div>' +
+    '<span class="st ' + (x.status === 'Kembali' ? 'ok' : x.lewat ? 'no' : 'w') + '">' + esc(x.status) + '</span></div>' +
+    '<div style="margin-top:4px">' + esc(x.ket || '') + '</div>' +
+    '<div class="small muted" style="margin-top:2px">' + (x.batas ? 'Batas ' + esc(x.batas) : 'Tanpa batas') + (kb ? ' • Kembali ' + esc(kb) : '') + '</div>' +
+    (x.lewat ? '<div class="izlwb">⚠ ' + esc(x.lewatTeks) + '</div>' : '') + '</div>';
+}
+/** Riwayat singkat di form izin (di bawah kolom alasan/keperluan). */
+async function izRiwayatMini(un) {
+  const el = $('#izr'); if (!el || !un) return;
+  el.innerHTML = '<div class="izr muted">Memuat riwayat santri…</div>';
+  try {
+    const d = await api('izin.riwayat', { username: un }); if (!$('#izr')) return;
+    const L = d.items.slice(0, 3);
+    $('#izr').innerHTML = '<div class="izr"><div class="row" style="gap:6px;margin-bottom:4px"><b class="grow">Riwayat terbaru</b><span class="small muted">' + d.jumlah.keluar + '× keluar • ' + d.jumlah.pulang + '× pulang</span></div>' +
+      (d.jumlah.lewat ? '<div class="izlwb" style="margin:0 0 6px">⚠ Pernah melewati batas ' + d.jumlah.lewat + ' kali</div>' : '') +
+      (d.aktif ? '<div class="small" style="color:#b45309;margin-bottom:4px">Santri ini masih memiliki izin yang belum kembali.</div>' : '') +
+      (L.length ? ['Izin Keluar', 'Izin Pulang'].map(j => { const Z = L.filter(x => x.jenis === j); return Z.length ? '<div class="small b" style="margin-top:6px">' + (j === 'Izin Keluar' ? 'Izin Keluar Sebentar' : 'Izin Pulang') + '</div>' + Z.map(x => izItemHtml(x, true)).join('') : ''; }).join('') : '<div class="muted">Belum pernah izin.</div>') +
+      '<button type="button" class="link small" style="margin-top:4px" onclick="closeSheet();openRiwayatIzin(\'' + esc(un) + '\')">Lihat semua riwayat</button></div>';
+  } catch (e) { if ($('#izr')) $('#izr').innerHTML = ''; }
+}
+function openRiwayatIzin(un) { S.ui.rwUn = un; push('Riwayat Perizinan', pRiwayatIzin, { sub: 'Izin keluar & izin pulang' }); }
+async function pRiwayatIzin() {
+  const un = S.ui.rwUn || me().username;
+  const t = loading(3); let d; try { d = await api('izin.riwayat', { username: un }); } catch (e) { if (alive(t)) view('<div class="card">' + empty(e.message, 'info') + '</div>'); return; }
+  if (!alive(t)) return;
+  let h = '<div class="card"><div class="row" style="gap:12px">' + avatar(S.B.users.find(x => String(x.username).toLowerCase() === String(un).toLowerCase()) || { nama: d.santri.nama, username: un }, 'sm') +
+    '<div class="grow"><div class="b">' + esc(d.santri.nama) + '</div><div class="small muted">' + esc(d.santri.kelas || '') + (d.santri.nis ? ' • NIS ' + esc(d.santri.nis) : '') + '</div></div></div>' +
+    '<div class="row" style="gap:8px;margin-top:12px;text-align:center">' +
+    [['Izin Keluar', d.jumlah.keluar, ''], ['Izin Pulang', d.jumlah.pulang, ''], ['Melewati Batas', d.jumlah.lewat, d.jumlah.lewat ? 'color:#b91c1c' : '']].map(k => '<div class="grow" style="background:var(--soft,#f1f5f3);border-radius:12px;padding:8px 4px"><div class="b" style="font-size:18px;' + k[2] + '">' + k[1] + '</div><div class="small muted">' + k[0] + '</div></div>').join('') + '</div>' +
+    '<div class="row" style="gap:8px;margin-top:12px"><button class="btn sm grow" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'keluar\'},this)">' + ic('dl') + ' PDF Izin Keluar</button>' +
+    '<button class="btn sm grow" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'pulang\'},this)">' + ic('dl') + ' PDF Izin Pulang</button></div></div>';
+  [['Izin Keluar', 'Izin Keluar Sebentar', 'door', 'keluar'], ['Izin Pulang', 'Izin Pulang', 'bus', 'pulang']].forEach(j => {
+    const Z = d.items.filter(x => x.jenis === j[0]);
+    h += '<div class="sec"><h3>' + j[1] + ' <span class="small muted">• ' + Z.length + ' kali</span></h3><button class="link" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'' + j[3] + '\'},this)">Cetak PDF</button></div>' +
+      (Z.length ? Z.map(x => izItemHtml(x)).join('') : '<div class="card">' + empty('Belum ada ' + j[1].toLowerCase() + '.', j[2]) + '</div>');
+  });
+  view(h);
 }
 async function izinKembali(kind, id) { const d = new Date(); await run(() => api(kind + '.kembali', { id: id, jam: pad2(d.getHours()) + ':' + pad2(d.getMinutes()), tanggal: todayStr() }), 'Status diperbarui.'); refresh(); }
 async function izinHapus(sheetName, id) { if (await ask('Hapus catatan izin ini?', 'Hapus')) { await run(() => api('izin.delete', { sheet: sheetName, id: id }), 'Dihapus.'); refresh(); } }
@@ -2909,7 +3060,7 @@ PAGES.peraturan = async function () {
   let h = '<div class="card row" style="cursor:pointer" onclick="openProfil(\'' + esc(u.username) + '\')">' + avatar(u, 'sm').replace('av sm', 'av sm" style="width:56px;height:56px;font-size:18px') + '<div class="grow"><div class="b" style="font-size:15px">' + esc(u.nama) + vb(u) + '</div><div class="small muted">@' + esc(u.username) + ' • ' + (isSantri() ? 'Santri • ' + esc(u.kelas) : 'Dewan Guru') + '</div>' +
     (!isSantri() && u.kabag ? '<div>' + u.kabag.split(',').map(x => '<span class="pillx">' + esc(x.trim()) + '</span>').join('') + '</div>' : '') + '</div></div>';
   const m = [['user', 'Profil Saya', 'Lihat profil seperti dilihat pengguna lain', 'openProfil(me().username)'],
-    ['shield', 'Verifikasi Data Saya', u.v ? 'Data sudah lengkap & terverifikasi' : (isSantri() ? 'Lengkapi data diri, orang tua & dokumen' : 'Lengkapi data diri & dokumen'), 'openVerif()'], ['edit', 'Biodata Pengguna', 'Ubah foto, data diri, privasi & galeri', 'openBiodata()'], ['palette', 'Tema Aplikasi', temaKunci() ? 'Diatur oleh Pengembang Aplikasi' : 'Warna, iOS Light, iOS Dark, Samsung, Windows', 'openTema()'], ['lock', 'Keamanan & Kata Sandi', 'Ganti kata sandi akun', 'openPassword()']];
+    ['shield', 'Verifikasi Data Saya', u.v ? 'Data sudah lengkap & terverifikasi' : (isSantri() ? 'Lengkapi data diri, orang tua & dokumen' : 'Lengkapi data diri & dokumen'), 'openVerif()'], ['edit', 'Biodata Pengguna', 'Ubah foto, data diri, privasi & galeri', 'openBiodata()'], ['file', 'Cetak Dokumen Saya', 'Roster, keuangan, raport & data diri — simpan sebagai PDF', 'openCetak()'], ['palette', 'Tema Aplikasi', temaKunci() ? 'Diatur oleh Pengembang Aplikasi' : 'Warna, iOS Light, iOS Dark, Samsung, Windows', 'openTema()'], ['lock', 'Keamanan & Kata Sandi', 'Ganti kata sandi akun', 'openPassword()']];
   if (P().pengumuman) m.push(['mega', 'Kelola Pengumuman', 'Buat & ubah pengumuman', 'openPengumuman()']);
   if (isAdminApp() || P().users || P().settings) m.push(['shield', 'Akses Khusus Admin', 'Keamanan akun, data pengguna, kelas & lembaga, tampilan & pengaturan', 'openAksesAdmin()']);
   if (!isSantri() && (S.B.kelasKelola || []).length) m.push(['users', 'Halaman Kelas', 'Kas, piket, voting pengurus & postingan kelas santri', 'pilihHalamanKelas()']);
@@ -4412,7 +4563,7 @@ async function tolakPj(i) {
  *  VERIFIKASI DATA SAYA
  * ============================================================= */
 function openVerif(un) { S.ui.vfUser = un || ''; push(un && un !== me().username ? 'Data Verifikasi' : 'Verifikasi Data Saya', pVerif, { sub: un && un !== me().username ? '@' + un : 'Lengkapi untuk mendapatkan centang biru' }); }
-const VF_LABEL = { nama_ktp: 'Nama Sesuai KTP', nisn: 'NISN', no_ktp: 'No. KTP (NIK)', no_kk: 'No. KK', alamat_ktp: 'Alamat Sesuai KTP', lembaga: 'Lembaga', asal_sekolah: 'Asal Sekolah',
+const VF_LABEL = { tempat_lahir: 'Tempat Lahir', tgl_lahir: 'Tanggal Lahir', jk: 'Jenis Kelamin', agama: 'Agama', nama_ktp: 'Nama Sesuai KTP', nisn: 'NISN', no_ktp: 'No. KTP (NIK)', no_kk: 'No. KK', alamat_ktp: 'Alamat Sesuai KTP', lembaga: 'Lembaga', asal_sekolah: 'Asal Sekolah',
   kuliah: 'Apakah kuliah?', kampus: 'Instansi Kampus', jurusan: 'Jurusan', wa: 'Nomor WhatsApp Aktif', ayah: 'Nama Ayah', ibu: 'Nama Ibu', alamat_ayah: 'Alamat Ayah', alamat_ibu: 'Alamat Ibu',
   kerja_ayah: 'Pekerjaan Ayah', kerja_ibu: 'Pekerjaan Ibu', wali: 'Nama Wali', alamat_wali: 'Alamat Wali', kerja_wali: 'Pekerjaan Wali', foto: 'Foto diri latar merah', dok_ktp: 'Dokumen KTP / Kartu Pelajar', dok_kk: 'Dokumen KK' };
 async function pVerif() {
@@ -4431,7 +4582,12 @@ async function pVerif() {
     : '<div class="card vwarn"><div class="b">Lengkapi ' + v.kurang.length + ' data lagi</div><div class="small">Belum diisi: ' + esc(v.kurang.map(k => (v.tipe === 'Guru' && k === 'dok_ktp' ? 'Dokumen KTP' : VF_LABEL[k]) || k).join(', ')) + '</div></div>';
   if (!v.admin) h += '<div class="muted small" style="margin:-4px 4px 12px">Data yang sudah disimpan tidak dapat diubah atau dihapus (kecuali nomor WhatsApp). Hubungi admin untuk mengajukan revisi.</div>';
   else h += '<div class="card hcard small">' + ic('shield') + ' Mode Admin: semua data ' + esc(v.nama) + ' dapat direvisi.</div>';
+  const fxPil = (k, ops) => kunci(k) ? fx(k) : '<div class="f"><label>' + VF_LABEL[k] + '</label><select class="in vfi" data-k="' + k + '">' + opt('', '— Pilih —', dt[k]) + ops.map(o => opt(o, o, dt[k])).join('') + '</select></div>';
+  const fxTgl = () => kunci('tgl_lahir') ? '<div class="f"><label>Tanggal Lahir</label><div class="vfl">' + esc(tglPanjangSaja(dt.tgl_lahir)) + ' <span title="Terkunci">🔒</span></div></div>'
+    : '<div class="f"><label>Tanggal Lahir</label><input class="in vfi" type="date" data-k="tgl_lahir" value="' + esc(dt.tgl_lahir || '') + '"></div>';
   h += '<div class="card"><div class="lbl" style="margin-top:0">Data Diri</div>' + fx('nama_ktp', 'maxlength="120"') + (guru ? '' : fx('nisn', 'inputmode="numeric" maxlength="12"')) +
+    '<div class="row" style="gap:10px;align-items:flex-start"><div class="grow">' + fx('tempat_lahir', 'maxlength="60" placeholder="mis. Lhokseumawe"') + '</div><div class="grow">' + fxTgl() + '</div></div>' +
+    '<div class="row" style="gap:10px;align-items:flex-start"><div class="grow">' + fxPil('jk', ['Laki-laki', 'Perempuan']) + '</div><div class="grow">' + fxPil('agama', ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu']) + '</div></div>' +
     fx('no_ktp', 'inputmode="numeric" maxlength="16" placeholder="16 digit NIK"') + fx('no_kk', 'inputmode="numeric" maxlength="16" placeholder="16 digit"') + fx('alamat_ktp', '', true) +
     (guru ? '' : (lbEdit ? '<div class="f"><label>Lembaga</label>' + sel('vflb', [['', '— Pilih lembaga —'], ['PDF Wustha', lbl('Wustha')], ['PDF Ulya', lbl('Ulya')], ['Salafi', lbl('Salafi')]], lb, 'class="vfi" data-k="lembaga" onchange="vfLembaga()"').replace('<select class="in"', '<select class="in vfi" data-k="lembaga"') + '</div>' : fx('lembaga')) +
     '<div id="vfpdf" class="' + (lb === 'PDF Wustha' || lb === 'PDF Ulya' ? '' : 'hide') + '">' + fx('asal_sekolah', 'maxlength="120"') + '</div>' +
@@ -4441,7 +4597,7 @@ async function pVerif() {
     fx('wa', 'inputmode="tel" maxlength="16" placeholder="08xxxxxxxxxx"') + '</div>';
   if (!guru) h += '<div class="card"><div class="lbl" style="margin-top:0">Orang Tua</div>' + fx('ayah') + fx('ibu') + fx('alamat_ayah', '', true) + fx('alamat_ibu', '', true) + fx('kerja_ayah') + fx('kerja_ibu') + '</div>';
   if (!guru) h += '<div class="card"><div class="lbl" style="margin-top:0">Wali</div><div class="small muted" style="margin-bottom:8px">Isi tanda "-" bila tidak ada wali.</div>' + fx('wali') + fx('alamat_wali', '', true) + fx('kerja_wali') + '</div>';
-  const adaEdit = (guru ? ['nama_ktp', 'no_ktp', 'no_kk', 'alamat_ktp', 'wa'] : VF_TEKS_KEYS).some(k => !kunci(k));
+  const adaEdit = (guru ? ['nama_ktp', 'no_ktp', 'no_kk', 'alamat_ktp', 'wa', 'tempat_lahir', 'tgl_lahir', 'jk', 'agama'] : VF_TEKS_KEYS).some(k => !kunci(k));
   if (adaEdit) h += '<button class="btn full" onclick="simpanVerif(this)" style="margin-bottom:14px">' + ic('check') + ' Simpan Data</button>';
   const slot = (k, accept) => {
     const f = v[k];
@@ -4459,7 +4615,7 @@ async function pVerif() {
     '<div class="small muted" style="margin-top:8px">Format: JPG, JPEG, PNG, atau PDF (maks. 10 MB). Dokumen hanya dapat dilihat oleh Anda dan Admin.</div></div>';
   view(h);
 }
-const VF_TEKS_KEYS = ['nama_ktp', 'nisn', 'no_ktp', 'no_kk', 'alamat_ktp', 'lembaga', 'asal_sekolah', 'kuliah', 'kampus', 'jurusan', 'wa', 'ayah', 'ibu', 'alamat_ayah', 'alamat_ibu', 'kerja_ayah', 'kerja_ibu', 'wali', 'alamat_wali', 'kerja_wali'];
+const VF_TEKS_KEYS = ['tempat_lahir', 'tgl_lahir', 'jk', 'agama', 'nama_ktp', 'nisn', 'no_ktp', 'no_kk', 'alamat_ktp', 'lembaga', 'asal_sekolah', 'kuliah', 'kampus', 'jurusan', 'wa', 'ayah', 'ibu', 'alamat_ayah', 'alamat_ibu', 'kerja_ayah', 'kerja_ibu', 'wali', 'alamat_wali', 'kerja_wali'];
 function vfLembaga() { const v = $('select[data-k=lembaga]').value; $('#vfpdf').classList.toggle('hide', !(v === 'PDF Wustha' || v === 'PDF Ulya')); $('#vfsal').classList.toggle('hide', v !== 'Salafi'); }
 function vfKuliah() { const r = $('input[name=vfku]:checked'); $$('input[name=vfku]').forEach(x => x.parentNode.classList.toggle('on', x.checked)); $('#vfkmp').classList.toggle('hide', !(r && r.value === 'Ya')); }
 async function simpanVerif(btn) {
@@ -5000,6 +5156,7 @@ function pAksesAdmin() {
   if (P().users || P().nilaiSemua) akad.push(['clock', 'Sesi & Jam Pelajaran', 'Tambah, ubah, hapus sesi per hari & jam • sesi wali kelas otomatis', 'openSesi()'],
     ['user', 'Wali Kelas', 'Tunjuk wali kelas manual, atau otomatis dari sesi wali', 'openWali()']);
   if (P().settings) akad.push(['edit', 'Istilah Kegiatan', 'Ganti istilah "' + esc(istilah()) + '" (mis. Bimbingan) & jamnya', 'openIstilah()']);
+  if (isAdminApp()) akad.push(['user', 'Ketua Kabag', 'Pilih ketua tiap kabag • penanda tangan dokumen PDF', 'openKetua()']);
   if (P().users) akad.push(['shield', 'Kabag / Peran & Hak Akses', 'Tambah, ganti nama, hapus peran beserta hak aksesnya', 'openPeran()']);
   if (P().users) akad.push(['grad', 'Daftar Kelas & Nama Lembaga', 'Tambah, ubah, hapus kelas • ubah nama lembaga (mis. ' + esc(lbl('Wustha')) + ' → SMP)', 'openKelolaKelas()']);
   if (P().settings) tampil.push(['mosque', 'Tentang Dayah & Instagram', 'Teks Tentang Dayah, alamat, lokasi & Instagram di halaman depan', 'openEditDepan()']);
@@ -5010,6 +5167,23 @@ function pAksesAdmin() {
   if (P().settings) lain.push(['gear', 'Pengaturan Aplikasi', 'Tahun ajaran, nominal iuran, kop surat, teks pesan', 'openSettings()']);
   view('<div class="card hcard small" style="display:flex;gap:10px;align-items:flex-start">' + ic('shield') + '<span>Menu ini hanya terlihat oleh Admin' + (P().dev ? ' & Pengembang Aplikasi' : '') + '. Perubahan langsung berlaku untuk semua pengguna.</span></div>' +
     g('Akun & Pengguna', akun) + g('Pengaturan Akademik', akad) + g('Tampilan & Halaman Depan', tampil) + g('Lainnya', lain));
+}
+
+/* ---------- v2.29: Ketua Kabag ---------- */
+function openKetua() { push('Ketua Kabag', pKetua, { sub: 'Penanda tangan dokumen PDF' }); }
+async function pKetua() {
+  const t = loading(4); let L; try { L = await rawApi('ketua.get', {}); } catch (e) { if (alive(t)) view('<div class="card">' + empty(e.message, 'info') + '</div>'); return; }
+  if (!alive(t)) return;
+  let h = '<div class="card hcard small">' + ic('info') + ' Pilih ketua untuk setiap kabag dari guru yang memegang kabag tersebut. Ketua menandatangani dokumen PDF, mis. Riwayat Izin Keluar (Ketua Kabag Humas) dan Riwayat Izin Pulang (Ketua Kabag Perizinan). Bila tidak dipilih, otomatis memakai anggota pertama.</div>';
+  h += '<div class="card"><div class="list">' + L.map((k, i) => '<div class="it" style="cursor:default;align-items:center"><div class="grow"><div class="t">' + esc(k.kabag) + '</div><div class="s">' +
+    (k.anggota.length ? k.anggota.length + ' anggota' + (k.ketua && !k.dipilih ? ' • otomatis: ' + esc(k.ketuaNama) : '') : 'Belum ada guru di kabag ini') + '</div></div>' +
+    (k.anggota.length ? '<select class="in" style="max-width:52%" data-i="' + i + '" onchange="simpanKetua(this)">' + opt('', '— Otomatis —', k.dipilih ? k.ketua : '') + k.anggota.map(a => opt(a.username, a.nama, k.dipilih ? k.ketua : '')).join('') + '</select>' : '') + '</div>').join('') + '</div></div>';
+  S.ui.ketuaL = L; view(h);
+}
+async function simpanKetua(el) {
+  const k = S.ui.ketuaL[+el.dataset.i]; el.disabled = true;
+  try { await rawApi('ketua.save', { kabag: k.kabag, username: el.value }); toast(el.value ? 'Ketua ' + k.kabag + ': ' + el.options[el.selectedIndex].text : 'Ketua ' + k.kabag + ' otomatis.', 'ok'); }
+  catch (e) { toast(e.message, 'err'); } finally { el.disabled = false; }
 }
 
 /* ---------- keamanan kata sandi & akun ---------- */
