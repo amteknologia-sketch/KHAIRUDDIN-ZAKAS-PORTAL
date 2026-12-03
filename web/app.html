@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.31.0">
+<meta name="alhuda-app" content="2.32.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -1161,7 +1161,7 @@ function rawApi1(action, params, silent) {
  *  - Setiap perubahan membawa _cid unik → server tidak mencatat dua kali.
  * ============================================================= */
 const WRITE_RE = /\.(save|delete|send|kembali|naik)$/;
-const ONLINE_ONLY = { 'raport.lengkap.save': 'Menyimpan data raport', 'gabungan.save': 'Menyimpan kelas gabungan', 'gabungan.delete': 'Menghapus kelas gabungan', 'ujian.ganti': 'Menetapkan guru pengganti', 'ujian.ganti.batal': 'Membatalkan guru pengganti', 'ujian.save': 'Menyimpan roster ujian', 'ujian.delete': 'Menghapus jadwal ujian', 'ujian.bersihkan': 'Mengosongkan roster ujian', 'ujian.sesi.save': 'Menyimpan sesi ujian', 'ujian.sesi.delete': 'Menghapus sesi ujian', 'rosterAju.save': 'Mengajukan roster', 'rosterAju.putuskan': 'Memutuskan pengajuan roster', 'rosterAju.batal': 'Membatalkan pengajuan', 'kop.contoh': 'Cetak PDF', 'kop.upload': 'Mengunggah kop surat', 'kop.reset': 'Menghapus kop surat', 'dev.santriAdmin.set': 'Mengatur santri admin', 'kelasSaya.vote': 'Voting pengurus', 'kelasSaya.voteReset': 'Mengulang voting', 'kelasSaya.kasSave': 'Mencatat kas', 'kelasSaya.kasDelete': 'Menghapus kas', 'kelasSaya.piketSave': 'Mengatur piket', 'kelasSaya.petugasAbsen': 'Menunjuk petugas absen', 'kelasPost.umum': 'Mengatur postingan kelas', 'chat.arsip': 'Mengarsipkan chat', 'chat.bersihkan': 'Menghapus chat', 'chat.blokir': 'Memblokir pengguna', 'guruKhusus.set': 'Mengatur Guru Khusus', 'gh.save': 'Mengubah file di GitHub', 'gh.delete': 'Menghapus file di GitHub', 'gh.config.save': 'Mengatur GitHub', 'gh.banner.upload': 'Mengunggah banner', 'gh.banner.save': 'Mengatur banner', 'gh.banner.hapus': 'Menghapus banner', 'dev.login.save': 'Mengatur login pengembang', 'dev.tema.save': 'Mengatur tema aplikasi', 'sesi.save': 'Mengatur sesi', 'sesi.delete': 'Menghapus sesi', 'wali.save': 'Mengatur wali kelas', 'peran.save': 'Mengatur peran', 'peran.delete': 'Menghapus peran', 'peran.pulihkan': 'Memulihkan peran', 'admin.resetSandi': 'Reset kata sandi', 'admin.aktif': 'Mengunci / membuka akun', 'post.fotoTambah': 'Mengunggah foto', 'publik.ajukan': 'Mengajukan ke layar utama', 'publik.turunkan': 'Menurunkan dari layar utama', 'publik.putuskan': 'Verifikasi layar utama', 'publik.komentarPutuskan': 'Verifikasi komentar', 'profil.publik': 'Mengubah visibilitas akun', 'profil.password': 'Ganti kata sandi', 'profil.photo': 'Unggah foto profil', 'raport.pdf': 'Cetak PDF', 'iuran.pdf': 'Cetak PDF', 'tahunan.pdf': 'Cetak PDF', 'saldo.pdf': 'Cetak PDF', 'izin.riwayatPdf': 'Cetak PDF', 'cetak.roster': 'Cetak PDF', 'cetak.ujian': 'Cetak PDF', 'cetak.data': 'Cetak PDF', 'nilai.rekapPdf': 'Cetak PDF', 'settings.save': 'Mengubah pengaturan aplikasi', 'logo.upload': 'Mengganti logo', 'logo.reset': 'Mengganti logo', 'profil.galeriAdd': 'Menambah foto galeri', 'profil.galeriDelete': 'Menghapus foto galeri', 'chat.file': 'Mengirim foto, video, atau dokumen', 'iuran.laporan': 'Cetak laporan PDF', 'tahunan.laporan': 'Cetak laporan PDF', 'grup.save': 'Menyimpan grup', 'grup.keluar': 'Keluar dari grup', 'chat.forward': 'Meneruskan pesan', 'chat.edit': 'Mengedit pesan', 'chat.hapus': 'Menghapus pesan', 'haris.save': 'Menyimpan daftar haris', 'haris.delete': 'Menghapus kelompok haris', 'asrama.save': 'Menyimpan asrama', 'asrama.delete': 'Menghapus asrama', 'asrama.dokAdd': 'Mengunggah dokumentasi', 'asrama.dokDelete': 'Menghapus dokumentasi', 'kabilah.save': 'Menyimpan kabilah', 'kabilah.delete': 'Menghapus kabilah', 'post.save': 'Menyimpan postingan', 'post.delete': 'Menghapus postingan', 'post.bagikan': 'Membagikan postingan', 'pengajuan.terima': 'Menerima santri baru', 'pengajuan.tolak': 'Menolak pengajuan', 'verif.save': 'Menyimpan data verifikasi', 'verif.upload': 'Mengunggah dokumen', 'verif.hapusFile': 'Menghapus dokumen', 'kelas.save': 'Menyimpan kelas', 'kelas.delete': 'Menghapus kelas' };
+const ONLINE_ONLY = { 'raport.lengkap.save': 'Menyimpan data raport', 'nilai.masuk.edit': 'Mengubah nilai', 'gabungan.save': 'Menyimpan kelas gabungan', 'gabungan.delete': 'Menghapus kelas gabungan', 'ujian.ganti': 'Menetapkan guru pengganti', 'ujian.ganti.batal': 'Membatalkan guru pengganti', 'ujian.save': 'Menyimpan roster ujian', 'ujian.delete': 'Menghapus jadwal ujian', 'ujian.bersihkan': 'Mengosongkan roster ujian', 'ujian.sesi.save': 'Menyimpan sesi ujian', 'ujian.sesi.delete': 'Menghapus sesi ujian', 'rosterAju.save': 'Mengajukan roster', 'rosterAju.putuskan': 'Memutuskan pengajuan roster', 'rosterAju.batal': 'Membatalkan pengajuan', 'kop.contoh': 'Cetak PDF', 'kop.upload': 'Mengunggah kop surat', 'kop.reset': 'Menghapus kop surat', 'dev.santriAdmin.set': 'Mengatur santri admin', 'kelasSaya.vote': 'Voting pengurus', 'kelasSaya.voteReset': 'Mengulang voting', 'kelasSaya.kasSave': 'Mencatat kas', 'kelasSaya.kasDelete': 'Menghapus kas', 'kelasSaya.piketSave': 'Mengatur piket', 'kelasSaya.petugasAbsen': 'Menunjuk petugas absen', 'kelasPost.umum': 'Mengatur postingan kelas', 'chat.arsip': 'Mengarsipkan chat', 'chat.bersihkan': 'Menghapus chat', 'chat.blokir': 'Memblokir pengguna', 'guruKhusus.set': 'Mengatur Guru Khusus', 'gh.save': 'Mengubah file di GitHub', 'gh.delete': 'Menghapus file di GitHub', 'gh.config.save': 'Mengatur GitHub', 'gh.banner.upload': 'Mengunggah banner', 'gh.banner.save': 'Mengatur banner', 'gh.banner.hapus': 'Menghapus banner', 'dev.login.save': 'Mengatur login pengembang', 'dev.tema.save': 'Mengatur tema aplikasi', 'sesi.save': 'Mengatur sesi', 'sesi.delete': 'Menghapus sesi', 'wali.save': 'Mengatur wali kelas', 'peran.save': 'Mengatur peran', 'peran.delete': 'Menghapus peran', 'peran.pulihkan': 'Memulihkan peran', 'admin.resetSandi': 'Reset kata sandi', 'admin.aktif': 'Mengunci / membuka akun', 'post.fotoTambah': 'Mengunggah foto', 'publik.ajukan': 'Mengajukan ke layar utama', 'publik.turunkan': 'Menurunkan dari layar utama', 'publik.putuskan': 'Verifikasi layar utama', 'publik.komentarPutuskan': 'Verifikasi komentar', 'profil.publik': 'Mengubah visibilitas akun', 'profil.password': 'Ganti kata sandi', 'profil.photo': 'Unggah foto profil', 'raport.pdf': 'Cetak PDF', 'iuran.pdf': 'Cetak PDF', 'tahunan.pdf': 'Cetak PDF', 'saldo.pdf': 'Cetak PDF', 'izin.riwayatPdf': 'Cetak PDF', 'cetak.roster': 'Cetak PDF', 'cetak.ujian': 'Cetak PDF', 'cetak.data': 'Cetak PDF', 'nilai.rekapPdf': 'Cetak PDF', 'settings.save': 'Mengubah pengaturan aplikasi', 'logo.upload': 'Mengganti logo', 'logo.reset': 'Mengganti logo', 'profil.galeriAdd': 'Menambah foto galeri', 'profil.galeriDelete': 'Menghapus foto galeri', 'chat.file': 'Mengirim foto, video, atau dokumen', 'iuran.laporan': 'Cetak laporan PDF', 'tahunan.laporan': 'Cetak laporan PDF', 'grup.save': 'Menyimpan grup', 'grup.keluar': 'Keluar dari grup', 'chat.forward': 'Meneruskan pesan', 'chat.edit': 'Mengedit pesan', 'chat.hapus': 'Menghapus pesan', 'haris.save': 'Menyimpan daftar haris', 'haris.delete': 'Menghapus kelompok haris', 'asrama.save': 'Menyimpan asrama', 'asrama.delete': 'Menghapus asrama', 'asrama.dokAdd': 'Mengunggah dokumentasi', 'asrama.dokDelete': 'Menghapus dokumentasi', 'kabilah.save': 'Menyimpan kabilah', 'kabilah.delete': 'Menghapus kabilah', 'post.save': 'Menyimpan postingan', 'post.delete': 'Menghapus postingan', 'post.bagikan': 'Membagikan postingan', 'pengajuan.terima': 'Menerima santri baru', 'pengajuan.tolak': 'Menolak pengajuan', 'verif.save': 'Menyimpan data verifikasi', 'verif.upload': 'Mengunggah dokumen', 'verif.hapusFile': 'Menghapus dokumen', 'kelas.save': 'Menyimpan kelas', 'kelas.delete': 'Menghapus kelas' };
 S.online = true;
 function isOnline() { try { if (BR && BR.isOnline) return !!BR.isOnline(); } catch (e) {} return navigator.onLine !== false; }
 function uname() { return (S.B && S.B.user && S.B.user.username) || store.get('alhuda_uname') || '_'; }
@@ -1267,7 +1267,7 @@ const SINKRON = { 'absen.form': 1, 'absen.rekap': 1, 'absen.rekapKelas': 1, 'asr
   'kelas.list': 1, 'logo.get': 1, 'mengulang.list': 1, 'nilai.grid': 1, 'nilai.mapel': 1, 'pelanggaran.list': 1, 'pemberitahuan': 1, 'pengajuan.list': 1, 'pengumuman.list': 1,
   'portal.list': 1, 'post.list': 1, 'profil.get': 1, 'raport.data': 1, 'raport.periods': 1, 'roster.list': 1, 'saldo.get': 1, 'saldo.summary': 1, 'settings.get': 1, 'tahunan.get': 1,
   'users.list': 1, 'verif.get': 1, 'publik.kelola': 1, 'notif.saya': 1, 'peran.list': 1, 'wali.list': 1, 'ujian.list': 1, 'ujian.pengawas': 1, 'gabungan.list': 1,
-  'kelasSaya.info': 1, 'kelasSaya.kas': 1, 'kelasSaya.piket': 1, 'izin.riwayat': 1 };
+  'kelasSaya.info': 1, 'kelasSaya.kas': 1, 'kelasSaya.piket': 1, 'izin.riwayat': 1, 'nilai.masuk': 1 };
 /** Selalu diperbarui berkala (data langsung / bergantung jam). */
 const VOLATIL = { 'izinKeluar.list': 1, 'izinPulang.list': 1, dashboard: 1, 'chat.contacts': 1, 'chat.thread': 1, 'grup.info': 1, 'notif.saya': 1, 'ujian.pengawas': 1 };
 /** Bergantung tanggal hari ini → diperiksa ulang sekali sehari. */
@@ -2942,7 +2942,7 @@ function pilihSantriBar(key, kelasBoleh) {
 }
 function targetSantri(key) { return isSantri() ? me().username : S.ui[key]; }
 async function tNilai() {
-  let h = rekapNilaiCard();
+  let h = (isSantri() ? '' : '<button class="btn sec full" style="margin-bottom:12px" onclick="openNilaiMasuk()">' + ic('book') + ' Lihat Nilai yang Masuk</button>') + rekapNilaiCard();
   if (!isSantri() && !P().nilaiSemua && !P().aksesNilai) return h;   // Operator Dayah: hanya rekap
   if (!isSantri()) { uiState('nMode', 'lihat'); h += seg('nMode', [['lihat', 'Lihat Raport'], ['input', 'Input Nilai']], 'refresh()'); if (S.ui.nMode === 'input') return h + await tInputNilai(); }
   let kb = null;
@@ -2997,6 +2997,57 @@ async function tInputNilai() {
   h += '<div class="sec"><h3>' + esc(n.mapel) + ' • ' + grid.length + ' santri</h3></div><div class="card"><div class="list">' + grid.map((s, i) => nilaiBaris(s, i, 'nv')).join('') + '</div></div>' +
     '<button class="btn full" onclick="simpanNilai(this)">Simpan Semua Nilai</button>';
   return h;
+}
+/* ---------- v2.32: Nilai yang Masuk ---------- */
+function openNilaiMasuk() {
+  S.ui.nmP = S.ui.nmP || { tahun_ajaran: S.B.settings.tahun_ajaran, semester: String(S.B.settings.semester || '1'), kelas: '', mapel: '' };
+  push('Nilai yang Masuk', pNilaiMasuk, { sub: 'Nilai input & nilai ujian' });
+}
+function tglJam(w) { const t = String(w || ''); return t ? tgl(t.slice(0, 10)) + (t.length > 11 ? ' ' + t.slice(11, 16) : '') : ''; }
+async function pNilaiMasuk() {
+  const P0 = S.ui.nmP, t = loading(4); let d;
+  try { d = await api('nilai.masuk', P0); } catch (e) { if (alive(t)) view('<div class="card">' + empty(e.message, 'info') + '</div>'); return; }
+  if (!alive(t)) return;
+  S.ui.nmD = d; P0.kelas = d.kelas; P0.mapel = d.mapel;
+  const tab = uiState('nmTab', 'masuk');
+  let h = '<div class="card"><div class="row"><div class="grow">' + fld('Tahun Ajaran', inp('nmta', d.tahun_ajaran, 'onchange="S.ui.nmP.tahun_ajaran=this.value;refresh()"')) + '</div><div class="grow">' +
+    fld('Semester', sel('nmsm', [['1', 'Semester 1'], ['2', 'Semester 2']], d.semester, 'onchange="S.ui.nmP.semester=this.value;refresh()"')) + '</div></div>' +
+    '<div class="small muted">' + (d.bolehEditSemua ? 'Anda dapat mengubah nilai & mata pelajaran; raport ikut berubah otomatis.' : 'Wali kelas dapat mengubah nilai kelasnya; selain itu hanya dapat dilihat.') + '</div></div>';
+  h += seg('nmTab', [['masuk', 'Nilai Masuk (' + d.jumlah + ')'], ['belum', 'Belum Ada Nilai (' + d.jumlahBelum + ')']], 'refresh()');
+  // pilihan kelas & pelajaran (urut dari input terbaru)
+  const chip = (cls, L, cur, semua) => '<div class="chips ' + cls + '">' + [{ nama: '' }].concat(L).map((k, i) => '<button class="chip' + (k.nama === cur ? ' on' : '') + '" data-i="' + i + '">' + esc(k.nama || semua) + '</button>').join('') + '</div>';
+  h += '<div class="sec"><h3>Kelas</h3><span class="small muted">urut input terbaru</span></div>' + chip('nmk', d.kelasList, d.kelas, 'Semua kelas');
+  h += '<div class="sec"><h3>Mata Pelajaran</h3></div>' + chip('nmm', d.mapelList, d.mapel, 'Semua pelajaran');
+  if (tab === 'masuk') {
+    h += d.items.length ? d.items.map((x, i) => '<div class="card"><div class="row" style="gap:10px;align-items:flex-start"><div class="grow"><div class="b">' + esc(x.nama) + '</div>' +
+      '<div class="small muted">' + esc(x.kelas) + ' • ' + esc(x.mapel) + '</div></div>' +
+      '<div style="text-align:center;min-width:52px"><div class="b" style="font-size:22px;line-height:1">' + esc(x.nilai) + '</div><div class="small muted">nilai</div></div></div>' +
+      '<div class="small" style="margin-top:8px;line-height:1.55">' + ic('clock') + ' Diinput ' + esc(tglJam(x.waktu)) + ' oleh <b>' + esc(x.penilaiNama || '-') + '</b>' +
+      (x.revisiNama ? '<br>' + ic('edit') + ' Direvisi oleh <b>' + esc(x.revisiNama) + '</b> • ' + esc(tglJam(x.revisiWaktu)) : '') +
+      (x.sumber === 'ujian' ? '<br><span class="izlwb" style="background:rgba(37,99,235,.12);color:#1d4ed8">Nilai ujian • Pengawas: ' + esc(x.pengawas || '-') + '</span>' : '') + '</div>' +
+      (x.bolehEdit ? '<button class="btn sec sm" style="margin-top:10px" onclick="editNilaiMasuk(' + i + ')">' + ic('edit') + ' Edit nilai / pelajaran</button>' : '') + '</div>').join('')
+      : '<div class="card">' + empty('Belum ada nilai yang masuk untuk pilihan ini.', 'book') + '</div>';
+    if (d.jumlah > d.items.length) h += '<div class="small muted" style="text-align:center">Menampilkan ' + d.items.length + ' dari ' + d.jumlah + ' nilai. Pilih kelas / pelajaran untuk mempersempit.</div>';
+  } else {
+    h += d.belum.length ? d.belum.map(b => '<div class="card"><div class="row"><div class="grow"><div class="b">' + esc(b.mapel) + '</div><div class="small muted">' + esc(b.kelas) + '</div></div>' +
+      '<span class="st w">' + b.santri.length + ' / ' + b.total + ' belum</span></div><div class="small" style="margin-top:8px;line-height:1.6">' +
+      b.santri.map((s, i) => (i + 1) + '. ' + esc(s.nama)).join('<br>') + '</div></div>').join('')
+      : '<div class="card">' + empty('Semua santri sudah memiliki nilai.', 'check') + '</div>';
+  }
+  view(h);
+  $$('.nmk .chip').forEach(b => b.onclick = () => { S.ui.nmP.kelas = ([{ nama: '' }].concat(d.kelasList))[+b.dataset.i].nama; S.ui.nmP.mapel = ''; refresh(); });
+  $$('.nmm .chip').forEach(b => b.onclick = () => { S.ui.nmP.mapel = ([{ nama: '' }].concat(d.mapelList))[+b.dataset.i].nama; refresh(); });
+}
+function editNilaiMasuk(i) {
+  const x = S.ui.nmD.items[i], ms = (S.ui.nmD.mapelKelas[x.kelas] || []).slice(); if (ms.indexOf(x.mapel) < 0) ms.unshift(x.mapel);
+  const d = sheet('Edit Nilai', '<div class="small muted" style="margin-bottom:10px"><b>' + esc(x.nama) + '</b> • ' + esc(x.kelas) + '</div>' +
+    fld('Mata Pelajaran', sel('nmem', ms, x.mapel)) + fld('Nilai (0 – 100)', inp('nmev', x.nilai, 'type="number" min="0" max="100" inputmode="decimal"')) +
+    '<div class="small muted" style="margin-bottom:10px">Perubahan langsung berlaku di raport santri.</div><button class="btn full" id="nmes">Simpan Perubahan</button>');
+  $('#nmes', d).onclick = async e => {
+    busy(e.target, true);
+    try { await rawApi('nilai.masuk.edit', { id: x.id, nilai: val('nmev'), mapel: val('nmem') }); closeSheet(); toast('Nilai ' + x.nama + ' diperbarui.', 'ok'); S.fetchedAt = {}; refresh(); }
+    catch (er) { toast(er.message, 'err'); } busy(e.target, false);
+  };
 }
 /* v2.30: setiap baris nilai punya tombol simpan sendiri */
 function nilaiBaris(s, i, cls) {
@@ -6674,7 +6725,7 @@ async function tNilaiUjian() {
   if (!g.bolehIsi) return h + '<div class="card ujtutup"><div class="ujic">' + ic('clock') + '</div><div class="b" style="margin:10px 0 6px">Pengisian nilai belum dibuka</div>' +
     '<div class="small" style="line-height:1.6">' + esc(g.pesanTutup) + '</div>' +
     '<div class="small muted" style="margin-top:10px">Pengisian nilai dibuka saat ujian dimulai dan ditutup otomatis setelah Admin mengosongkan roster ujian.</div></div>';
-  const p = { kelas: g.kelas, mapel: g.mapel, tahun_ajaran: g.tahun_ajaran, semester: g.semester };
+  const p = { kelas: g.kelas, mapel: g.mapel, tahun_ajaran: g.tahun_ajaran, semester: g.semester, sumber: 'ujian' };
   S.ui.nuj = p;
   const grid = await api('nilai.grid', p);
   h += '<div class="sec"><h3>' + esc(g.mapel) + ' • ' + esc(g.kelas) + ' • ' + grid.length + ' santri</h3></div><div class="card"><div class="list">' +
