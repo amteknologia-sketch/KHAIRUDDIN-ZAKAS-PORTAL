@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.29.2">
+<meta name="alhuda-app" content="2.30.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -42,6 +42,8 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .banner:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
 .banner .hi{font-size:12px;opacity:.9}.banner .nm{font-size:18px;font-weight:800;margin:2px 0}
 .banner .un{font-size:12px;opacity:.85}
+.nsv{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line,#dfe7e3);background:var(--soft,#eef6f2);color:var(--pri2,#0b5e43);display:grid;place-items:center;cursor:pointer;padding:0}
+.nsv svg{width:19px;height:19px}.nsv.ubah{background:var(--pri,#0f7a55);border-color:var(--pri,#0f7a55);color:#fff}.nsv.ok{background:#e6f6ee;border-color:#b7e3cb;color:#15803d}.nsv.jalan{opacity:.5}
 .card.izlw{background:rgba(239,68,68,.08)!important;border:1px solid rgba(239,68,68,.35)!important}.izlwb{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#b91c1c;background:rgba(239,68,68,.14);border-radius:999px;padding:2px 9px;margin-top:6px}
 .izbt{font-size:12.5px;opacity:.85;margin-top:2px}.izlbl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;cursor:pointer;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:inherit}
 .izlbl.lw{background:#fee2e2;color:#b91c1c}.izlbl svg{width:13px;height:13px}.izr{margin-top:4px;border-radius:12px;background:var(--soft,#f1f5f3);padding:10px 12px;font-size:12.5px}.izr .it2{padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}.izr .it2:first-of-type{border-top:0}.izr .it2.lw{color:#b91c1c}
@@ -991,6 +993,8 @@ html[data-gaya=ios]:not(.desk) .login .hd .lg img,html[data-gaya=ios]:not(.desk)
 const IC = {
   home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .8 3.2 2.5 3.5 5.2"/>',
+  save:'<path d="M5 3.5h11l3.5 3.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5z"/><path d="M7.5 3.5v5h8v-5"/><rect x="7.5" y="13" width="9" height="7.5" rx="1"/>',
+  tick:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   check:'<rect x="5" y="3.5" width="14" height="18" rx="2.5"/><path d="M9 3.5h6v3H9z"/><path d="m9 13.5 2 2 4-4.5"/>',
   book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
@@ -2970,15 +2974,44 @@ async function tInputNilai() {
     '<div class="row"><div class="grow">' + fld('Tahun Ajaran', inp('nta', n.tahun_ajaran, 'onchange="S.ui.ni.tahun_ajaran=this.value;refresh()"')) + '</div><div class="grow">' + fld('Semester', sel('nsm', [['1', 'Semester 1'], ['2', 'Semester 2']], n.semester, 'onchange="S.ui.ni.semester=this.value;refresh()"')) + '</div></div></div>';
   if (!n.mapel) return h;
   const grid = await api('nilai.grid', n);
-  h += '<div class="sec"><h3>' + esc(n.mapel) + ' • ' + grid.length + ' santri</h3></div><div class="card"><div class="list">' + grid.map((s, i) => '<div class="it" style="cursor:default"><div class="grow t ell">' + (i + 1) + '. ' + esc(s.nama) + '</div><input class="in nv" data-u="' + esc(s.username) + '" value="' + esc(s.nilai) + '" type="number" min="0" max="100" inputmode="numeric" style="width:84px;text-align:center"></div>').join('') + '</div></div>' +
-    '<button class="btn full" onclick="simpanNilai(this)">Simpan Nilai</button>';
+  h += '<div class="sec"><h3>' + esc(n.mapel) + ' • ' + grid.length + ' santri</h3></div><div class="card"><div class="list">' + grid.map((s, i) => nilaiBaris(s, i, 'nv')).join('') + '</div></div>' +
+    '<button class="btn full" onclick="simpanNilai(this)">Simpan Semua Nilai</button>';
   return h;
+}
+/* v2.30: setiap baris nilai punya tombol simpan sendiri */
+function nilaiBaris(s, i, cls) {
+  const ada = s.nilai !== '' && s.nilai !== null && s.nilai !== undefined;
+  return '<div class="it nrow" style="cursor:default;gap:8px"><div class="grow t ell">' + (i + 1) + '. ' + esc(s.nama) + '</div>' +
+    '<input class="in ' + cls + '" data-u="' + esc(s.username) + '" data-awal="' + esc(ada ? s.nilai : '') + '" value="' + esc(ada ? s.nilai : '') + '" type="number" min="0" max="100" inputmode="numeric" style="width:76px;text-align:center" oninput="nilaiUbah(this)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.nextElementSibling.click()}">' +
+    '<button class="nsv' + (ada ? ' ok' : '') + '" title="Simpan nilai ' + esc(s.nama) + '" onclick="simpanNilaiSatu(this,\'' + cls + '\')">' + ic(ada ? 'tick' : 'save') + '</button></div>';
+}
+function nilaiUbah(inp) {
+  const b = inp.nextElementSibling, beda = inp.value !== inp.dataset.awal;
+  b.classList.toggle('ubah', beda); b.classList.toggle('ok', !beda && inp.value !== ''); b.innerHTML = ic(!beda && inp.value !== '' ? 'tick' : 'save');
+}
+async function simpanNilaiSatu(btn, cls) {
+  const inp = btn.previousElementSibling, v = inp.value.trim();
+  if (v === '') return toast('Isi nilai dulu.', 'err');
+  if (isNaN(+v) || +v < 0 || +v > 100) return toast('Nilai harus 0 – 100.', 'err');
+  const nama = btn.closest('.nrow').querySelector('.t').textContent.replace(/^\d+\.\s*/, '');
+  const prm = Object.assign({}, cls === 'nvu' ? S.ui.nuj : S.ui.ni, { items: [{ username: inp.dataset.u, nilai: v }] });
+  btn.disabled = true; btn.classList.add('jalan');
+  try {
+    const r = await api('nilai.save', prm);
+    inp.dataset.awal = v; btn.classList.remove('ubah'); btn.classList.add('ok'); btn.innerHTML = ic('tick');
+    toast(r && r._queued && !isOnline() ? 'Nilai ' + nama + ' disimpan di perangkat, dikirim saat online.' : 'Nilai ' + nama + ': ' + v + ' tersimpan.', 'ok');
+    // pindah ke kolom berikutnya
+    const semua = $$('.' + cls), i = semua.indexOf(inp); if (semua[i + 1]) semua[i + 1].focus();
+  } catch (e) { toast(e.message, 'err'); }
+  finally { btn.disabled = false; btn.classList.remove('jalan'); }
 }
 async function simpanNilai(btn) {
   const items = $$('.nv').map(x => ({ username: x.dataset.u, nilai: x.value }));
   busy(btn, true);
-  try { await run(() => api('nilai.save', Object.assign({}, S.ui.ni, { items: items })), 'Nilai tersimpan.'); } catch (e) {}
+  try { await run(() => api('nilai.save', Object.assign({}, S.ui.ni, { items: items })), 'Nilai tersimpan.'); nilaiTandai('nv'); } catch (e) {}
   busy(btn, false);
+}
+function nilaiTandai(cls) { $$('.' + cls).forEach(x => { x.dataset.awal = x.value; nilaiUbah(x); }); 
 }
 async function tIuran() {
   let h = laporanIuranCard() + pilihSantriBar('akSantri');
@@ -6625,15 +6658,15 @@ async function tNilaiUjian() {
   S.ui.nuj = p;
   const grid = await api('nilai.grid', p);
   h += '<div class="sec"><h3>' + esc(g.mapel) + ' • ' + esc(g.kelas) + ' • ' + grid.length + ' santri</h3></div><div class="card"><div class="list">' +
-    grid.map((s, i) => '<div class="it" style="cursor:default"><div class="grow t ell">' + (i + 1) + '. ' + esc(s.nama) + '</div><input class="in nvu" data-u="' + esc(s.username) + '" value="' + esc(s.nilai) + '" type="number" min="0" max="100" inputmode="numeric" style="width:84px;text-align:center"></div>').join('') + '</div></div>' +
-    '<button class="btn full" onclick="simpanNilaiUjian(this)">Simpan Nilai</button>';
+    grid.map((s, i) => nilaiBaris(s, i, 'nvu')).join('') + '</div></div>' +
+    '<button class="btn full" onclick="simpanNilaiUjian(this)">Simpan Semua Nilai</button>';
   return h;
 }
 async function simpanNilaiUjian(btn) {
   const items = $$('.nvu').map(x => ({ username: x.dataset.u, nilai: x.value }));
   if (items.some(x => x.nilai !== '' && (isNaN(+x.nilai) || +x.nilai < 0 || +x.nilai > 100))) return toast('Nilai harus 0 – 100.', 'err');
   busy(btn, true);
-  try { await run(() => api('nilai.save', Object.assign({}, S.ui.nuj, { items: items })), 'Nilai tersimpan.'); S.fetchedAt = {}; } catch (e) {}
+  try { await run(() => api('nilai.save', Object.assign({}, S.ui.nuj, { items: items })), 'Nilai tersimpan.'); nilaiTandai('nvu'); S.fetchedAt = {}; } catch (e) {}
   busy(btn, false);
 }
 
