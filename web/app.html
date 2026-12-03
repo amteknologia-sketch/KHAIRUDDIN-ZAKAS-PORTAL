@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.32.1">
+<meta name="alhuda-app" content="2.32.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -2942,7 +2942,7 @@ function pilihSantriBar(key, kelasBoleh) {
 }
 function targetSantri(key) { return isSantri() ? me().username : S.ui[key]; }
 async function tNilai() {
-  let h = (!isSantri() && (P().nilaiSemua || P().aksesNilai) ? '<button class="btn sec full" style="margin-bottom:12px" onclick="openNilaiMasuk()">' + ic('book') + ' Lihat Nilai yang Masuk</button>' : '') + rekapNilaiCard();
+  let h = rekapNilaiCard() + (!isSantri() && (P().nilaiSemua || P().aksesNilai) ? '<button class="btn sec full" style="margin-bottom:12px" onclick="openNilaiMasuk()">' + ic('book') + ' Lihat Nilai yang Masuk</button>' : '');
   if (!isSantri() && !P().nilaiSemua && !P().aksesNilai) return h;   // Operator Dayah: hanya rekap
   if (!isSantri()) { uiState('nMode', 'lihat'); h += seg('nMode', [['lihat', 'Lihat Raport'], ['input', 'Input Nilai']], 'refresh()'); if (S.ui.nMode === 'input') return h + await tInputNilai(); }
   let kb = null;
