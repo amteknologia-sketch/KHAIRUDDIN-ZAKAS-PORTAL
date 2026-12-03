@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.32.3">
+<meta name="alhuda-app" content="2.33.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -1351,8 +1351,8 @@ async function cekVersiJalan() {
 /** Ambil banyak data sekaligus (20 per permintaan). Mengembalikan true bila ada yang berubah. */
 async function ambilBanyak(list, unduh, onBatch) {
   let berubah = false;
-  for (let i = 0; i < list.length; i += 8) {
-    const b = list.slice(i, i + 8);
+  for (let i = 0; i < list.length; i += 15) {
+    const b = list.slice(i, i + 15);
     if (!S.B || !isOnline()) { const e = new Error('offline'); e.net = true; throw e; }
     const res = await rawApi('sync.batch', { items: b }, true);
     res.forEach((r, j) => {
@@ -1871,15 +1871,17 @@ function daftarUnduh2() {
 async function unduhSemua() {
   if (S.sinkronJalan || !S.B || !S.token || !isOnline()) return;
   S.sinkronJalan = true; S.syncN = 0; S.syncTot = 0; setSync(1);
+  // v2.33: ambil catatan perubahan server dulu → data yang tidak berubah dilewati
+  try { const v = await rawApi('sync.versi', {}, true); if (v && v.v) { S.V = v.v; S.Vu = uname(); store.set(verKunci(), JSON.stringify(S.V)); } } catch (e) {}
   let gagalJaringan = false, berubah = false;
   const jalankan = async list => {
     const sudah = S.unduhSudah || (S.unduhSudah = {});
     const M = metaAll();
     list = list.filter(x => { const k = ckey(x[0], x[1]); if (sudah[k]) return false; sudah[k] = 1;
-      const m = M[k]; if (m && m.u === APP_VER && cgetRaw(k) && !basi(k, x[0])) return false;   // sudah terunduh sebelumnya (dilanjutkan)
+      const m = M[k]; if (m && cgetRaw(k) && !basi(k, x[0])) return false;   // v2.33: sudah tersimpan & sumbernya tidak berubah → tidak diunduh ulang walau versi aplikasi baru
       return true; });
     S.syncTot += list.length; setSync(0);
-    const batch = []; for (let i = 0; i < list.length; i += 8) batch.push(list.slice(i, i + 8));
+    const batch = []; for (let i = 0; i < list.length; i += 15) batch.push(list.slice(i, i + 15));
     let bi = 0;
     const worker = async () => {
       while (bi < batch.length && !gagalJaringan) {
@@ -2942,7 +2944,7 @@ function pilihSantriBar(key, kelasBoleh) {
 }
 function targetSantri(key) { return isSantri() ? me().username : S.ui[key]; }
 async function tNilai() {
-  let h = rekapNilaiCard() + (!isSantri() && (P().nilaiSemua || P().aksesNilai) ? '<button class="btn sec full" style="margin-bottom:12px" onclick="openNilaiMasuk()">' + ic('book') + ' Lihat Nilai yang Masuk</button>' : '');
+  let h = rekapNilaiCard() + (!isSantri() && (P().nilaiSemua || P().aksesNilai) ? '<button class="btn sec full" style="margin:0 0 12px;display:flex" onclick="openNilaiMasuk()">' + ic('book') + ' Lihat Nilai yang Masuk</button>' : '');
   if (!isSantri() && !P().nilaiSemua && !P().aksesNilai) return h;   // Operator Dayah: hanya rekap
   if (!isSantri()) { uiState('nMode', 'lihat'); h += seg('nMode', [['lihat', 'Lihat Raport'], ['input', 'Input Nilai']], 'refresh()'); if (S.ui.nMode === 'input') return h + await tInputNilai(); }
   let kb = null;
