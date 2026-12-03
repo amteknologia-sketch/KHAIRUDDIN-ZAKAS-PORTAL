@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.30.0">
+<meta name="alhuda-app" content="2.31.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -1111,6 +1111,14 @@ function parseServer(txt) {
 }
 function netErr(m) { const e = new Error(m || 'Tidak dapat terhubung ke server. Periksa koneksi internet lalu coba lagi.'); e.net = true; return e; }
 function rawApi(action, params, silent) {
+  const baca = !WRITE_RE.test(action) && !(typeof ONLINE_ONLY !== 'undefined' && ONLINE_ONLY[action]) && !/^(login|logout|daftar)/.test(action);
+  if (!baca) return rawApi1(action, params, silent);
+  return rawApi1(action, params, silent).catch(e => {
+    if (!e || !e.net || !isOnline()) throw e;
+    return new Promise(r => setTimeout(r, 1500)).then(() => rawApi1(action, params, silent));
+  });
+}
+function rawApi1(action, params, silent) {
   if (!HAS_GAS && NATIVE) {
     // Mode aplikasi Android: permintaan dikirim oleh aplikasi (bebas masalah CORS)
     if (!silent) prog(true);
@@ -1343,8 +1351,8 @@ async function cekVersiJalan() {
 /** Ambil banyak data sekaligus (20 per permintaan). Mengembalikan true bila ada yang berubah. */
 async function ambilBanyak(list, unduh, onBatch) {
   let berubah = false;
-  for (let i = 0; i < list.length; i += 20) {
-    const b = list.slice(i, i + 20);
+  for (let i = 0; i < list.length; i += 8) {
+    const b = list.slice(i, i + 8);
     if (!S.B || !isOnline()) { const e = new Error('offline'); e.net = true; throw e; }
     const res = await rawApi('sync.batch', { items: b }, true);
     res.forEach((r, j) => {
@@ -1535,7 +1543,19 @@ function patchLocal(a, p, done) {
 }
 
 /* --- status jaringan & banner --- */
-function setOnline(v) { if (S.online !== v) { S.online = v; netBar(); if (v) setTimeout(() => flush(), 200); } }
+function setOnlineNyata(v) { if (S.online !== v) { S.online = v; netBar(); if (v) setTimeout(() => flush(), 200); } }
+/** v2.31: satu permintaan gagal (server lambat / sibuk / sinyal sesaat) TIDAK langsung dianggap offline.
+ *  Offline bila HP memang tanpa jaringan, atau 3× gagal beruntun lalu dicek ulang tetap gagal. */
+function setOnline(v) {
+  if (v) { S.netGagal = 0; clearTimeout(S.netCekT); return setOnlineNyata(true); }
+  if (!isOnline()) return setOnlineNyata(false);
+  S.netGagal = (S.netGagal || 0) + 1;
+  if (S.netGagal < 3 || S.netCekJalan) return;
+  S.netCekJalan = true;
+  rawApi('sync.versi', {}, true).then(() => setOnline(true))
+    .catch(e => { if (e && e.net) setOnlineNyata(false); else setOnline(true); })   // balasan server (walau error) = tersambung
+    .finally(() => { S.netCekJalan = false; });
+}
 function netBar() {
   const el = $('#net'); if (!el) return;
   const pend = S.B ? Q.mine() : [];
@@ -1859,7 +1879,7 @@ async function unduhSemua() {
       const m = M[k]; if (m && m.u === APP_VER && cgetRaw(k) && !basi(k, x[0])) return false;   // sudah terunduh sebelumnya (dilanjutkan)
       return true; });
     S.syncTot += list.length; setSync(0);
-    const batch = []; for (let i = 0; i < list.length; i += 20) batch.push(list.slice(i, i + 20));
+    const batch = []; for (let i = 0; i < list.length; i += 8) batch.push(list.slice(i, i + 8));
     let bi = 0;
     const worker = async () => {
       while (bi < batch.length && !gagalJaringan) {
