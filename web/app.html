@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.29.0">
+<meta name="alhuda-app" content="2.29.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -2754,7 +2754,7 @@ async function tIzinKeluar() {
     (list.length ? list.map(r => '<div class="card' + (r.lewat ? ' izlw' : '') + '"><div class="row"><div class="grow"><div class="b">' + esc(r.nama) + '</div><div class="small muted">' + esc(r.kelas) + ' • ' + tgl(r.tanggal) + '</div></div><span class="st ' + (r.status === 'Kembali' ? 'ok' : r.lewat ? 'no' : 'w') + '">' + esc(r.status) + '</span></div>' +
       '<div style="margin:8px 0">' + esc(r.keperluan) + '</div>' + (r.batasTeks ? '<div class="izbt">Batas kembali ' + esc(r.batasTeks) + '</div>' : '') + (r.lewat ? '<div class="izlwb">⚠ ' + esc(r.lewatTeks) + '</div>' : '') +
       '<div class="row small muted" style="margin-top:6px"><span>' + ic('clock') + '</span><span class="grow">Keluar ' + esc(r.jam_keluar) + (r.jam_kembali ? ' • Kembali ' + esc(r.jam_kembali) : '') + '</span>' +
-      '<button class="btn sec sm" onclick="openRiwayatIzin(\'' + esc(r.username) + '\')">Riwayat</button>' +
+      '<button class="btn sec sm" onclick="openRiwayatIzin(\'' + esc(r.username) + '\',\'keluar\')">Riwayat</button>' +
       (P().izinKeluar && r.status !== 'Kembali' ? '<button class="btn sm" onclick="izinKembali(\'izinKeluar\',\'' + r.id + '\')">Tandai Kembali</button>' : '') +
       (P().hapus ? '<button class="ibtn" onclick="izinHapus(\'IzinKeluar\',\'' + r.id + '\')">' + ic('trash') + '</button>' : '') + '</div></div>').join('') : '<div class="card">' + empty('Belum ada izin keluar.', 'door') + '</div>');
 }
@@ -2774,7 +2774,7 @@ async function tIzinPulang() {
     (list.length ? list.map(r => '<div class="card' + (r.lewat ? ' izlw' : '') + '"><div class="row"><div class="grow"><div class="b">' + esc(r.nama) + '</div><div class="small muted">' + esc(r.kelas) + '</div></div><span class="st ' + (r.status === 'Kembali' ? 'ok' : r.lewat ? 'no' : 'w') + '">' + esc(r.status === 'Pulang' ? 'Sedang Pulang' : r.status) + '</span></div>' +
       '<div style="margin:8px 0">' + esc(r.alasan) + '</div>' + (r.batasTeks ? '<div class="izbt">Batas kembali ' + esc(r.batasTeks) + '</div>' : '') + (r.lewat ? '<div class="izlwb">⚠ ' + esc(r.lewatTeks) + '</div>' : '') +
       '<div class="row small muted" style="margin-top:6px"><span class="grow">' + tgl(r.tgl_pulang) + ' → ' + (r.status === 'Kembali' ? (r.tgl_kembali ? tgl(r.tgl_kembali) : '?') : (r.batas || r.tgl_kembali ? tgl(r.batas || r.tgl_kembali) : '?')) + '</span>' +
-      '<button class="btn sec sm" onclick="openRiwayatIzin(\'' + esc(r.username) + '\')">Riwayat</button>' +
+      '<button class="btn sec sm" onclick="openRiwayatIzin(\'' + esc(r.username) + '\',\'pulang\')">Riwayat</button>' +
       (P().izinPulang && r.status !== 'Kembali' ? '<button class="btn sm" onclick="izinKembali(\'izinPulang\',\'' + r.id + '\')">Sudah Kembali</button>' : '') +
       (P().hapus ? '<button class="ibtn" onclick="izinHapus(\'IzinPulang\',\'' + r.id + '\')">' + ic('trash') + '</button>' : '') + '</div></div>').join('') : '<div class="card">' + empty('Belum ada perizinan pulang.', 'bus') + '</div>');
 }
@@ -2820,7 +2820,7 @@ async function izRiwayatMini(un) {
       '<button type="button" class="link small" style="margin-top:4px" onclick="closeSheet();openRiwayatIzin(\'' + esc(un) + '\')">Lihat semua riwayat</button></div>';
   } catch (e) { if ($('#izr')) $('#izr').innerHTML = ''; }
 }
-function openRiwayatIzin(un) { S.ui.rwUn = un; push('Riwayat Perizinan', pRiwayatIzin, { sub: 'Izin keluar & izin pulang' }); }
+function openRiwayatIzin(un, jenis) { S.ui.rwUn = un; S.ui.rwJenis = jenis || S.ui.rwJenis || 'keluar'; push('Riwayat Perizinan', pRiwayatIzin, { sub: 'Izin keluar & izin pulang' }); }
 async function pRiwayatIzin() {
   const un = S.ui.rwUn || me().username;
   const t = loading(3); let d; try { d = await api('izin.riwayat', { username: un }); } catch (e) { if (alive(t)) view('<div class="card">' + empty(e.message, 'info') + '</div>'); return; }
@@ -2831,7 +2831,10 @@ async function pRiwayatIzin() {
     [['Izin Keluar', d.jumlah.keluar, ''], ['Izin Pulang', d.jumlah.pulang, ''], ['Melewati Batas', d.jumlah.lewat, d.jumlah.lewat ? 'color:#b91c1c' : '']].map(k => '<div class="grow" style="background:var(--soft,#f1f5f3);border-radius:12px;padding:8px 4px"><div class="b" style="font-size:18px;' + k[2] + '">' + k[1] + '</div><div class="small muted">' + k[0] + '</div></div>').join('') + '</div>' +
     '<div class="row" style="gap:8px;margin-top:12px"><button class="btn sm grow" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'keluar\'},this)">' + ic('dl') + ' PDF Izin Keluar</button>' +
     '<button class="btn sm grow" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'pulang\'},this)">' + ic('dl') + ' PDF Izin Pulang</button></div></div>';
-  [['Izin Keluar', 'Izin Keluar Sebentar', 'door', 'keluar'], ['Izin Pulang', 'Izin Pulang', 'bus', 'pulang']].forEach(j => {
+  const pil = S.ui.rwJenis === 'pulang' ? 'pulang' : 'keluar';
+  S.ui.rwJenis = pil;
+  h += '<div style="margin:12px 0 2px">' + seg('rwJenis', [['keluar', 'Izin Keluar Sebentar (' + d.jumlah.keluar + ')'], ['pulang', 'Izin Pulang (' + d.jumlah.pulang + ')']], 'refresh()') + '</div>';
+  [['Izin Keluar', 'Izin Keluar Sebentar', 'door', 'keluar'], ['Izin Pulang', 'Izin Pulang', 'bus', 'pulang']].filter(j => j[3] === pil).forEach(j => {
     const Z = d.items.filter(x => x.jenis === j[0]);
     h += '<div class="sec"><h3>' + j[1] + ' <span class="small muted">• ' + Z.length + ' kali</span></h3><button class="link" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'' + j[3] + '\'},this)">Cetak PDF</button></div>' +
       (Z.length ? Z.map(x => izItemHtml(x)).join('') : '<div class="card">' + empty('Belum ada ' + j[1].toLowerCase() + '.', j[2]) + '</div>');
