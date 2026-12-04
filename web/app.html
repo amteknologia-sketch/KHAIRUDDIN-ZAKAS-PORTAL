@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.35.6">
+<meta name="alhuda-app" content="2.35.8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -2718,15 +2718,24 @@ function riwayat(items, jenis) {
   return '<div class="card"><div class="list">' + items.map(a => '<div class="it" style="cursor:default"><div class="grow"><div class="t">' + tgl(a.tanggal) + ' • ' + esc(jenis === 'Jamaah' ? a.sesi : a.jam) + '</div>' +
     '<div class="s">' + esc(a.mapel || a.kelas || '') + (a.keterangan ? ' • ' + esc(a.keterangan) : '') + '</div></div><span class="st ' + a.status + '">' + L[a.status] + '</span></div>').join('') + '</div></div>';
 }
+/** v2.35.7: santri Guru Khusus boleh mengabsen kelas yang diajarnya */
+function gkSaya() { if (!isSantri()) return false; const x = S.B.users.find(v => eqi(v.username, me().username)); return !!((x && x.guruKhusus) || (S.B.user && S.B.user.guruKhusus)); }
 async function tAbsen(jenis) {
   let akses = null;
   if (jenis === 'Jamaah') { try { akses = await api('jamaah.akses', {}); } catch (e) { akses = { kabag: P().absenJamaah, haris: false }; } }
-  const bisaInput = jenis === 'Santri' ? !isSantri() : jenis === 'Jamaah' ? !!(akses && (akses.kabag || akses.haris)) : P().absenGuru;
+  const bisaInput = jenis === 'Santri' ? (!isSantri() || gkSaya()) : jenis === 'Jamaah' ? !!(akses && (akses.kabag || akses.haris)) : P().absenGuru;
   const bulanSel = '<div class="f">' + inp('bln', uiState('absBulan', monthStr()), 'type="month" onchange="S.ui.absBulan=this.value;refresh()"') + '</div>';
+  // v2.35.8: kehadiran saya → bawaan "Keseluruhan", bisa pilih bulan
+  const BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const bs = uiState('absBulanSaya', ''), bOpt = [['', 'Keseluruhan']];
+  for (let i = 0, d = new Date(); i < 24; i++) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); bOpt.push([x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'), BLN[x.getMonth()] + ' ' + x.getFullYear()]); }
+  if (bs && !bOpt.some(o => o[0] === bs)) bOpt.push([bs, bs]);
+  const bulanSaya = '<div class="f">' + sel('blns', bOpt, bs, 'onchange="S.ui.absBulanSaya=this.value;refresh()"') + '</div>';
+  const judulSaya = t => t + (bs ? '' : ' (Keseluruhan)');
   // Santri (atau guru melihat absen dirinya) → rekap pribadi
-  if ((isSantri() && !(jenis === 'Jamaah' && bisaInput)) || (jenis === 'Guru' && !bisaInput)) {
-    const r = await api('absen.rekap', { jenis: jenis, bulan: S.ui.absBulan });
-    return bulanSel + rekapCard(r, jenis === 'Guru' ? 'Persentase Kehadiran Saya (Mengajar)' : 'Persentase Kehadiran Saya') + '<div class="sec"><h3>Riwayat</h3></div>' + riwayat(r.items, jenis);
+  if ((isSantri() && !((jenis === 'Jamaah' || jenis === 'Santri') && bisaInput)) || (jenis === 'Guru' && !bisaInput)) {
+    const r = await api('absen.rekap', { jenis: jenis, bulan: bs });
+    return bulanSaya + rekapCard(r, judulSaya(jenis === 'Guru' ? 'Persentase Kehadiran Saya (Mengajar)' : 'Persentase Kehadiran Saya')) + '<div class="sec"><h3>Riwayat</h3></div>' + riwayat(r.items, jenis);
   }
   const modes = [];
   if (bisaInput) modes.push(['input', 'Input Absen']);
@@ -2736,8 +2745,8 @@ async function tAbsen(jenis) {
   if (!modes.some(m => m[0] === mode)) mode = S.ui.absMode = modes[0][0];
   let h = seg('absMode', modes, 'refresh()');
   if (mode === 'saya') {
-    const r = await api('absen.rekap', { jenis: jenis === 'Jamaah' ? 'Jamaah' : 'Guru', bulan: S.ui.absBulan });
-    return h + bulanSel + rekapCard(r, 'Persentase Kehadiran Saya') + riwayat(r.items, jenis);
+    const r = await api('absen.rekap', { jenis: jenis === 'Jamaah' ? 'Jamaah' : (isSantri() ? 'Santri' : 'Guru'), bulan: bs });
+    return h + bulanSaya + rekapCard(r, judulSaya('Persentase Kehadiran Saya')) + riwayat(r.items, jenis);
   }
   if (mode === 'rekap') {
     const kelas = uiState('rekKelas', S.B.kelas[0].nama);
@@ -6174,7 +6183,8 @@ function guruKhususCard(g) {
   const L = g.mengajar || [];
   return '<div class="sec"><h3>' + ic('grad') + ' Tugas Mengajar</h3><button class="link" onclick="openRoster()">Roster</button></div><div class="card gkc">' +
     (g.label && g.label.length ? '<div>' + g.label.map(x => '<span class="gkb">' + ic('grad') + esc(x) + '</span>').join('') + '</div>' : '<div class="small muted">Anda ditandai sebagai <b>Guru Khusus</b>. Jadwal mengajar akan tampil setelah ditambahkan di roster.</div>') +
-    (L.length ? '<div class="list" style="margin-top:4px">' + L.map(r => '<div class="it" style="cursor:default;padding:8px 0"><div class="grow"><div class="t">' + esc(r.mapel) + ' • ' + esc(r.kelas) + '</div><div class="s">' + esc(r.hari || 'Setiap Hari') + ' • ' + esc(r.jam) + '</div></div></div>').join('') + '</div>' : '') + '</div>';
+    (L.length ? '<div class="list" style="margin-top:4px">' + L.map(r => '<div class="it" style="cursor:default;padding:8px 0;gap:10px"><div class="grow"><div class="t">' + esc(r.mapel) + ' • ' + esc(r.kelas) + '</div><div class="s">' + esc(r.hari || 'Setiap Hari') + ' • ' + esc(r.jam) + '</div></div>' +
+      ((r.hari || 'Setiap Hari') === 'Setiap Hari' || r.hari === namaHari() ? '<button class="btn sm" onclick="absenDari(' + reg(r) + ')">' + ic('check') + ' Absen</button>' : '') + '</div>').join('') + '</div>' : '') + '</div>';
 }
 async function aturGuruKhusus(un, aktif, paksa) {
   if (aktif && !paksa && !(await ask('Tandai ' + userName(un) + ' sebagai Guru Khusus? Santri ini dapat dipilih sebagai pengajar di Roster Pelajaran.', 'Tandai'))) return;
