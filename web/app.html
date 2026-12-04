@@ -2864,7 +2864,7 @@ async function pRiwayatIzin() {
     '<button class="btn sm grow" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'pulang\'},this)">' + ic('dl') + ' PDF Izin Pulang</button></div></div>';
   const pil = S.ui.rwJenis === 'pulang' ? 'pulang' : 'keluar';
   S.ui.rwJenis = pil;
-  h += '<div style="margin:12px 0 2px">' + seg('rwJenis', [['keluar', 'Izin Keluar Sebentar (' + d.jumlah.keluar + ')'], ['pulang', 'Izin Pulang (' + d.jumlah.pulang + ')']], 'refresh()') + '</div>';
+  h += '<div style="margin:12px auto 2px">' + seg('rwJenis', [['keluar', 'Izin Keluar Sebentar (' + d.jumlah.keluar + ')'], ['pulang', 'Izin Pulang (' + d.jumlah.pulang + ')']], 'refresh()') + '</div>';
   [['Izin Keluar', 'Izin Keluar Sebentar', 'door', 'keluar'], ['Izin Pulang', 'Izin Pulang', 'bus', 'pulang']].filter(j => j[3] === pil).forEach(j => {
     const Z = d.items.filter(x => x.jenis === j[0]);
     h += '<div class="sec"><h3>' + j[1] + ' <span class="small muted">• ' + Z.length + ' kali</span></h3><button class="link" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'' + j[3] + '\'},this)">Cetak PDF</button></div>' +
