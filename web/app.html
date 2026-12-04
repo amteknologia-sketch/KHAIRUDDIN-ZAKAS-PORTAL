@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.35.5">
+<meta name="alhuda-app" content="2.35.6">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -2281,9 +2281,10 @@ function goAkademik(t) { S.ui.akTab = t; go('akademik'); }
 
 /* ---------- Roster ---------- */
 function openRoster() { push('Roster Pelajaran', pRoster, { sub: '5 sesi harian & mengulang malam' }); }
-async function pRoster() {
+async function pRoster(tabT) {
+  const diTab = typeof tabT === 'number';   // v2.35.6: juga tampil sebagai tab di Akademik
   const k = uiState('rosterKelas', isSantri() ? (me().kelas || S.B.kelas[0].nama) : S.B.kelas[0].nama);
-  const t = loading(3);
+  const t = diTab ? tabT : loading(3);
   const rows = await api('roster.list', { kelas: k });
   if (!alive(t)) return;
   let h = '<div class="f">' + sel('rk', kelasOpts(), k, 'onchange="S.ui.rosterKelas=this.value;refresh()"') + '</div>';
@@ -2312,6 +2313,8 @@ async function pRoster() {
   h += '<div class="muted small" style="padding:0 4px">Guru yang mengajar pada sesi 19.30 - 22.00 otomatis menjadi wali kelas.</div>';
   if (!isSantri() && (P().nilaiSemua || isAdminApp())) h = '<button class="link" style="display:flex;align-items:center;gap:6px;margin:0 4px 10px" onclick="openAjuRoster()">' + ic('cal') + ' Pengajuan Roster dari pengurus kelas</button>' + h;
   if (P().roster) h = '<button class="link" style="display:flex;align-items:center;gap:6px;margin:0 4px 6px" onclick="gabunganKelola()">' + ic('users') + ' Kelas Gabungan' + (gabList().length ? ' (' + gabList().length + ')' : '') + '</button>' + h;
+  if (diTab) return (P().roster ? '<button class="btn full" style="margin:0 0 10px;display:flex" onclick="rosterForm(null)">' + ic('plus') + ' Tambah Roster Pelajaran</button>' : '') + h +
+    '<button class="btn sec full" style="margin-top:12px;display:flex" onclick="ctRoster()">' + ic('dl') + ' Cetak Roster (PDF)</button>';
   view(h);
   if (P().roster) fab(() => rosterForm(null));
 }
@@ -2923,7 +2926,7 @@ PAGES.akademik = async function () {
   setTimeout(() => { const c = $('.chip.on'); c && c.scrollIntoView({ inline: 'center', block: 'nearest' }); }, 30);
   const t = ++S.rt;
   $('#tc').innerHTML = '<div class="sk"></div><div class="sk"></div>';
-  const fn = { nilai: tNilai, ujian: tUjian, nujian: tNilaiUjian, mapel: tMapel, iuran: tIuran, tahunan: tTahunan, saldo: tSaldo }[tab];
+  const fn = { nilai: tNilai, roster: pRoster, ujian: tUjian, nujian: tNilaiUjian, mapel: tMapel, iuran: tIuran, tahunan: tTahunan, saldo: tSaldo }[tab];
   try { const h = await fn(t); if (alive(t) && typeof h === 'string') { $('#tc').innerHTML = h; if (S.ui.afterTc) { S.ui.afterTc(); S.ui.afterTc = null; } } } catch (e) { if (alive(t)) $('#tc').innerHTML = errBox(e.message); }
 };
 // Hak akses tab Akademik
@@ -2943,6 +2946,7 @@ function kelasNilaiSaya() { return P().nilaiSemua ? null : (S.B.kelasSaya || [])
 function akTabs() {
   const t = [];
   if (bolehNilaiUI()) t.push(['nilai', 'Nilai & Raport']);
+  t.push(['roster', 'Roster Pelajaran']);
   if (bolehUjianUI()) t.push(['ujian', 'Roster Ujian']);
   if (S.B.ujian && S.B.ujian.pengawas) t.push(['nujian', 'Nilai Ujian']);
   t.push(['mapel', 'Mata Pelajaran']);
