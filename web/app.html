@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.35.4">
+<meta name="alhuda-app" content="2.35.5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -1337,6 +1337,9 @@ async function cekVersiJalan() {
     const r = await rawApi('sync.versi', {}, true);
     if (!r || !r.v) return;
     S.V = r.v; S.Vu = uname(); store.set(verKunci(), JSON.stringify(S.V));
+    // aplikasi / server baru diperbarui → data lama di perangkat ditandai perlu diambil ulang (saat dibuka)
+    const kk = 'alhuda_kode_' + String(uname()).toLowerCase(), kv = (r.kode || '') + '|' + APP_VER;
+    if (store.get(kk) !== kv) { store.set(kk, kv); S.M = {}; S.Mu = uname(); metaSimpan(); S.fetchedAt = {}; softRefresh(); return; }
     const M = metaAll(), pre = CP(), list = [];
     Object.keys(M).forEach(k => {
       if (k.indexOf(pre) !== 0) return;
