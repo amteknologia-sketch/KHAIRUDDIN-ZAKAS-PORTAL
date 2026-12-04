@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.35.2">
+<meta name="alhuda-app" content="2.35.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -42,7 +42,11 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .banner:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
 .banner .hi{font-size:12px;opacity:.9}.banner .nm{font-size:18px;font-weight:800;margin:2px 0}
 .banner .un{font-size:12px;opacity:.85}
-.mpkl{margin-top:10px;border-top:1px solid var(--line,#e4ece8);padding-top:8px}.mpr{display:flex;gap:6px;padding:4px 0;font-size:14px;line-height:1.4}.mpkn{width:46%;flex:none;font-weight:600}.mpks{flex:none;color:var(--muted,#8a948f)}.mpkt{flex:1;min-width:0}
+.mpkl{margin-top:10px;border-top:1px solid var(--line,#e4ece8);padding-top:4px}.mpr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;padding:7px 0;font-size:14px;line-height:1.4;border-bottom:1px dashed var(--line,#e9efec)}.mpr:last-child{border-bottom:0}
+.mpkn{width:190px;flex:none;font-weight:600}.mpks{flex:none;color:var(--muted,#8a948f)}.mpkt{flex:1;min-width:120px}.mpg{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--pri2,#0b5e43);font-weight:600}.mpg svg{width:14px;height:14px}.mpg.muted{color:var(--muted,#8a948f);font-weight:500}
+@media (max-width:560px){.mpkn{width:44%}.mpg{width:100%;padding-left:calc(44% + 12px)}}
+.mpfk{padding:10px 0;border-bottom:1px solid var(--line,#e9efec)}.mpfk:first-of-type{padding-top:2px}
+.mpjr{display:flex;align-items:center;gap:8px;margin-bottom:6px}.mpjh{width:38%;flex:none;font-size:12.5px;color:var(--muted,#6b7570)}.mpjr select{flex:1;min-width:0;padding-top:8px;padding-bottom:8px}.mpga{margin-top:2px;font-size:13px}
 .rmket{font-size:12.5px;color:var(--muted,#6b7570);font-weight:500;margin-top:1px}
 .nsv{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line,#dfe7e3);background:var(--soft,#eef6f2);color:var(--pri2,#0b5e43);display:grid;place-items:center;cursor:pointer;padding:0}
 .nsv svg{width:19px;height:19px}.nsv.ubah{background:var(--pri,#0f7a55);border-color:var(--pri,#0f7a55);color:#fff}.nsv.ok{background:#e6f6ee;border-color:#b7e3cb;color:#15803d}.nsv.jalan{opacity:.5}
@@ -2864,7 +2868,7 @@ async function pRiwayatIzin() {
     '<button class="btn sm grow" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'pulang\'},this)">' + ic('dl') + ' PDF Izin Pulang</button></div></div>';
   const pil = S.ui.rwJenis === 'pulang' ? 'pulang' : 'keluar';
   S.ui.rwJenis = pil;
-  h += '<div style="margin:12px auto 2px">' + seg('rwJenis', [['keluar', 'Izin Keluar Sebentar (' + d.jumlah.keluar + ')'], ['pulang', 'Izin Pulang (' + d.jumlah.pulang + ')']], 'refresh()') + '</div>';
+  h += '<div style="margin:12px 0 2px">' + seg('rwJenis', [['keluar', 'Izin Keluar Sebentar (' + d.jumlah.keluar + ')'], ['pulang', 'Izin Pulang (' + d.jumlah.pulang + ')']], 'refresh()') + '</div>';
   [['Izin Keluar', 'Izin Keluar Sebentar', 'door', 'keluar'], ['Izin Pulang', 'Izin Pulang', 'bus', 'pulang']].filter(j => j[3] === pil).forEach(j => {
     const Z = d.items.filter(x => x.jenis === j[0]);
     h += '<div class="sec"><h3>' + j[1] + ' <span class="small muted">• ' + Z.length + ' kali</span></h3><button class="link" onclick="pdf(\'izin.riwayatPdf\',{username:\'' + esc(un) + '\',jenis:\'' + j[3] + '\'},this)">Cetak PDF</button></div>' +
@@ -3024,12 +3028,22 @@ async function tMapel(t) {
     const ket = x => (m.ketKelas && m.ketKelas[x]) || m.keterangan || '';
     return '<div class="card mpc"' + (d.kelola ? ' style="cursor:pointer" onclick="mapelForm(' + i + ')"' : '') + '><div class="row" style="gap:10px;align-items:center"><div class="ujic sm">' + ic('book') + '</div>' +
       '<div class="grow"><div class="small muted">Pelajaran</div><div class="b" style="font-size:17px">' + esc(m.nama) + '</div></div>' + (d.kelola ? ic('edit') : '') + '</div>' +
-      (ks.length ? '<div class="mpkl">' + ks.map(x => '<div class="mpr"><span class="mpkn">' + esc(x) + '</span><span class="mpks">:</span><span class="mpkt' + (ket(x) ? '' : ' muted') + '">' + esc(ket(x) || '—') + '</span></div>').join('') + '</div>'
+      (ks.length ? '<div class="mpkl">' + ks.map(x => { const g = (m.guru || {})[x] || {};
+        return '<div class="mpr"><span class="mpkn">' + esc(x) + '</span><span class="mpks">:</span><span class="mpkt' + (ket(x) ? '' : ' muted') + '">' + esc(ket(x) || '—') + '</span>' +
+          '<span class="mpg' + (g.nama ? '' : ' muted') + '">' + ic('user') + esc(g.nama || 'Belum ada guru') + '</span></div>'; }).join('') + '</div>'
         : '<div class="small muted" style="margin-top:8px">Belum dipakai di roster pelajaran / ujian' + (m.keterangan ? ' • Ket: ' + esc(m.keterangan) : '') + '</div>') + '</div>';
   }).join('') : '<div class="card">' + empty(k ? 'Belum ada mata pelajaran untuk ' + k + '.' : 'Belum ada mata pelajaran.', 'book') + '</div>';
   if (!d.kelola) h += '<div class="small muted" style="margin:0 6px">Mata pelajaran dikelola oleh Admin, Kabag Pendidikan, dan Operator Dayah.</div>';
   S.ui.afterTc = () => { $$('.mpk .chip').forEach(b => b.onclick = () => { S.ui.mpKelas = [''].concat(kelasL)[+b.dataset.i]; refresh(); }); const on = $('.mpk .chip.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); };
   return h;
+}
+function mapelJadwalForm(k, g) {
+  const J = g.jadwal || [];
+  if (!J.length) return '<div class="muted small" style="margin-top:6px">Belum ada jadwal di Roster Pelajaran — guru belum bisa diatur.</div>';
+  const O = guruOpts('', true), sel1 = (cls, id, cur, extra) => '<select class="in ' + cls + '" ' + extra + '>' + (cls === 'mpga' ? '<option value="">Ganti semua jadwal ke…</option>' : '') + O.map(o => opt(o[0], o[1], cur)).join('') + '</select>';
+  return '<div class="mpjd"><div class="small muted" style="margin:8px 0 4px">Guru per jadwal</div>' +
+    J.map(j => '<div class="mpjr"><span class="mpjh">' + esc((j.hari || 'Setiap Hari') + ' · ' + sesiJam(j.sesi)) + '</span>' + sel1('mpgj', j.id, j.guru, 'data-id="' + esc(j.id) + '" data-g="' + esc(j.guru) + '"') + '</div>').join('') +
+    (J.length > 1 ? sel1('mpga', '', '', 'data-k="' + esc(k) + '" onchange="if(this.value){$$(\'.mpgj\',this.closest(\'.mpfk\')).forEach(s=>s.value=this.value)}"') : '') + '</div>';
 }
 function mapelForm(i) {
   const d = S.ui.mpD, m = i === null ? { nama: '', keterangan: '', kelas: [] } : d.items[i];
@@ -3037,9 +3051,11 @@ function mapelForm(i) {
   const sh = sheet(m.id ? 'Edit Mata Pelajaran' : 'Tambah Mata Pelajaran',
     fld('Nama Mata Pelajaran', inp('mpn', m.nama, 'maxlength="80" placeholder="Mis. Fiqah"')) +
     (m.kelas && m.kelas.length ? '<div class="f"><label>Keterangan per kelas <span style="font-weight:500">(opsional, mis. nama kitab)</span></label>' +
-      m.kelas.slice().sort(urut).map(x => '<div class="row" style="gap:8px;align-items:center;margin-bottom:8px"><div style="width:42%;font-size:13.5px;font-weight:600">' + esc(x) + '</div>' +
-        '<input class="in mpki" data-k="' + esc(x) + '" maxlength="200" value="' + esc((m.ketKelas && m.ketKelas[x]) || '') + '" placeholder="' + esc(m.keterangan || 'Mis. Matan Taqrib') + '" style="flex:1"></div>').join('') +
-      '<div class="muted small">Kelas diambil otomatis dari Roster Pelajaran & Roster Ujian.</div></div>' +
+      m.kelas.slice().sort(urut).map(x => { const g = (m.guru || {})[x] || {};
+        return '<div class="mpfk"><div class="b" style="font-size:13.5px;margin-bottom:6px">' + esc(x) + '</div>' +
+          '<input class="in mpki" data-k="' + esc(x) + '" maxlength="200" value="' + esc((m.ketKelas && m.ketKelas[x]) || '') + '" placeholder="Keterangan, mis. ' + esc(m.keterangan || 'Matan Taqrib') + '">' +
+          mapelJadwalForm(x, g) + '</div>'; }).join('') +
+      '<div class="muted small">Kelas & guru diambil dari Roster Pelajaran. Mengganti guru di sini langsung mengubah Roster Pelajaran, dan sebaliknya.</div></div>' +
       fld('Keterangan umum (opsional)', inp('mpk', m.keterangan, 'maxlength="200" placeholder="Dipakai bila keterangan kelas kosong"'))
     : fld('Keterangan (opsional)', inp('mpk', m.keterangan, 'maxlength="200" placeholder="Mis. Kitab Matan Taqrib"')) +
       '<div class="muted small" style="margin:-4px 0 12px">Setelah pelajaran ini dipakai di roster, keterangan dapat diisi per kelas.</div>') +
@@ -3048,8 +3064,8 @@ function mapelForm(i) {
   $('#mpsv', sh).onclick = async e => {
     if (!val('mpn').trim()) return toast('Isi nama mata pelajaran.', 'err');
     busy(e.target, true);
-    const kk = {}; $$('.mpki', sh).forEach(x => kk[x.dataset.k] = x.value.trim());
-    try { await rawApi('mapel.save', { id: m.id, nama: val('mpn'), keterangan: val('mpk'), ket_kelas: kk }); closeSheet(); toast('Mata pelajaran disimpan.', 'ok'); S.fetchedAt = {}; refresh(); }
+    const kk = {}, jd = []; $$('.mpki', sh).forEach(x => kk[x.dataset.k] = x.value.trim()); $$('.mpgj', sh).forEach(x => { if (x.value && x.value !== x.dataset.g) jd.push({ id: x.dataset.id, guru: x.value }); });
+    try { const r = await rawApi('mapel.save', { id: m.id, nama: val('mpn'), keterangan: val('mpk'), ket_kelas: kk, jadwal: jd }); closeSheet(); toast(r && r.rosterDiubah ? 'Disimpan. Guru di ' + r.rosterDiubah + ' jadwal roster ikut diganti.' : 'Mata pelajaran disimpan.', 'ok'); S.fetchedAt = {}; refresh(); }
     catch (er) { toast(er.message, 'err'); } busy(e.target, false);
   };
   if (m.id) $('#mpdl', sh).onclick = async () => {
