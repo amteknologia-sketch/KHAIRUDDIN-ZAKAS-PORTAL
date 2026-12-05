@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.38.0">
+<meta name="alhuda-app" content="2.38.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -2533,6 +2533,7 @@ async function pCetak() {
   if (santri || admin || P().izinPulang) D.push(['bus', 'Riwayat Izin Pulang', (santri ? 'Riwayat izin pulang saya' : 'Pilih santri') + ' • ditandatangani Ketua Kabag Perizinan', "ctIzin('pulang')"]);
   if (!santri && P().rosterUjian) D.push(['book', 'Rekap Nilai', 'Rekap nilai seluruh santri (Pendidikan / Operator)', 'ctRekap()']);
   D.push(['user', santri ? 'Data Santri' : 'Data Guru', 'Identitas dari biodata & verifikasi • kop lembaga, kepala sekolah / pimpinan', 'ctData()']);
+  D.push(['shield', santri ? 'Formulir Pendaftaran & Surat Pernyataan' : 'Data Verifikasi Guru', santri ? 'Dari Verifikasi Data Saya • surat pernyataan, formulir, lampiran & ketentuan' : 'Dari Verifikasi Data Saya', "pdf('verif.pdf',{},this)"]);
   if (admin) D.push(['users', 'Data Santri / Guru Lain', 'Cetak identitas pengguna mana pun (Admin)', 'ctDataLain()']);
   let h = '<div class="card hcard small">' + ic('info') + ' Pilih dokumen, lalu PDF akan dibuat dan dapat disimpan atau dibagikan. Perlu koneksi internet.</div>';
   h += '<div class="card menu"><div class="list">' + D.map(x => '<div class="it" onclick="' + x[3] + '"><div class="ic">' + ic(x[0]) + '</div><div class="grow"><div class="t">' + esc(x[1]) + '</div><div class="s">' + esc(x[2]) + '</div></div>' + ic('dl') + '</div>').join('') + '</div></div>';
