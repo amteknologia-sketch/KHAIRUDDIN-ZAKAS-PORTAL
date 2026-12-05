@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="alhuda-app" content="2.35.8">
+<meta name="alhuda-app" content="2.38.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ALHUDA MOBILE</title>
 <style>
@@ -45,6 +45,9 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .mpkl{margin-top:10px;border-top:1px solid var(--line,#e4ece8);padding-top:4px}.mpr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;padding:7px 0;font-size:14px;line-height:1.4;border-bottom:1px dashed var(--line,#e9efec)}.mpr:last-child{border-bottom:0}
 .mpkn{width:190px;flex:none;font-weight:600}.mpks{flex:none;color:var(--muted,#8a948f)}.mpkt{flex:1;min-width:120px}.mpg{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--pri2,#0b5e43);font-weight:600}.mpg svg{width:14px;height:14px}.mpg.muted{color:var(--muted,#8a948f);font-weight:500}
 @media (max-width:560px){.mpkn{width:44%}.mpg{width:100%;padding-left:calc(44% + 12px)}}
+.vst{display:flex;gap:10px;align-items:flex-start}.vst>svg{width:22px;height:22px;flex:none;margin-top:1px}
+.vwait{display:flex;gap:10px;align-items:flex-start;background:#fff8e1;border:1px solid #fde68a}.vwait svg{width:22px;height:22px;color:#b45309;flex:none}
+.kedit{border:0;background:var(--chip);color:var(--pri2);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;cursor:pointer;flex:none}.kedit svg{width:17px;height:17px}
 .mpfk{padding:10px 0;border-bottom:1px solid var(--line,#e9efec)}.mpfk:first-of-type{padding-top:2px}
 .mpjr{display:flex;align-items:center;gap:8px;margin-bottom:6px}.mpjh{width:38%;flex:none;font-size:12.5px;color:var(--muted,#6b7570)}.mpjr select{flex:1;min-width:0;padding-top:8px;padding-bottom:8px}.mpga{margin-top:2px;font-size:13px}
 .rmket{font-size:12.5px;color:var(--muted,#6b7570);font-weight:500;margin-top:1px}
@@ -1089,6 +1092,7 @@ const S = { token: null, B: null, tab: 'beranda', stack: [], ui: {}, rt: 0, mem:
 const me = () => S.B.user;
 const P = () => S.B.perms;
 const isSantri = () => me().tipe === 'Santri';
+const isAlumni = () => me().tipe === 'Alumni';
 
 /* ---------- API ---------- */
 let pending = 0;
@@ -1167,7 +1171,7 @@ function rawApi1(action, params, silent) {
  *  - Setiap perubahan membawa _cid unik → server tidak mencatat dua kali.
  * ============================================================= */
 const WRITE_RE = /\.(save|delete|send|kembali|naik)$/;
-const ONLINE_ONLY = { 'raport.lengkap.save': 'Menyimpan data raport', 'nilai.masuk.edit': 'Mengubah nilai', 'mapel.save': 'Menyimpan mata pelajaran', 'mapel.delete': 'Menghapus mata pelajaran', 'gabungan.save': 'Menyimpan kelas gabungan', 'gabungan.delete': 'Menghapus kelas gabungan', 'ujian.ganti': 'Menetapkan guru pengganti', 'ujian.ganti.batal': 'Membatalkan guru pengganti', 'ujian.save': 'Menyimpan roster ujian', 'ujian.delete': 'Menghapus jadwal ujian', 'ujian.bersihkan': 'Mengosongkan roster ujian', 'ujian.sesi.save': 'Menyimpan sesi ujian', 'ujian.sesi.delete': 'Menghapus sesi ujian', 'rosterAju.save': 'Mengajukan roster', 'rosterAju.putuskan': 'Memutuskan pengajuan roster', 'rosterAju.batal': 'Membatalkan pengajuan', 'kop.contoh': 'Cetak PDF', 'kop.upload': 'Mengunggah kop surat', 'kop.reset': 'Menghapus kop surat', 'dev.santriAdmin.set': 'Mengatur santri admin', 'kelasSaya.vote': 'Voting pengurus', 'kelasSaya.voteReset': 'Mengulang voting', 'kelasSaya.kasSave': 'Mencatat kas', 'kelasSaya.kasDelete': 'Menghapus kas', 'kelasSaya.piketSave': 'Mengatur piket', 'kelasSaya.petugasAbsen': 'Menunjuk petugas absen', 'kelasPost.umum': 'Mengatur postingan kelas', 'chat.arsip': 'Mengarsipkan chat', 'chat.bersihkan': 'Menghapus chat', 'chat.blokir': 'Memblokir pengguna', 'guruKhusus.set': 'Mengatur Guru Khusus', 'gh.save': 'Mengubah file di GitHub', 'gh.delete': 'Menghapus file di GitHub', 'gh.config.save': 'Mengatur GitHub', 'gh.banner.upload': 'Mengunggah banner', 'gh.banner.save': 'Mengatur banner', 'gh.banner.hapus': 'Menghapus banner', 'dev.login.save': 'Mengatur login pengembang', 'dev.tema.save': 'Mengatur tema aplikasi', 'sesi.save': 'Mengatur sesi', 'sesi.delete': 'Menghapus sesi', 'wali.save': 'Mengatur wali kelas', 'peran.save': 'Mengatur peran', 'peran.delete': 'Menghapus peran', 'peran.pulihkan': 'Memulihkan peran', 'admin.resetSandi': 'Reset kata sandi', 'admin.aktif': 'Mengunci / membuka akun', 'post.fotoTambah': 'Mengunggah foto', 'publik.ajukan': 'Mengajukan ke layar utama', 'publik.turunkan': 'Menurunkan dari layar utama', 'publik.putuskan': 'Verifikasi layar utama', 'publik.komentarPutuskan': 'Verifikasi komentar', 'profil.publik': 'Mengubah visibilitas akun', 'profil.password': 'Ganti kata sandi', 'profil.photo': 'Unggah foto profil', 'raport.pdf': 'Cetak PDF', 'iuran.pdf': 'Cetak PDF', 'tahunan.pdf': 'Cetak PDF', 'saldo.pdf': 'Cetak PDF', 'izin.riwayatPdf': 'Cetak PDF', 'cetak.roster': 'Cetak PDF', 'cetak.ujian': 'Cetak PDF', 'cetak.data': 'Cetak PDF', 'nilai.rekapPdf': 'Cetak PDF', 'settings.save': 'Mengubah pengaturan aplikasi', 'logo.upload': 'Mengganti logo', 'logo.reset': 'Mengganti logo', 'profil.galeriAdd': 'Menambah foto galeri', 'profil.galeriDelete': 'Menghapus foto galeri', 'chat.file': 'Mengirim foto, video, atau dokumen', 'iuran.laporan': 'Cetak laporan PDF', 'tahunan.laporan': 'Cetak laporan PDF', 'grup.save': 'Menyimpan grup', 'grup.keluar': 'Keluar dari grup', 'chat.forward': 'Meneruskan pesan', 'chat.edit': 'Mengedit pesan', 'chat.hapus': 'Menghapus pesan', 'haris.save': 'Menyimpan daftar haris', 'haris.delete': 'Menghapus kelompok haris', 'asrama.save': 'Menyimpan asrama', 'asrama.delete': 'Menghapus asrama', 'asrama.dokAdd': 'Mengunggah dokumentasi', 'asrama.dokDelete': 'Menghapus dokumentasi', 'kabilah.save': 'Menyimpan kabilah', 'kabilah.delete': 'Menghapus kabilah', 'post.save': 'Menyimpan postingan', 'post.delete': 'Menghapus postingan', 'post.bagikan': 'Membagikan postingan', 'pengajuan.terima': 'Menerima santri baru', 'pengajuan.tolak': 'Menolak pengajuan', 'verif.save': 'Menyimpan data verifikasi', 'verif.upload': 'Mengunggah dokumen', 'verif.hapusFile': 'Menghapus dokumen', 'kelas.save': 'Menyimpan kelas', 'kelas.delete': 'Menghapus kelas' };
+const ONLINE_ONLY = { 'raport.lengkap.save': 'Menyimpan data raport', 'nilai.masuk.edit': 'Mengubah nilai', 'mapel.save': 'Menyimpan mata pelajaran', 'mapel.delete': 'Menghapus mata pelajaran', 'gabungan.save': 'Menyimpan kelas gabungan', 'gabungan.delete': 'Menghapus kelas gabungan', 'ujian.ganti': 'Menetapkan guru pengganti', 'ujian.ganti.batal': 'Membatalkan guru pengganti', 'ujian.save': 'Menyimpan roster ujian', 'ujian.delete': 'Menghapus jadwal ujian', 'ujian.bersihkan': 'Mengosongkan roster ujian', 'ujian.sesi.save': 'Menyimpan sesi ujian', 'ujian.sesi.delete': 'Menghapus sesi ujian', 'rosterAju.save': 'Mengajukan roster', 'rosterAju.putuskan': 'Memutuskan pengajuan roster', 'rosterAju.batal': 'Membatalkan pengajuan', 'kop.contoh': 'Cetak PDF', 'kop.upload': 'Mengunggah kop surat', 'kop.reset': 'Menghapus kop surat', 'dev.santriAdmin.set': 'Mengatur santri admin', 'kelasSaya.vote': 'Voting pengurus', 'kelasSaya.voteReset': 'Mengulang voting', 'kelasSaya.kasSave': 'Mencatat kas', 'kelasSaya.kasDelete': 'Menghapus kas', 'kelasSaya.piketSave': 'Mengatur piket', 'kelasSaya.petugasAbsen': 'Menunjuk petugas absen', 'kelasPost.umum': 'Mengatur postingan kelas', 'chat.arsip': 'Mengarsipkan chat', 'chat.bersihkan': 'Menghapus chat', 'chat.blokir': 'Memblokir pengguna', 'guruKhusus.set': 'Mengatur Guru Khusus', 'gh.save': 'Mengubah file di GitHub', 'gh.delete': 'Menghapus file di GitHub', 'gh.config.save': 'Mengatur GitHub', 'gh.banner.upload': 'Mengunggah banner', 'gh.banner.save': 'Mengatur banner', 'gh.banner.hapus': 'Menghapus banner', 'dev.login.save': 'Mengatur login pengembang', 'dev.tema.save': 'Mengatur tema aplikasi', 'sesi.save': 'Mengatur sesi', 'sesi.delete': 'Menghapus sesi', 'wali.save': 'Mengatur wali kelas', 'peran.save': 'Mengatur peran', 'peran.delete': 'Menghapus peran', 'peran.pulihkan': 'Memulihkan peran', 'admin.resetSandi': 'Reset kata sandi', 'admin.aktif': 'Mengunci / membuka akun', 'post.fotoTambah': 'Mengunggah foto', 'publik.ajukan': 'Mengajukan ke layar utama', 'publik.turunkan': 'Menurunkan dari layar utama', 'publik.putuskan': 'Verifikasi layar utama', 'publik.komentarPutuskan': 'Verifikasi komentar', 'profil.publik': 'Mengubah visibilitas akun', 'profil.password': 'Ganti kata sandi', 'profil.photo': 'Unggah foto profil', 'raport.pdf': 'Cetak PDF', 'iuran.pdf': 'Cetak PDF', 'tahunan.pdf': 'Cetak PDF', 'saldo.pdf': 'Cetak PDF', 'izin.riwayatPdf': 'Cetak PDF', 'cetak.roster': 'Cetak PDF', 'cetak.ujian': 'Cetak PDF', 'cetak.data': 'Cetak PDF', 'nilai.rekapPdf': 'Cetak PDF', 'settings.save': 'Mengubah pengaturan aplikasi', 'logo.upload': 'Mengganti logo', 'logo.reset': 'Mengganti logo', 'profil.galeriAdd': 'Menambah foto galeri', 'profil.galeriDelete': 'Menghapus foto galeri', 'chat.file': 'Mengirim foto, video, atau dokumen', 'iuran.laporan': 'Cetak laporan PDF', 'tahunan.laporan': 'Cetak laporan PDF', 'grup.save': 'Menyimpan grup', 'grup.keluar': 'Keluar dari grup', 'chat.forward': 'Meneruskan pesan', 'chat.edit': 'Mengedit pesan', 'chat.hapus': 'Menghapus pesan', 'haris.save': 'Menyimpan daftar haris', 'haris.delete': 'Menghapus kelompok haris', 'asrama.save': 'Menyimpan asrama', 'asrama.delete': 'Menghapus asrama', 'asrama.dokAdd': 'Mengunggah dokumentasi', 'asrama.dokDelete': 'Menghapus dokumentasi', 'kabilah.save': 'Menyimpan kabilah', 'kabilah.delete': 'Menghapus kabilah', 'post.save': 'Menyimpan postingan', 'post.delete': 'Menghapus postingan', 'post.bagikan': 'Membagikan postingan', 'pengajuan.terima': 'Menerima santri baru', 'pengajuan.tolak': 'Menolak pengajuan', 'verif.save': 'Menyimpan data verifikasi', 'verif.upload': 'Mengunggah dokumen', 'verif.hapusFile': 'Menghapus dokumen', 'kelas.save': 'Menyimpan kelas', 'kelas.delete': 'Menghapus kelas', 'absen.cetak': 'Cetak PDF', 'verif.pdf': 'Cetak PDF', 'verif.ajukan': 'Mengajukan verifikasi', 'verif.putuskan': 'Memutuskan verifikasi', 'verif.ubah': 'Mengubah verifikasi' };
 S.online = true;
 function isOnline() { try { if (BR && BR.isOnline) return !!BR.isOnline(); } catch (e) {} return navigator.onLine !== false; }
 function uname() { return (S.B && S.B.user && S.B.user.username) || store.get('alhuda_uname') || '_'; }
@@ -1962,7 +1966,7 @@ function badgeLonceng() { const n = jmlLonceng(), b = $('#nfBadge'); if (b) { b.
 function topBar() {
   const top = S.stack[S.stack.length - 1];
   const B = S.B;
-  const sub = (B.settings.nama_dayah || 'DAYAH AL-HUDA MALIKUSSALEH') + ' • ' + (isSantri() ? 'SANTRI' : 'GURU');
+  const sub = (B.settings.nama_dayah || 'DAYAH AL-HUDA MALIKUSSALEH') + ' • ' + (isSantri() ? 'SANTRI' : B.user && B.user.tipe === 'Alumni' ? 'ALUMNI' : 'GURU');
   const chatBtn = '<button class="ib" onclick="openPemberitahuan()" aria-label="Pemberitahuan Hari Ini">' + ic('bell') + '<span class="badge' + (jmlLonceng() ? '' : ' hide') + '" id="nfBadge">' + (jmlLonceng() > 99 ? '99+' : (jmlLonceng() || '')) + '</span></button>' +
     '<button class="ib" onclick="openChat()" aria-label="Room Chat">' + ic('chat') + (S.unread ? '<span class="badge">' + (S.unread > 99 ? '99+' : S.unread) + '</span>' : '') + '</button>';
   $('#top').innerHTML = top
@@ -2159,6 +2163,10 @@ PAGES.beranda = async function () {
     '<div class="card ann"><div class="h">' + ic('bell') + esc(ann.judul) + '</div><div style="margin:6px 0 4px;line-height:1.45">' + esc(ann.isi) + '</div><div class="muted small">' + tgl(ann.tanggal) + ' • ' + esc(ann.oleh) + '</div></div>';
   if (d.publikMenunggu) h += '<button class="notif-btn adm" onclick="openLayarUtama()"><span class="ic">' + ic('globe') + '<span class="badge">' + d.publikMenunggu + '</span></span>' +
     '<span class="grow" style="text-align:left"><span class="b" style="display:block;font-size:14px">Layar Utama Publik</span><span class="small muted">' + d.publikMenunggu + ' postingan / komentar tamu menunggu verifikasi</span></span>' + ic('right') + '</button>';
+  if (d.verifMenunggu) h += '<button class="notif-btn adm" onclick="openVerifMasuk()"><span class="ic">' + ic('shield') + '<span class="badge">' + d.verifMenunggu + '</span></span>' +
+    '<span class="grow" style="text-align:left"><span class="b" style="display:block;font-size:14px">Verifikasi Data Menunggu</span><span class="small muted">' + d.verifMenunggu + ' data menunggu persetujuan</span></span>' + ic('right') + '</button>';
+  if (d.kontakAlumni) h += '<button class="notif-btn adm" onclick="openKontakAlumni()"><span class="ic">' + ic('grad') + '<span class="badge">' + d.kontakAlumni + '</span></span>' +
+    '<span class="grow" style="text-align:left"><span class="b" style="display:block;font-size:14px">Pengajuan Hubungi Alumni</span><span class="small muted">' + d.kontakAlumni + ' pengajuan menunggu persetujuan</span></span>' + ic('right') + '</button>';
   if (d.rosterAju) h += '<button class="notif-btn adm" onclick="openAjuRoster()"><span class="ic">' + ic('cal') + '<span class="badge">' + d.rosterAju + '</span></span>' +
     '<span class="grow" style="text-align:left"><span class="b" style="display:block;font-size:14px">Pengajuan Roster</span><span class="small muted">' + d.rosterAju + ' pengajuan dari pengurus kelas menunggu keputusan</span></span>' + ic('right') + '</button>';
   if (P().users && d.pengajuan) h += '<button class="notif-btn adm" onclick="openPengajuan()"><span class="ic">' + ic('users') + (d.pengajuan ? '<span class="badge">' + d.pengajuan + '</span>' : '') + '</span>' +
@@ -2185,6 +2193,7 @@ PAGES.beranda = async function () {
   const svc = (bolehUangUI() ? '<button class="s p1" onclick="goAkademik(\'iuran\')"><div class="l">Iuran Bulanan</div><div class="v">' + (ns ? rp(ns.iuran) + ' / bln' : rentang('iuran') + ' / bln') + '</div></button>' +
     '<button class="s p2" onclick="goAkademik(\'tahunan\')"><div class="l">Uang Tahunan</div><div class="v">' + (ns ? singkat(ns.tahunan) : rentang('tahunan')) + '</div></button>' : '') +
     (bolehNilaiUI() ? '<button class="s p3" onclick="goAkademik(\'nilai\')"><div class="l">Nilai Raport</div><div class="v">Cetak Dokumen</div></button>' : '');
+  if (isSantri() && !+d.saldo) d.saldo = null;   // v2.36: saldo santri nol disembunyikan
   if (svc || (d.saldo !== null && d.saldo !== undefined)) h += '<div class="sec"><h3>' + (bolehUangUI() ? 'Keuangan & Administrasi Santri' : 'Akademik Santri') + '</h3><button class="link" onclick="go(\'akademik\')">Buka Semua</button></div>' +
     (d.saldo === null || d.saldo === undefined ? '' :   // total saldo kas: hanya Admin & Bendahara (santri: saldo sendiri)
     '<div class="kas"><div class="ic" style="width:44px;height:44px;border-radius:13px;background:rgba(0,0,0,.06);display:grid;place-items:center">' + ic('wallet') + '</div>' +
@@ -2517,7 +2526,7 @@ async function pCetak() {
   if (santri || admin) {
     D.push(['wallet', 'Iuran Bulanan', santri ? 'Riwayat pembayaran iuran per tahun' : 'Pilih santri & tahun', 'ctIuran()']);
     D.push(['wallet', 'Uang Tahunan', santri ? 'Pembayaran uang tahunan per tahun ajaran' : 'Pilih santri & tahun ajaran', 'ctTahunan()']);
-    D.push(['wallet', 'Saldo & Riwayat', santri ? 'Saldo tabungan & riwayat transaksi • ditandatangani bendahara' : 'Pilih santri • ditandatangani bendahara', 'ctSaldo()']);
+    if (!santri || +S.B.saldoSaya) D.push(['wallet', 'Saldo & Riwayat', santri ? 'Saldo tabungan & riwayat transaksi • ditandatangani bendahara' : 'Pilih santri • ditandatangani bendahara', 'ctSaldo()']);
     D.push(['book', 'Raport', santri ? 'Raport per semester (2 halaman)' : 'Pilih santri & semester', 'ctRaport()']);
   }
   if (santri || admin || P().izinKeluar) D.push(['door', 'Riwayat Izin Keluar Sebentar', (santri ? 'Riwayat izin keluar saya' : 'Pilih santri') + ' • ditandatangani Ketua Kabag Humas', "ctIzin('keluar')"]);
@@ -2639,7 +2648,10 @@ function openDaftarGuru() { push('Daftar Guru', pDaftarGuru, { sub: 'Dewan guru 
 async function pDaftarKelas() {
   const t = loading(5); const data = await api('kelas.list'); if (!alive(t)) return;
   view('<div class="card"><div class="list">' + data.map(k => '<div class="it" onclick="openKelas(' + reg(k) + ')"><div class="av sm">' + esc(k.nama.replace(/\D/g, '') || 'K') + '</div>' +
-    '<div class="grow"><div class="t">' + esc(k.nama) + '</div><div class="s">' + esc(k.jenjang) + ' • Wali: ' + esc(k.wali || 'belum ditentukan') + '</div></div><span class="pillx">' + k.jumlah + ' santri</span>' + ic('right') + '</div>').join('') + '</div></div>');
+    '<div class="grow"><div class="t">' + esc(k.nama) + '</div><div class="s">' + esc(lbl(k.jenjang)) + ' • Wali: ' + esc(k.wali || 'belum ditentukan') + '</div></div><span class="pillx">' + k.jumlah + ' santri</span>' +
+    (bolehUbahKelas() ? '<button class="kedit" title="Ubah kelas" onclick="event.stopPropagation();kelasForm(\'' + esc(k.nama) + '\')">' + ic('edit') + '</button>' : ic('right')) + '</div>').join('') + '</div></div>' +
+    '<div class="card"><div class="list"><div class="it" onclick="openDaftarAlumni()"><div class="av sm" style="background:#fef3c7;color:#92400e">' + ic('grad') + '</div><div class="grow"><div class="t">Daftar Alumni</div><div class="s">Santri & dewan guru yang telah menjadi alumni</div></div>' + ic('right') + '</div></div></div>' +
+    (bolehUbahKelas() ? '<div class="small muted" style="margin:0 4px 12px">Ketuk ' + ic('edit') + ' untuk mengubah nama kelas atau lembaganya (mis. saat naik kelas). Semua data kelas itu ikut berubah.</div>' : ''));
   if (P().users) fab(() => userForm(null, 'Santri'));
 }
 async function pDaftarGuru() {
@@ -2720,7 +2732,45 @@ function riwayat(items, jenis) {
 }
 /** v2.35.7: santri Guru Khusus boleh mengabsen kelas yang diajarnya */
 function gkSaya() { if (!isSantri()) return false; const x = S.B.users.find(v => eqi(v.username, me().username)); return !!((x && x.guruKhusus) || (S.B.user && S.B.user.guruKhusus)); }
+/** v2.36: cetak daftar hadir santri per bulan per mata pelajaran (A4 landscape) */
+async function cetakAbsenBulan() {
+  const BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const bOpt = []; for (let i = 0, d = new Date(); i < 24; i++) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); bOpt.push([x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'), BLN[x.getMonth()] + ' ' + x.getFullYear()]); }
+  S.ui.cabMode = S.ui.cabMode || 'sesi';
+  const dlg = sheet('Cetak Absen Bulanan', '<div class="seg" id="cabseg" style="margin-bottom:12px"><button data-m="sesi">Per Sesi</button><button data-m="mapel">Per Mata Pelajaran</button></div>' +
+    fld('Bulan', sel('cab', bOpt, bOpt[0][0])) + '<div id="cabx"><div class="sk"></div></div>' +
+    '<div class="small muted" style="margin:2px 0 12px">Kertas A4 landscape • tanggal 1 – akhir bulan • H / I / S / A • ditandatangani guru pengampu & wali kelas.</div>' +
+    '<button class="btn full" id="cabgo">' + ic('dl') + ' Cetak PDF</button>');
+  let O = null;
+  const segOn = () => $$('#cabseg button', dlg).forEach(b => b.classList.toggle('on', b.dataset.m === S.ui.cabMode));
+  const isiPil = () => {
+    const k = O.kelas.find(x => x.nama === val('cabk')) || { sesi: [], mapel: [] }, el = $('#cabp', dlg), sesi = S.ui.cabMode === 'sesi';
+    $('#cabpl', dlg).textContent = sesi ? 'Sesi' : 'Mata Pelajaran';
+    const L = sesi ? k.sesi.map(x => [x.kode, x.label]) : k.mapel.map(x => [x, x]);
+    el.innerHTML = L.length ? L.map(x => opt(x[0], x[1], sesi ? S.ui.cabSesi || '' : S.ui.cabMapel || '')).join('') : '<option value="">' + (sesi ? 'Belum ada sesi' : 'Belum ada pelajaran') + '</option>';
+  };
+  const muat = async () => {
+    $('#cabx', dlg).innerHTML = '<div class="sk"></div>';
+    try { O = await rawApi('absen.cetakOpsi', { bulan: val('cab') }); } catch (e) { $('#cabx', dlg).innerHTML = errBox(e.message); return; }
+    if (!O.kelas.length) { $('#cabx', dlg).innerHTML = '<div class="card">' + empty('Anda tidak memiliki akses mencetak absen.', 'lock') + '</div>'; return; }
+    const kc = O.kelas.some(k => k.nama === S.ui.cabKelas) ? S.ui.cabKelas : O.kelas[0].nama;
+    $('#cabx', dlg).innerHTML = fld('Kelas', sel('cabk', O.kelas.map(k => [k.nama, k.nama]), kc)) + '<div class="f"><label id="cabpl">Sesi</label><select class="in" id="cabp"></select></div>';
+    $('#cabk', dlg).onchange = () => { S.ui.cabKelas = val('cabk'); isiPil(); }; isiPil();
+  };
+  $$('#cabseg button', dlg).forEach(b => b.onclick = () => { S.ui.cabMode = b.dataset.m; segOn(); if (O && $('#cabp', dlg)) isiPil(); });
+  segOn(); $('#cab', dlg).onchange = muat; muat();
+  $('#cabgo', dlg).onclick = e => {
+    if (!O || !$('#cabp', dlg) || !val('cabp')) return toast('Pilih kelas & ' + (S.ui.cabMode === 'sesi' ? 'sesi.' : 'mata pelajaran.'), 'err');
+    S.ui.cabKelas = val('cabk'); if (S.ui.cabMode === 'sesi') S.ui.cabSesi = val('cabp'); else S.ui.cabMapel = val('cabp');
+    const p = { bulan: val('cab'), kelas: val('cabk'), mode: S.ui.cabMode }; p[S.ui.cabMode === 'sesi' ? 'sesi' : 'mapel'] = val('cabp');
+    pdf('absen.cetak', p, e.target);
+  };
+}
 async function tAbsen(jenis) {
+  if (jenis === 'Santri' && S.B.bolehCetakAbsen) { const r0 = await tAbsen0(jenis); return typeof r0 === 'string' ? '<button class="btn sec full" style="margin:0 0 12px;display:flex" onclick="cetakAbsenBulan()">' + ic('dl') + ' Cetak Absen Bulanan (PDF)</button>' + r0 : r0; }
+  return tAbsen0(jenis);
+}
+async function tAbsen0(jenis) {
   let akses = null;
   if (jenis === 'Jamaah') { try { akses = await api('jamaah.akses', {}); } catch (e) { akses = { kabag: P().absenJamaah, haris: false }; } }
   const bisaInput = jenis === 'Santri' ? (!isSantri() || gkSaya()) : jenis === 'Jamaah' ? !!(akses && (akses.kabag || akses.haris)) : P().absenGuru;
@@ -2959,7 +3009,7 @@ function akTabs() {
   if (bolehUjianUI()) t.push(['ujian', 'Roster Ujian']);
   if (S.B.ujian && S.B.ujian.pengawas) t.push(['nujian', 'Nilai Ujian']);
   t.push(['mapel', 'Mata Pelajaran']);
-  if (bolehUangUI()) t.push(['iuran', 'Iuran Bulanan'], ['tahunan', 'Uang Tahunan'], ['saldo', 'Saldo Santri']);
+  if (bolehUangUI()) { t.push(['iuran', 'Iuran Bulanan'], ['tahunan', 'Uang Tahunan']); if (!isSantri() || +S.B.saldoSaya) t.push(['saldo', 'Saldo Santri']); }
   return t;
 }
 function pilihSantriBar(key, kelasBoleh) {
@@ -3256,11 +3306,14 @@ function saldoForm(jenis) {
  * ============================================================= */
 PAGES.peraturan = async function () {
   const u = me();
-  let h = '<div class="card row" style="cursor:pointer" onclick="openProfil(\'' + esc(u.username) + '\')">' + avatar(u, 'sm').replace('av sm', 'av sm" style="width:56px;height:56px;font-size:18px') + '<div class="grow"><div class="b" style="font-size:15px">' + esc(u.nama) + vb(u) + '</div><div class="small muted">@' + esc(u.username) + ' • ' + (isSantri() ? 'Santri • ' + esc(u.kelas) : 'Dewan Guru') + '</div>' +
-    (!isSantri() && u.kabag ? '<div>' + u.kabag.split(',').map(x => '<span class="pillx">' + esc(x.trim()) + '</span>').join('') + '</div>' : '') + '</div></div>';
+  let h = '<div class="card row" style="cursor:pointer" onclick="openProfil(\'' + esc(u.username) + '\')">' + avatar(u, 'sm').replace('av sm', 'av sm" style="width:56px;height:56px;font-size:18px') + '<div class="grow"><div class="b" style="font-size:15px">' + esc(u.nama) + vb(u) + '</div><div class="small muted">@' + esc(u.username) + ' • ' + (isSantri() ? 'Santri • ' + esc(u.kelas) : isAlumni() ? 'Alumni' + (u.alumni_kelas ? ' • ' + esc(u.alumni_kelas) : u.alumni_asal === 'Guru' ? ' • Dewan Guru' : '') : 'Dewan Guru') + '</div>' +
+    (!isSantri() && !isAlumni() && u.kabag ? '<div>' + u.kabag.split(',').map(x => '<span class="pillx">' + esc(x.trim()) + '</span>').join('') + '</div>' : '') + '</div></div>';
   const m = [['user', 'Profil Saya', 'Lihat profil seperti dilihat pengguna lain', 'openProfil(me().username)'],
-    ['shield', 'Verifikasi Data Saya', u.v ? 'Data sudah lengkap & terverifikasi' : (isSantri() ? 'Lengkapi data diri, orang tua & dokumen' : 'Lengkapi data diri & dokumen'), 'openVerif()'], ['edit', 'Biodata Pengguna', 'Ubah foto, data diri, privasi & galeri', 'openBiodata()'], ['file', 'Cetak Dokumen Saya', 'Roster, keuangan, raport & data diri — simpan sebagai PDF', 'openCetak()'], ['palette', 'Tema Aplikasi', temaKunci() ? 'Diatur oleh Pengembang Aplikasi' : 'Warna, iOS Light, iOS Dark, Samsung, Windows', 'openTema()'], ['lock', 'Keamanan & Kata Sandi', 'Ganti kata sandi akun', 'openPassword()']];
+    ['shield', 'Verifikasi Data Saya', u.v ? 'Sudah disetujui & terverifikasi (centang biru)' : (isSantri() ? 'Formulir pendaftaran, surat pernyataan & lampiran' : 'Lengkapi data diri & dokumen'), 'openVerif()'], ['edit', 'Biodata Pengguna', 'Ubah foto, data diri, privasi & galeri', 'openBiodata()'], ['file', 'Cetak Dokumen Saya', 'Roster, keuangan, raport & data diri — simpan sebagai PDF', 'openCetak()'], ['palette', 'Tema Aplikasi', temaKunci() ? 'Diatur oleh Pengembang Aplikasi' : 'Warna, iOS Light, iOS Dark, Samsung, Windows', 'openTema()'], ['lock', 'Keamanan & Kata Sandi', 'Ganti kata sandi akun', 'openPassword()']];
+  if (isAlumni()) { const b = { 'openVerif()': 1, 'openCetak()': 1 }; for (let i = m.length - 1; i >= 0; i--) if (b[m[i][3]]) m.splice(i, 1); }
   if (P().pengumuman) m.push(['mega', 'Kelola Pengumuman', 'Buat & ubah pengumuman', 'openPengumuman()']);
+  if (P().users || /Operator Dayah/.test(me().kabag || '')) m.push(['shield', 'Persetujuan Verifikasi Data', 'Setujui / tolak data verifikasi santri & guru', 'openVerifMasuk()']);
+  if (isAdminApp()) m.push(['grad', 'Pengajuan Hubungi Alumni', 'Setujui santri / guru yang ingin menghubungi alumni', 'openKontakAlumni()']);
   if (isAdminApp() || P().users || P().settings) m.push(['shield', 'Akses Khusus Admin', 'Keamanan akun, data pengguna, kelas & lembaga, tampilan & pengaturan', 'openAksesAdmin()']);
   if (!isSantri() && (S.B.kelasKelola || []).length) m.push(['users', 'Halaman Kelas', 'Kas, piket, voting pengurus & postingan kelas santri', 'pilihHalamanKelas()']);
   if (P().dev) m.push(['gear', 'Akses Pengembang', 'Tema, Tentang Aplikasi, sebutan lembaga, login khusus & alamat server', 'openAksesDev()']);
@@ -3314,8 +3367,9 @@ async function pProfil(un) {
   const san = d.tipe === 'Santri';
   let h = '<div class="card phead"><div class="row" style="align-items:center;gap:14px">' + avatar(d, 'sm').replace('av sm', 'av sm" style="width:72px;height:72px;font-size:24px') +
     '<div class="grow" style="min-width:0"><div class="b" style="font-size:17px;line-height:1.25">' + esc(d.nama) + (d.verif ? VBADGE : '') + '</div><div class="small muted">@' + esc(d.username) + '</div>' +
-    '<div style="margin-top:4px"><span class="pillx">' + (san ? 'Santri' : 'Dewan Guru') + '</span>' + (san && d.kelas ? '<span class="pillx">' + esc(d.kelas) + '</span>' : '') + (d.santriAdmin ? '<span class="pillx gk">' + ic('shield') + ' Admin</span>' : '') + (d.guruKhusus ? '<span class="pillx gk">' + ic('grad') + ' Guru Khusus</span>' : '') + (d.jabatanKelas ? '<span class="pillx gk">' + ic('flag') + ' ' + esc(d.jabatanKelas) + '</span>' : '') + (d.petugasAbsen ? '<span class="pillx gk">' + ic('check') + ' Petugas Absen</span>' : '') + (d.aktif === 'Tidak' ? '<span class="st no">Nonaktif</span>' : '') + '</div></div>' +
+    '<div style="margin-top:4px"><span class="pillx' + (d.alumni ? ' gk' : '') + '">' + (d.alumni ? 'Alumni' + (d.alumni.asal === 'Guru' ? ' • Dewan Guru' : '') : san ? 'Santri' : 'Dewan Guru') + '</span>' + (san && d.kelas ? '<span class="pillx">' + esc(d.kelas) + '</span>' : '') + (d.santriAdmin ? '<span class="pillx gk">' + ic('shield') + ' Admin</span>' : '') + (d.guruKhusus ? '<span class="pillx gk">' + ic('grad') + ' Guru Khusus</span>' : '') + (d.jabatanKelas ? '<span class="pillx gk">' + ic('flag') + ' ' + esc(d.jabatanKelas) + '</span>' : '') + (d.petugasAbsen ? '<span class="pillx gk">' + ic('check') + ' Petugas Absen</span>' : '') + (d.aktif === 'Tidak' ? '<span class="st no">Nonaktif</span>' : '') + '</div></div>' +
     (!d.self ? '<button class="pchat" onclick="chatWith(\'' + esc(d.username) + '\')" title="Room Chat">' + ic('chat') + '</button>' : '') + '</div></div>';
+  if (d.alumni) h += alumniProfilCard(d);
   h += '<div class="card plist">' +
     row(san ? 'NIS' : esc(d.jenis_nomor), '', dash(d.nis_nip)) +
     (san ? row('Kelas', '', dash(d.kelas)) + (d.guruKhusus ? row('Mengajar', '', d.mengajarLabel && d.mengajarLabel.length ? d.mengajarLabel.map(x => '<span class="pillx gk">' + esc(x) + '</span>').join('') : '<span class="muted">Belum ada jadwal di roster</span>') : '') : row('Kabag / Peran', '', d.kabag ? d.kabag.split(',').map(x => '<span class="pillx">' + esc(x.trim()) + '</span>').join('') : dash('')) + (d.mengajar ? row('Mengajar', '', esc(d.mengajar)) : '')) +
@@ -3341,6 +3395,9 @@ async function pProfil(un) {
   if (san && d.bolehGuruKhusus) btns.push('<button class="btn sec grow" onclick="aturGuruKhusus(\'' + esc(d.username) + '\',' + !d.guruKhusus + ')">' + ic('grad') + (d.guruKhusus ? ' Cabut Guru Khusus' : ' Jadikan Guru Khusus') + '</button>');
   if (P().users && d.username !== me().username) btns.push('<button class="btn sec grow" onclick="openVerif(\'' + esc(d.username) + '\')">' + ic('shield') + ' Data Verifikasi</button>');
   if ((d.self || isAdminApp()) && d.publik !== undefined) btns.push('<button class="btn sec grow" onclick="aturAkunPublik(' + !!d.publik + (d.self ? '' : ',\'' + esc(d.username) + '\'') + ')">' + ic(d.publik ? 'globe' : 'lock') + (d.publik ? ' Akun Publik' : ' Akun Terbatas') + '</button>');
+  if (d.bolehAlumni) btns.push(d.alumni ? '<button class="btn sec grow" onclick="aturAlumni(\'' + esc(d.username) + '\',false)">' + ic('repeat') + ' Kembalikan jadi ' + (d.alumni.asal === 'Guru' ? 'Guru' : 'Santri') + '</button>' +
+      '<button class="btn sec grow" onclick="blokirPostAlumni(\'' + esc(d.username) + '\',' + !d.blokirPost + ')">' + ic('lock') + (d.blokirPost ? ' Buka Blokir Postingan' : ' Blokir Postingan') + '</button>'
+    : '<button class="btn sec grow" onclick="aturAlumni(\'' + esc(d.username) + '\',true)">' + ic('grad') + ' Ubah jadi Alumni</button>');
   if (d.bolehEdit) btns.push('<button class="btn grow" onclick="openEditProfil(\'' + esc(d.username) + '\')">' + ic('edit') + (d.self ? ' Edit Profil' : ' Edit Profil (Pengembang)') + '</button>');
   if (d.bolehKelola) { S.ui.akun = { username: d.username, nama: d.nama, tipe: d.tipe, kelas: d.kelas, kabag: d.kabag, nis_nip: d.nis_nip, jenis_nomor: d.jenis_nomor === 'NIS' ? '' : d.jenis_nomor, asal: d.asal, aktif: d.aktif };
     btns.push('<button class="btn sec grow" onclick="userForm(reg(S.ui.akun))">' + ic('gear') + ' Kelola Akun</button>'); }
@@ -3459,7 +3516,7 @@ function uploadFoto(input) {
 }
 async function openSettings() { push('Pengaturan Aplikasi', pSettings); }
 async function pSettings() {
-  const t = loading(4); const list = (await api('settings.get')).filter(x => ['tema_app', 'tema_kunci'].indexOf(x.kunci) < 0); if (!alive(t)) return;
+  const t = loading(4); const list = (await api('settings.get')).filter(x => ['tema_app', 'tema_kunci', 'kkm'].indexOf(x.kunci) < 0); if (!alive(t)) return;
   view('<div class="card">' + list.map(s => fld(s.keterangan || s.kunci, (s.pilihan ? sel('st_' + s.kunci, s.pilihan, s.nilai || s.pilihan[0], 'data-k="' + s.kunci + '"') : /^(template_|tentang_dayah)/.test(s.kunci) ? '<textarea class="in" style="min-height:220px" id="st_' + s.kunci + '" data-k="' + s.kunci + '"' + (s.devOnly && !P().dev ? ' disabled' : '') + '>' + esc(String(s.nilai || '').replace(/\\n/g, '\n')) + '</textarea>' : inp('st_' + s.kunci, s.nilai, (s.devOnly && !P().dev ? 'disabled' : '') + ' data-k="' + s.kunci + '"')) +
     '<div class="small muted" style="margin-top:3px">' + esc(s.kunci) + (s.devOnly ? ' • hanya Pengembang Aplikasi' : '') + '</div>')).join('') +
     '<button class="btn full" onclick="simpanSettings(this)">Simpan Pengaturan</button></div><div class="muted small" style="padding:0 4px">Semua pengaturan juga dapat diubah langsung di sheet "Pengaturan".</div>');
@@ -4767,51 +4824,98 @@ const VF_LABEL = { tempat_lahir: 'Tempat Lahir', tgl_lahir: 'Tanggal Lahir', jk:
   kerja_ayah: 'Pekerjaan Ayah', kerja_ibu: 'Pekerjaan Ibu', wali: 'Nama Wali', alamat_wali: 'Alamat Wali', kerja_wali: 'Pekerjaan Wali', foto: 'Foto diri latar merah', dok_ktp: 'Dokumen KTP / Kartu Pelajar', dok_kk: 'Dokumen KK' };
 async function pVerif() {
   const prm = S.ui.vfUser ? { username: S.ui.vfUser } : {};
-  const t = loading(5); const v = await api('verif.get', prm); if (!alive(t)) return;
+  const t = loading(6); let v;
+  try { v = await rawApi('verif.get', prm); } catch (e) { if (alive(t)) view(errBox(e.message)); return; }
+  if (!alive(t)) return;
   S.ui.vf = v;
-  const kunci = k => v.terkunci.indexOf(k) >= 0, dt = v.data;
-  const fx = (k, attr, area) => {
-    if (kunci(k)) return '<div class="f"><label>' + VF_LABEL[k] + '</label><div class="vfl">' + esc(k === 'lembaga' ? lblV(dt[k]) : dt[k]) + ' <span title="Terkunci">🔒</span></div></div>';
-    return '<div class="f"><label>' + VF_LABEL[k] + (k === 'wa' && dt.wa ? ' <span class="small muted">(bisa diubah)</span>' : '') + '</label>' +
-      (area ? '<textarea class="in vfi" data-k="' + k + '" maxlength="300" style="min-height:64px">' + esc(dt[k]) + '</textarea>' : '<input class="in vfi" data-k="' + k + '" value="' + esc(dt[k]) + '" ' + (attr || '') + '>') + '</div>';
+  const dt = v.data, ub = v.bolehUbah, guru = v.tipe === 'Guru';
+  const STW = { '': ['vwarn', 'Draf — belum diajukan'], Menunggu: ['vwait', 'Menunggu persetujuan Admin / Operator'], Disetujui: ['vok', 'Disetujui & terverifikasi'], Ditolak: ['vwarn', 'Ditolak — silakan perbaiki'] };
+  const sw = STW[v.status] || STW[''];
+  let h = '<div class="card vst ' + sw[0] + '">' + (v.status === 'Disetujui' ? VBADGE : ic(v.status === 'Menunggu' ? 'clock' : 'info')) + '<div class="grow"><div class="b">' + sw[1] + '</div><div class="small">' +
+    (v.status === 'Disetujui' ? 'Centang biru tampil di samping nama ' + esc(v.nama) + (v.oleh ? '. Disetujui oleh ' + esc(v.oleh) + ' (' + tgl(v.waktu) + ')' : '') + '.'
+      : v.status === 'Menunggu' ? 'Diajukan ' + tgl(v.diajukan) + '. Data dikunci sampai diputuskan.'
+      : v.status === 'Ditolak' ? '<b>Catatan:</b> ' + esc(v.catatan) + (v.oleh ? ' — ' + esc(v.oleh) : '')
+      : v.kurang.length ? 'Lengkapi ' + v.kurang.length + ' data / lampiran wajib (bertanda *), lalu tekan <b>Ajukan Verifikasi</b>.' : 'Data wajib sudah lengkap. Tekan <b>Ajukan Verifikasi</b>.') + '</div></div></div>';
+  if (v.otomatis && v.status !== 'Disetujui') h += '<div class="card hcard small">' + VBADGE + ' Akun Admin & Pengembang Aplikasi otomatis bercentang biru; verifikasi bersifat opsional.</div>';
+  if (v.admin && S.ui.vfUser) h += '<div class="card hcard small">' + ic('shield') + ' Mode Admin / Operator: data ' + esc(v.nama) + ' dapat direvisi.</div>';
+  h += '<button class="btn sec full" style="margin:0 0 12px;display:flex" onclick="pdf(\'verif.pdf\',' + esc(JSON.stringify(prm)) + ',this)">' + ic('dl') + ' Cetak PDF ' + (guru ? 'Data Verifikasi' : 'Formulir & Surat Pernyataan') + '</button>';
+  const wj = {}; v.kurang.forEach(k => wj[k] = 1);
+  const wajib = (k, w) => w ? ' <span style="color:#dc2626">*</span>' : '';
+  const kontrol = f => {
+    const k = f[0], lb = f[1], tp = f[2], val0 = dt[k] || '';
+    if (!ub) return '<div class="f"><label>' + esc(lb) + '</label><div class="vfl">' + (val0 ? esc(tp === 'tgl' ? tglPanjangSaja(val0) : val0) : '<span class="muted">-</span>') + '</div></div>';
+    const lab = '<label>' + esc(lb) + wajib(k, f[3]) + '</label>';
+    if (Array.isArray(tp)) return '<div class="f">' + lab + '<select class="in vfi" data-k="' + k + '">' + opt('', '— Pilih —', val0) + tp.map(o => opt(o, o, val0)).join('') + '</select></div>';
+    if (tp === 'tgl') return '<div class="f">' + lab + '<input class="in vfi" type="date" data-k="' + k + '" value="' + esc(val0) + '"></div>';
+    if (tp === 'area') return '<div class="f">' + lab + '<textarea class="in vfi" data-k="' + k + '" maxlength="300" style="min-height:60px">' + esc(val0) + '</textarea></div>';
+    const at = tp === 'nik' ? 'inputmode="numeric" maxlength="16" placeholder="16 digit"' : tp === 'angka' ? 'inputmode="numeric" maxlength="20"' : tp === 'hp' ? 'inputmode="tel" maxlength="16" placeholder="08xxxxxxxxxx"' : 'maxlength="120"';
+    return '<div class="f">' + lab + '<input class="in vfi" data-k="' + k + '" value="' + esc(val0) + '" ' + at + '></div>';
   };
-  const lbEdit = !kunci('lembaga'), lb = dt.lembaga, guru = v.tipe === 'Guru';
-  let h = v.otomatis && !v.lengkap ? '<div class="card vok">' + VBADGE + '<div class="grow"><div class="b">Centang biru otomatis</div><div class="small">Akun Admin & Pengembang Aplikasi otomatis terverifikasi. Melengkapi data di bawah bersifat opsional.</div></div></div>'
-    : v.lengkap ? '<div class="card vok">' + VBADGE + '<div class="grow"><div class="b">Data sudah lengkap & terverifikasi</div><div class="small">Centang biru tampil di samping nama ' + esc(v.nama) + '.</div></div></div>'
-    : '<div class="card vwarn"><div class="b">Lengkapi ' + v.kurang.length + ' data lagi</div><div class="small">Belum diisi: ' + esc(v.kurang.map(k => (v.tipe === 'Guru' && k === 'dok_ktp' ? 'Dokumen KTP' : VF_LABEL[k]) || k).join(', ')) + '</div></div>';
-  if (!v.admin) h += '<div class="muted small" style="margin:-4px 4px 12px">Data yang sudah disimpan tidak dapat diubah atau dihapus (kecuali nomor WhatsApp). Hubungi admin untuk mengajukan revisi.</div>';
-  else h += '<div class="card hcard small">' + ic('shield') + ' Mode Admin: semua data ' + esc(v.nama) + ' dapat direvisi.</div>';
-  const fxPil = (k, ops) => kunci(k) ? fx(k) : '<div class="f"><label>' + VF_LABEL[k] + '</label><select class="in vfi" data-k="' + k + '">' + opt('', '— Pilih —', dt[k]) + ops.map(o => opt(o, o, dt[k])).join('') + '</select></div>';
-  const fxTgl = () => kunci('tgl_lahir') ? '<div class="f"><label>Tanggal Lahir</label><div class="vfl">' + esc(tglPanjangSaja(dt.tgl_lahir)) + ' <span title="Terkunci">🔒</span></div></div>'
-    : '<div class="f"><label>Tanggal Lahir</label><input class="in vfi" type="date" data-k="tgl_lahir" value="' + esc(dt.tgl_lahir || '') + '"></div>';
-  h += '<div class="card"><div class="lbl" style="margin-top:0">Data Diri</div>' + fx('nama_ktp', 'maxlength="120"') + (guru ? '' : fx('nisn', 'inputmode="numeric" maxlength="12"')) +
-    '<div class="row" style="gap:10px;align-items:flex-start"><div class="grow">' + fx('tempat_lahir', 'maxlength="60" placeholder="mis. Lhokseumawe"') + '</div><div class="grow">' + fxTgl() + '</div></div>' +
-    '<div class="row" style="gap:10px;align-items:flex-start"><div class="grow">' + fxPil('jk', ['Laki-laki', 'Perempuan']) + '</div><div class="grow">' + fxPil('agama', ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu']) + '</div></div>' +
-    fx('no_ktp', 'inputmode="numeric" maxlength="16" placeholder="16 digit NIK"') + fx('no_kk', 'inputmode="numeric" maxlength="16" placeholder="16 digit"') + fx('alamat_ktp', '', true) +
-    (guru ? '' : (lbEdit ? '<div class="f"><label>Lembaga</label>' + sel('vflb', [['', '— Pilih lembaga —'], ['PDF Wustha', lbl('Wustha')], ['PDF Ulya', lbl('Ulya')], ['Salafi', lbl('Salafi')]], lb, 'class="vfi" data-k="lembaga" onchange="vfLembaga()"').replace('<select class="in"', '<select class="in vfi" data-k="lembaga"') + '</div>' : fx('lembaga')) +
-    '<div id="vfpdf" class="' + (lb === 'PDF Wustha' || lb === 'PDF Ulya' ? '' : 'hide') + '">' + fx('asal_sekolah', 'maxlength="120"') + '</div>' +
-    '<div id="vfsal" class="' + (lb === 'Salafi' ? '' : 'hide') + '">' + (kunci('kuliah') ? fx('kuliah') : '<div class="f"><label>Apakah kuliah?</label><div class="seg2">' +
-      ['Ya', 'Tidak'].map(o => '<label class="' + (dt.kuliah === o ? 'on' : '') + '"><input type="radio" name="vfku" value="' + o + '"' + (dt.kuliah === o ? ' checked' : '') + ' onchange="vfKuliah()"> ' + (o === 'Ya' ? 'Ya, kuliah' : 'Tidak') + '</label>').join('') + '</div></div>') +
-      '<div id="vfkmp" class="' + (dt.kuliah === 'Ya' ? '' : 'hide') + '">' + fx('kampus', 'maxlength="120"') + fx('jurusan', 'maxlength="120"') + '</div></div>') +
-    fx('wa', 'inputmode="tel" maxlength="16" placeholder="08xxxxxxxxxx"') + '</div>';
-  if (!guru) h += '<div class="card"><div class="lbl" style="margin-top:0">Orang Tua</div>' + fx('ayah') + fx('ibu') + fx('alamat_ayah', '', true) + fx('alamat_ibu', '', true) + fx('kerja_ayah') + fx('kerja_ibu') + '</div>';
-  if (!guru) h += '<div class="card"><div class="lbl" style="margin-top:0">Wali</div><div class="small muted" style="margin-bottom:8px">Isi tanda "-" bila tidak ada wali.</div>' + fx('wali') + fx('alamat_wali', '', true) + fx('kerja_wali') + '</div>';
-  const adaEdit = (guru ? ['nama_ktp', 'no_ktp', 'no_kk', 'alamat_ktp', 'wa', 'tempat_lahir', 'tgl_lahir', 'jk', 'agama'] : VF_TEKS_KEYS).some(k => !kunci(k));
-  if (adaEdit) h += '<button class="btn full" onclick="simpanVerif(this)" style="margin-bottom:14px">' + ic('check') + ' Simpan Data</button>';
-  const slot = (k, accept) => {
-    const f = v[k];
-    return '<div class="vfs"><div class="grow"><div class="b">' + (guru && k === 'dok_ktp' ? 'Dokumen KTP' : VF_LABEL[k]) + '</div>' + (f ? '<div class="small muted">' + esc(f.nama) + ' • ' + ukuran(f.ukuran) + '</div>' : '<div class="small" style="color:#b45309">Belum diunggah</div>') + '</div>' +
-      (f ? '<button class="btn sec sm" onclick="lihatVerif(\'' + esc(f.id) + '\',\'' + esc(f.mime) + '\',\'' + esc(f.nama) + '\')">' + ic('eye') + ' Lihat</button>' : '') +
-      (f && v.admin ? '<button class="ibtn" onclick="hapusVerif(\'' + k + '\',\'' + esc(f.id) + '\')">' + ic('trash') + '</button>' : '') +
-      (!f || v.admin ? '<label class="btn sm">' + ic('dl') + (f ? ' Ganti' : ' Unggah') + '<input type="file" class="hide" accept="' + accept + '" onchange="unggahVerif(this,\'' + k + '\')"></label>' : '<span title="Terkunci">🔒</span>') + '</div>';
+  if (!guru) {
+    const lbOpt = [['', '— Pilih lembaga —'], ['PDF Wustha', lbl('Wustha')], ['PDF Ulya', lbl('Ulya')], ['Salafi', lbl('Salafi')]];
+    h += '<div class="card"><div class="lbl" style="margin-top:0">Data Pendaftaran</div>' + (ub ?
+      '<div class="row" style="gap:10px;align-items:flex-start"><div class="grow"><div class="f"><label>Lembaga <span style="color:#dc2626">*</span></label><select class="in vfi" data-k="lembaga">' + lbOpt.map(o => opt(o[0], o[1], dt.lembaga)).join('') + '</select></div></div>' +
+      '<div class="grow"><div class="f"><label>Status Santri <span style="color:#dc2626">*</span></label><select class="in vfi" data-k="jenis_santri" onchange="vfJenis(this.value)">' + [['', '— Pilih —'], ['Baru', 'Santri Baru'], ['Lama', 'Santri Lama'], ['Pindahan', 'Santri Pindahan']].map(o => opt(o[0], o[1], dt.jenis_santri)).join('') + '</select></div></div></div>'
+      : '<div class="f"><label>Lembaga</label><div class="vfl">' + esc(lblV(dt.lembaga) || '-') + '</div></div><div class="f"><label>Status Santri</label><div class="vfl">' + esc(dt.jenis_santri || '-') + '</div></div>') + '</div>';
+  }
+  v.spec.forEach(sc => {
+    h += '<div class="card"><div class="lbl" style="margin-top:0">' + sc.h + '. ' + esc(sc.judul) + '</div>' + (sc.ket ? '<div class="small muted" style="margin:-4px 0 8px">' + esc(sc.ket) + '</div>' : '') +
+      sc.rows.map(r => r[1].length === 1 ? kontrol(r[1][0]) : '<div class="row" style="gap:10px;align-items:flex-start">' + r[1].map(f => '<div class="grow" style="min-width:0">' + kontrol(f) + '</div>').join('') + '</div>').join('') + '</div>';
+  });
+  if (ub) h += '<button class="btn full" onclick="simpanVerif(this)" style="margin-bottom:14px">' + ic('check') + ' Simpan Data</button>';
+  const pind = dt.jenis_santri === 'Pindahan';
+  const slot = (f) => {
+    const k = f[0], file = v.files[k], w = f[2] === 1 || (f[2] === 'pindahan' && pind);
+    return '<div class="vfs"><div class="grow" style="min-width:0"><div class="b">' + esc(f[1]) + (w ? ' <span style="color:#dc2626">*</span>' : '') + '</div>' + (file ? '<div class="small muted ell">' + esc(file.nama) + ' • ' + ukuran(file.ukuran) + '</div>' : '<div class="small" style="color:#b45309">Belum diunggah</div>') + '</div>' +
+      (file ? '<button class="btn sec sm" onclick="lihatVerif(\'' + esc(file.id) + '\',\'' + esc(file.mime) + '\',\'' + esc(file.nama) + '\')">' + ic('eye') + '</button>' : '') +
+      (ub ? '<label class="btn sm">' + ic('dl') + (file ? ' Ganti' : ' Unggah') + '<input type="file" class="hide" accept="' + (k === 'foto' || k === 'dok_mahram' ? 'image/*' : '.jpg,.jpeg,.png,.pdf,image/jpeg,application/pdf') + '" onchange="unggahVerif(this,\'' + k + '\')"></label>' : '<span title="Terkunci">🔒</span>') + '</div>';
   };
-  h += '<div class="card"><div class="lbl" style="margin-top:0">Foto & Dokumen</div>' + slot('foto', 'image/*') +
-    '<div class="small muted" style="margin:-2px 0 10px">Foto diri terbaru dengan latar belakang merah (bukan foto profil).</div>' +
-    slot('dok_ktp', '.jpg,.jpeg,.png,.pdf,image/jpeg,application/pdf') + slot('dok_kk', '.jpg,.jpeg,.png,.pdf,image/jpeg,application/pdf') +
-    '<div class="lbl">Dokumen Lainnya</div>' + (v.dok_lain.length ? v.dok_lain.map(f => '<div class="vfs"><div class="grow"><div class="b">' + esc(f.nama) + '</div><div class="small muted">' + ukuran(f.ukuran) + ' • ' + esc(tgl(f.waktu)) + '</div></div>' +
-      '<button class="btn sec sm" onclick="lihatVerif(\'' + esc(f.id) + '\',\'' + esc(f.mime) + '\',\'' + esc(f.nama) + '\')">' + ic('eye') + ' Lihat</button>' + (v.admin ? '<button class="ibtn" onclick="hapusVerif(\'dok_lain\',\'' + esc(f.id) + '\')">' + ic('trash') + '</button>' : '') + '</div>').join('') : '<div class="small muted" style="margin-bottom:8px">Belum ada (opsional): ijazah, akta kelahiran, surat keterangan, dll.</div>') +
-    '<label class="btn sec full" style="margin-top:6px">' + ic('dl') + ' ' + (v.dok_lain.length ? 'Unggah Dokumen Lainnya Lagi' : 'Unggah Dokumen Lainnya') + '<input type="file" class="hide" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,application/pdf" onchange="unggahVerif(this,\'dok_lain\')"></label>' +
-    '<div class="small muted" style="margin-top:8px">Format: JPG, JPEG, PNG, atau PDF (maks. 10 MB). Dokumen hanya dapat dilihat oleh Anda dan Admin.</div></div>';
+  h += '<div class="card"><div class="lbl" style="margin-top:0">' + (guru ? 'Foto & Dokumen' : 'Lampiran') + '</div>' + v.fileSpec.map(slot).join('') +
+    '<div class="lbl">Dokumen Lainnya</div>' + (v.dok_lain.length ? v.dok_lain.map(f => '<div class="vfs"><div class="grow" style="min-width:0"><div class="b ell">' + esc(f.nama) + '</div><div class="small muted">' + ukuran(f.ukuran) + '</div></div>' +
+      '<button class="btn sec sm" onclick="lihatVerif(\'' + esc(f.id) + '\',\'' + esc(f.mime) + '\',\'' + esc(f.nama) + '\')">' + ic('eye') + '</button>' + (ub ? '<button class="ibtn" onclick="hapusVerif(\'dok_lain\',\'' + esc(f.id) + '\')">' + ic('trash') + '</button>' : '') + '</div>').join('') : '<div class="small muted">Belum ada.</div>') +
+    (ub ? '<label class="btn sec full" style="margin-top:6px">' + ic('dl') + ' Unggah Dokumen Lainnya<input type="file" class="hide" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,application/pdf" onchange="unggahVerif(this,\'dok_lain\')"></label>' : '') +
+    '<div class="small muted" style="margin-top:8px">Format: JPG, PNG, atau PDF (maks. 10 MB). Dokumen hanya dapat dilihat oleh Anda dan Admin / Operator.</div></div>';
+  if (v.ketentuan) h += '<details class="card"><summary class="b" style="cursor:pointer">Ketentuan Pendaftaran</summary><div class="small" style="white-space:pre-wrap;margin-top:8px;line-height:1.55">' + esc(v.ketentuan) + '</div></details>';
+  if (!S.ui.vfUser || S.ui.vfUser === me().username) {
+    if (v.status === '' || v.status === 'Ditolak') h += '<button class="btn full" style="margin-bottom:14px" onclick="ajukanVerif(this)"' + (v.kurang.length ? ' disabled' : '') + '>' + ic('send') + ' Ajukan Verifikasi' + (v.kurang.length ? ' (' + v.kurang.length + ' belum lengkap)' : '') + '</button>';
+    if (v.status === 'Disetujui' || v.status === 'Menunggu') h += '<button class="btn sec full" style="margin-bottom:14px" onclick="ubahVerif(this)">' + ic('edit') + ' Ubah Data</button>';
+  }
+  if (v.admin && S.ui.vfUser && S.ui.vfUser !== me().username) h += '<div class="row" style="gap:8px;margin-bottom:14px"><button class="btn grow" onclick="putusVerif(\'' + esc(v.username) + '\',true)">' + ic('check') + ' Setujui</button><button class="btn red grow" onclick="putusVerif(\'' + esc(v.username) + '\',false)">' + ic('x') + ' Tolak</button></div>';
+  view(h);
+}
+function vfJenis(x) { if (S.ui.vf) { S.ui.vf.data.jenis_santri = x; } }
+async function ajukanVerif(btn) {
+  if (!(await ask('Ajukan data verifikasi ke Admin / Operator? Selama menunggu persetujuan, data tidak dapat diubah.', 'Ajukan'))) return;
+  busy(btn, true);
+  try { await rawApi('verif.ajukan', S.ui.vfUser ? { username: S.ui.vfUser } : {}); S.fetchedAt = {}; toast('Data diajukan. Tunggu persetujuan Admin / Operator.', 'ok'); refresh(); }
+  catch (e) { toast(e.message, 'err'); busy(btn, false); }
+}
+async function ubahVerif(btn) {
+  const v = S.ui.vf;
+  if (!(await ask(v.status === 'Disetujui' ? 'Buka kembali data untuk diubah? Centang biru akan dilepas sampai data disetujui ulang.' : 'Batalkan pengajuan dan ubah data?', 'Ubah Data'))) return;
+  busy(btn, true);
+  try { await rawApi('verif.ubah', S.ui.vfUser ? { username: S.ui.vfUser } : {}); S.fetchedAt = {}; segarkanBoot(); refresh(); } catch (e) { toast(e.message, 'err'); busy(btn, false); }
+}
+async function putusVerif(un, terima) {
+  let catatan = '';
+  if (!terima) {
+    const d = sheet('Tolak Verifikasi', fld('Alasan / yang perlu diperbaiki', '<textarea class="in" id="vftc" rows="3" maxlength="300" placeholder="Contoh: Foto KK kurang jelas"></textarea>') + '<button class="btn red full" id="vftb">Tolak</button>');
+    $('#vftb', d).onclick = async e => { busy(e.target, true); try { await rawApi('verif.putuskan', { username: un, terima: false, catatan: val('vftc') }); closeSheet(); S.fetchedAt = {}; toast('Verifikasi ditolak.', 'ok'); back(); } catch (x) { toast(x.message, 'err'); busy(e.target, false); } };
+    return;
+  }
+  if (!(await ask('Setujui data ' + userName(un) + '? Akun langsung mendapat centang biru.', 'Setujui'))) return;
+  try { await rawApi('verif.putuskan', { username: un, terima: true, catatan: catatan }); S.fetchedAt = {}; toast('Disetujui. Centang biru aktif.', 'ok'); segarkanBoot(); back(); } catch (e) { toast(e.message, 'err'); }
+}
+function openVerifMasuk() { S.ui.vmSt = S.ui.vmSt || 'Menunggu'; push('Persetujuan Verifikasi', pVerifMasuk, { sub: 'Admin / Operator Dayah' }); }
+async function pVerifMasuk() {
+  const t = loading(5); let L;
+  try { L = await rawApi('verif.list', { status: S.ui.vmSt }); } catch (e) { if (alive(t)) view(errBox(e.message)); return; }
+  if (!alive(t)) return;
+  const st = { Menunggu: 'w', Disetujui: 'ok', Ditolak: 'no', Draf: '' };
+  let h = '<div class="chips" style="margin-bottom:12px">' + ['Menunggu', 'Disetujui', 'Ditolak', 'Draf', 'Semua'].map(x => '<button class="chip' + (S.ui.vmSt === x ? ' on' : '') + '" onclick="S.ui.vmSt=\'' + x + '\';refresh()">' + x + '</button>').join('') + '</div>';
+  h += L.length ? '<div class="card"><div class="list">' + L.map(r => '<div class="it" onclick="openVerif(\'' + esc(r.username) + '\')">' + avatar(r, 'sm') + '<div class="grow" style="min-width:0"><div class="t ell">' + esc(r.nama) + '</div>' +
+    '<div class="s">' + esc(r.tipe === 'Guru' ? 'Dewan Guru' : (r.kelas || 'Santri') + (r.jenis ? ' • Santri ' + r.jenis : '')) + (r.diajukan ? ' • diajukan ' + tgl(r.diajukan) : '') + '</div>' + (r.catatan ? '<div class="s" style="color:#b91c1c">' + esc(r.catatan) + '</div>' : '') + '</div>' +
+    '<span class="st ' + (st[r.status] || '') + '">' + esc(r.status) + '</span></div>').join('') + '</div></div>' : '<div class="card">' + empty('Tidak ada data.', 'shield') + '</div>';
   view(h);
 }
 const VF_TEKS_KEYS = ['tempat_lahir', 'tgl_lahir', 'jk', 'agama', 'nama_ktp', 'nisn', 'no_ktp', 'no_kk', 'alamat_ktp', 'lembaga', 'asal_sekolah', 'kuliah', 'kampus', 'jurusan', 'wa', 'ayah', 'ibu', 'alamat_ayah', 'alamat_ibu', 'kerja_ayah', 'kerja_ibu', 'wali', 'alamat_wali', 'kerja_wali'];
@@ -4821,17 +4925,16 @@ async function simpanVerif(btn) {
   const v = S.ui.vf, values = {};
   $$('.vfi').forEach(i => { if (i.dataset.k) values[i.dataset.k] = i.value.trim(); });
   const r = $('input[name=vfku]:checked'); if (r) values.kuliah = r.value;
-  const diisi = Object.keys(values).filter(k => values[k] && (v.admin || v.terkunci.indexOf(k) < 0) && values[k] !== v.data[k]);
-  if (!diisi.length) return toast('Belum ada data baru yang diisi.', 'err');
+  const diisi = Object.keys(values).filter(k => values[k] !== (v.data[k] || ''));
+  if (!diisi.length) return toast('Belum ada perubahan.', 'err');
   if (values.no_ktp && !/^\d{16}$/.test(values.no_ktp)) return toast('No. KTP (NIK) harus 16 digit angka.', 'err');
   if (values.no_kk && !/^\d{16}$/.test(values.no_kk)) return toast('No. KK harus 16 digit angka.', 'err');
-  if (!v.admin && !(await ask('Periksa kembali. Data yang disimpan (' + diisi.map(k => VF_LABEL[k]).join(', ') + ') tidak dapat diubah lagi, kecuali nomor WhatsApp. Simpan sekarang?', 'Simpan'))) return;
   busy(btn, true);
   try {
     const prm = { values: values }; if (S.ui.vfUser) prm.username = S.ui.vfUser;
-    const nv = await api('verif.save', prm);
+    const nv = await rawApi('verif.save', prm);
     cset(ckey('verif.get', S.ui.vfUser ? { username: S.ui.vfUser } : {}), nv, 'verif.get', S.ui.vfUser ? { username: S.ui.vfUser } : {});
-    toast(nv.lengkap ? 'Data lengkap! Centang biru sudah aktif.' : 'Data disimpan.', 'ok'); if (nv.lengkap) segarkanBoot(); refresh();
+    toast(nv.kurang.length ? 'Data disimpan. ' + nv.kurang.length + ' data wajib lagi.' : 'Data disimpan. Tekan Ajukan Verifikasi.', 'ok'); refresh();
   } catch (e) { toast(e.message, 'err'); busy(btn, false); }
 }
 async function unggahVerif(input, slot) {
@@ -4841,15 +4944,14 @@ async function unggahVerif(input, slot) {
   if (slot === 'foto' && !/^image\//.test(f.type)) return toast('Foto harus berupa gambar.', 'err');
   if (slot !== 'foto' && !pdf && !/^image\/(jpeg|jpg|png)$/.test(f.type)) return toast('Dokumen harus JPG, JPEG, PNG, atau PDF.', 'err');
   if (f.size > 10 * 1048576) return toast('Ukuran file maksimal 10 MB.', 'err');
-  if (!S.ui.vf.admin && !(await ask('Dokumen yang sudah diunggah tidak dapat diganti atau dihapus sendiri. Unggah ' + f.name + '?', 'Unggah'))) return;
   toast('Mengunggah ' + f.name + '…');
   try {
     const data = pdf ? await bacaDataUrl(f) : await kompres(f, 1800, .88);
     const prm = { slot: slot, data: data, mime: pdf ? 'application/pdf' : 'image/jpeg', nama: pdf ? f.name : f.name.replace(/\.[^.]+$/, '') + '.jpg' };
     if (S.ui.vfUser) prm.username = S.ui.vfUser;
-    const nv = await api('verif.upload', prm);
+    const nv = await rawApi('verif.upload', prm);
     cset(ckey('verif.get', S.ui.vfUser ? { username: S.ui.vfUser } : {}), nv, 'verif.get', S.ui.vfUser ? { username: S.ui.vfUser } : {});
-    toast(nv.lengkap ? 'Data lengkap! Centang biru sudah aktif.' : 'Dokumen diunggah.', 'ok'); if (nv.lengkap) segarkanBoot(); refresh();
+    toast('Dokumen diunggah.', 'ok'); refresh();
   } catch (e) { toast(e.message, 'err'); }
 }
 async function hapusVerif(slot, id) {
@@ -4875,6 +4977,7 @@ async function lihatVerif(id, mime, nama) {
 /* =============================================================
  *  KELOLA DAFTAR KELAS (Admin)
  * ============================================================= */
+function bolehUbahKelas() { return !!(P().users || P().nilaiSemua); }
 function openKelolaKelas() { push('Kelola Daftar Kelas', pKelolaKelas, { sub: 'Tambah, ubah & hapus kelas' }); }
 function pKelolaKelas() {
   const jj = ['Wustha', 'Ulya', 'Salafi'];
@@ -4893,15 +4996,16 @@ function kelasForm(nama) {
   const d = sheet(nama ? 'Ubah Kelas' : 'Tambah Kelas', fld('Nama Kelas', inp('kln', k.nama, 'maxlength="60" placeholder="Contoh: Kelas 2 Wustha Inti"')) +
     fld('Lembaga / Jenjang', sel('klj', [['Wustha', lbl('Wustha')], ['Ulya', lbl('Ulya')], ['Salafi', lbl('Salafi')]], k.jenjang)) +
     fld('Urutan', inp('klu', idx, 'type="number" min="1" inputmode="numeric"')) +
-    (nama ? '<div class="small muted" style="margin:-4px 0 12px">Mengganti nama kelas otomatis memindahkan santri & roster ke nama baru.</div>' : '') +
-    '<button class="btn full" id="klsv">Simpan</button>' + (nama ? '<button class="btn red full" style="margin-top:8px" id="kldl">Hapus Kelas</button>' : ''));
+    (nama ? '<div class="small muted" style="margin:-4px 0 12px">Mengganti nama kelas otomatis memperbarui seluruh data yang memakai kelas ini: santri, roster, roster ujian, absensi, nilai, raport, mata pelajaran, wali kelas, chat & kas kelas, dan lainnya.</div>' : '') +
+    '<button class="btn full" id="klsv">Simpan</button>' + (nama && P().users ? '<button class="btn red full" style="margin-top:8px" id="kldl">Hapus Kelas</button>' : ''));
   const selesai = async kelas => { S.B.kelas = kelas; closeSheet(); S.fetchedAt = {}; refresh(); segarkanBoot(); };
   $('#klsv', d).onclick = async e => {
+    if (nama && val('kln').trim() !== nama && !(await ask('Ubah nama ' + nama + ' menjadi ' + val('kln').trim() + '? Semua data kelas ini ikut berubah.', 'Ubah'))) return;
     busy(e.target, true);
-    try { const r = await api('kelas.save', { original: nama || undefined, nama: val('kln'), jenjang: val('klj'), urutan: val('klu') }); toast('Kelas disimpan.', 'ok'); selesai(r); }
+    try { const r = await rawApi('kelas.save', { original: nama || undefined, nama: val('kln'), jenjang: val('klj'), urutan: val('klu') }); toast('Kelas disimpan.', 'ok'); selesai(r); }
     catch (x) { toast(x.message, 'err'); busy(e.target, false); }
   };
-  if (nama) $('#kldl', d).onclick = async () => {
+  if (nama && $('#kldl', d)) $('#kldl', d).onclick = async () => {
     if (!(await ask('Hapus ' + nama + '? Roster kelas ini juga dihapus.', 'Hapus'))) return;
     try { const r = await api('kelas.delete', { nama: nama }); toast('Kelas dihapus.', 'ok'); selesai(r); } catch (x) { toast(x.message, 'err'); }
   };
@@ -6230,7 +6334,8 @@ async function pKelasSaya() {
   h += '<div class="quick" style="grid-template-columns:1fr 1fr;margin-top:8px">' + qa('chat', 'Chat Kelas', 'bukaChatKelas()') + qa('flag', 'Voting Pengurus', 'openVoting()') + '</div>';
   if (d.sayaPetugas) h += '<button class="notif-btn" onclick="openAbsenKelas()"><span class="ic">' + ic('check') + '</span><span class="grow" style="text-align:left"><span class="b" style="display:block;font-size:14px">Absen Kelas</span><span class="small muted">Anda ditunjuk sebagai petugas absen kelas ini</span></span>' + ic('right') + '</button>';
   h += '<div class="sec"><h3>Pengurus Kelas</h3><button class="link" onclick="openVoting()">Voting</button></div><div class="card ksgrid">' + pg + '</div>';
-  if (d.petugasAbsen.length) h += '<div class="small muted" style="margin:-4px 4px 12px">Petugas absen: ' + d.petugasAbsen.map(x => esc(x.nama)).join(', ') + '</div>';
+  if (d.petugasAbsen.length || d.aturPetugas) h += '<div class="row" style="margin:-4px 4px 12px;gap:8px;align-items:center"><div class="small muted grow">Petugas absen: ' + (d.petugasAbsen.length ? d.petugasAbsen.map(x => esc(x.nama) + (x.sekretaris ? ' (Sekretaris)' : '')).join(', ') : 'belum ada') + '</div>' +
+    (d.aturPetugas ? '<button class="link" onclick="aturPetugasKelas()">Atur</button>' : '') + '</div>';
   const jab = {}; d.jabatan.forEach(j => { const x = d.pengurus[j]; if (x) jab[x.username.toLowerCase()] = j; });
   h += '<div class="sec"><h3>Anggota Kelas (' + d.anggota.length + ')</h3></div><div class="card"><div class="list">' + d.anggota.map(x =>
     '<div class="it" onclick="openProfil(\'' + esc(x.username) + '\')">' + ksAvatar(x) + '<div class="grow" style="min-width:0"><div class="t ell">' + esc(x.nama) + vb(x.username) + '</div><div class="s">@' + esc(x.username) + '</div></div>' +
@@ -6404,6 +6509,20 @@ async function postUmum(i, umum) {
   catch (e) { toast(e.message, 'err'); }
 }
 
+/* ---------- kelas saya: atur petugas absen (Admin / Kabag Pendidikan / wali) ---------- */
+function aturPetugasKelas() {
+  const d = S.ui.ks; if (!d || !d.aturPetugas) return;
+  const dlg = sheet('Petugas Absen ' + d.kelas, '<div class="small muted" style="margin-bottom:10px">Sekretaris kelas otomatis dapat mengabsen. Aktifkan santri lain bila perlu, atau nonaktifkan sekretaris.</div>' +
+    '<div class="list">' + d.aturPetugas.map(x => '<label class="it" style="cursor:pointer"><div class="grow"><div class="t">' + esc(x.nama) + (x.sekretaris ? ' <span class="pillx jk">Sekretaris</span>' : '') + '</div><div class="s">@' + esc(x.username) + '</div></div>' +
+      '<input type="checkbox" class="pta" data-u="' + esc(x.username) + '"' + (x.aktif ? ' checked' : '') + ' style="width:22px;height:22px"></label>').join('') + '</div>');
+  $$('.pta', dlg).forEach(c => c.onchange = async () => {
+    c.disabled = true;
+    try { await rawApi('kelasSaya.petugasAbsen', { username: c.dataset.u, aktif: c.checked }); const x = d.aturPetugas.find(v => v.username === c.dataset.u); if (x) x.aktif = c.checked; S.fetchedAt = {}; toast(c.checked ? 'Dapat mengabsen.' : 'Tidak dapat mengabsen.', 'ok'); }
+    catch (e) { c.checked = !c.checked; toast(e.message, 'err'); }
+    c.disabled = false;
+  });
+  dlg.addEventListener && 0;
+}
 /* ---------- profil: petugas absen ---------- */
 async function aturPetugasAbsen(un, aktif) {
   if (aktif && !(await ask('Tunjuk ' + userName(un) + ' sebagai petugas absen kelasnya? Ia dapat mengabsen santri kelasnya pada semua sesi tanpa menunggu guru.', 'Tunjuk'))) return;
@@ -6940,6 +7059,136 @@ function ruRender() {
   view(h);
   $$('.ruk .chip').forEach(b => b.onclick = () => { S.ui.ruKelas = [''].concat(kelasAda)[+b.dataset.i]; ruRender(); });
 }
+
+/* =============================================================
+ *  v2.37 — ALUMNI
+ * ============================================================= */
+function noAkses(t) { return '<div class="card" style="text-align:center;padding:28px 18px">' + empty(t || 'Tidak ada akses untuk alumni.', 'lock') + '</div>'; }
+function alumniTolak(t) { sheet('Tidak Ada Akses', '<div style="text-align:center;padding:6px 4px 14px">' + empty(t || 'Menu ini tidak tersedia untuk alumni.', 'lock') + '</div><button class="btn full" onclick="closeSheet()">Mengerti</button>'); }
+function alumniLabel(a) {
+  if (!a) return '';
+  return a.asal === 'Guru' ? 'Dewan Guru' + (a.kabag ? ' • ' + a.kabag : '') : (a.kelas ? a.kelas + (a.tingkat ? ' • ' + a.tingkat : '') : 'Santri');
+}
+function alumniProfilCard(d) {
+  const a = d.alumni, row = (l, v) => '<div class="prow"><div class="pl">' + l + '</div><div class="pv2">' + (v ? esc(v) : '<span class="muted">-</span>') + '</div></div>';
+  let h = '<div class="card plist" style="border-left:4px solid #f59e0b">';
+  if (a.asal === 'Guru') h += row('Status', 'Alumni Dewan Guru') + row('Mengajar Terakhir', a.mengajar) + row('Kabag Terakhir', a.kabag);
+  else h += row('Status', 'Alumni Santri') + row('Pendidikan Terakhir', a.kelas) + row('Tingkat', a.tingkat);
+  if (a.sejak) h += row('Alumni Sejak', tgl(a.sejak));
+  if (d.blokirPost) h += row('Postingan', 'Diblokir oleh Admin');
+  h += '</div>';
+  if (!d.self && d.kontak && d.kontak !== 'Diterima') h += '<div class="card small" style="background:#fff8e1">' + ic('lock') + ' Untuk mengirim pesan kepada alumni ini, ajukan permintaan kepada Admin.' +
+    (d.kontak === 'Menunggu' ? ' <b>Pengajuan Anda sedang menunggu persetujuan.</b>' : ' <button class="link" onclick="ajukanKontakAlumni(\'' + esc(d.username) + '\')">Ajukan sekarang</button>') + '</div>';
+  return h;
+}
+async function aturAlumni(un, aktif) {
+  const nm = userName(un);
+  if (!(await ask(aktif ? 'Apakah Anda yakin ingin mengubah ' + nm + ' menjadi alumni? Akses ' + nm + ' akan dibatasi (tidak dapat membuka absen, akademik selain raport, dan data santri).' : 'Kembalikan ' + nm + ' menjadi pengguna aktif seperti semula?', aktif ? 'Ya, Jadikan Alumni' : 'Kembalikan'))) return;
+  try { await rawApi('alumni.set', { username: un, aktif: aktif }); S.fetchedAt = {}; toast(aktif ? nm + ' kini alumni.' : nm + ' dikembalikan.', 'ok'); segarkanBoot && segarkanBoot(); refresh(); }
+  catch (e) { toast(e.message, 'err'); }
+}
+async function blokirPostAlumni(un, blokir) {
+  if (blokir && !(await ask('Blokir ' + userName(un) + ' dari membuat postingan?', 'Blokir'))) return;
+  try { await rawApi('alumni.blokirPost', { username: un, blokir: blokir }); S.fetchedAt = {}; toast(blokir ? 'Postingan alumni diblokir.' : 'Blokir postingan dibuka.', 'ok'); refresh(); } catch (e) { toast(e.message, 'err'); }
+}
+function ajukanKontakAlumni(un) {
+  const d = sheet('Ajukan Menghubungi Alumni', '<div class="small muted" style="margin-bottom:10px">Pesan kepada ' + esc(userName(un)) + ' (alumni) dapat dikirim setelah Admin menyetujui pengajuan ini.</div>' +
+    fld('Keperluan', '<textarea class="in" id="kaal" rows="3" maxlength="300" placeholder="Contoh: Bertanya tentang kitab yang dipelajari dulu"></textarea>') + '<button class="btn full" id="kasv">Kirim Pengajuan</button>');
+  $('#kasv', d).onclick = async e => { busy(e.target, true);
+    try { const r = await rawApi('kontakAlumni.ajukan', { alumni: un, alasan: val('kaal') }); closeSheet(); S.fetchedAt = {}; if (r.status === 'Diterima') { chatWith(un); return; } toast('Pengajuan terkirim. Tunggu persetujuan Admin.', 'ok'); refresh(); }
+    catch (x) { toast(x.message, 'err'); busy(e.target, false); } };
+}
+/* chat: alumni ↔ santri/guru perlu persetujuan */
+(function () {
+  const cw = chatWith;
+  chatWith = async function (un, namaGrup) {
+    const x = String(un || '');
+    if (x.indexOf(':') >= 0 || x === SISTEM_CHAT) { if (isAlumni() && x.indexOf('g:') === 0) return alumniTolak('Alumni tidak dapat membuka grup chat.'); return cw(un, namaGrup); }
+    const t = (S.B.users || []).find(v => eqi(v.username, x)), alT = t && t.tipe === 'Alumni';
+    if (isAdminApp() || (!alT && !isAlumni()) || (alT && isAlumni())) return cw(un, namaGrup);
+    if (isAlumni()) { if (t && (t.kabag || '').match(/Admin|Pengembang/)) return cw(un, namaGrup); return alumniTolak('Alumni hanya dapat mengirim pesan kepada Admin dan sesama alumni.'); }
+    let st = ''; try { st = (await rawApi('kontakAlumni.status', { alumni: x })).status; } catch (e) {}
+    if (st === 'Diterima') return cw(un, namaGrup);
+    if (st === 'Menunggu') return toast('Pengajuan Anda untuk menghubungi alumni ini masih menunggu persetujuan Admin.', 'err');
+    ajukanKontakAlumni(x);
+  };
+})();
+/* Daftar Alumni — format seperti Kelas Saya */
+function openDaftarAlumni() { push('Daftar Alumni', pDaftarAlumni, { sub: 'Santri & dewan guru alumni' }); }
+async function pDaftarAlumni() {
+  const t = loading(5); let L;
+  try { L = await api('alumni.list'); } catch (e) { if (alive(t)) view(errBox(e.message)); return; }
+  if (!alive(t)) return; S.ui.alumni = L;
+  const nS = L.filter(a => a.asal !== 'Guru').length, nG = L.length - nS;
+  let h = '<div class="banner ksb"><div style="position:relative;z-index:1"><div class="hi">Keluarga Besar</div><div class="nm">Daftar Alumni</div><div class="un">' + L.length + ' alumni • ' + nS + ' santri • ' + nG + ' dewan guru</div></div></div>';
+  h += '<div class="search">' + ic('search') + '<input class="in" placeholder="Cari alumni..." oninput="filterList(this.value)"></div>';
+  const grp = (judul, A) => A.length ? '<div class="sec"><h3>' + judul + ' (' + A.length + ')</h3></div><div class="card"><div class="list" id="fl">' + A.map(a =>
+    '<div class="it" data-q="' + esc((a.nama + ' ' + a.username + ' ' + a.kelas + ' ' + a.tingkat).toLowerCase()) + '" onclick="' + (a.bolehBuka ? 'openProfil(\'' + esc(a.username) + '\')' : 'toast(\'Profil alumni ini bersifat terbatas.\',\'err\')') + '">' + avatar(a, 'sm') +
+    '<div class="grow" style="min-width:0"><div class="t ell">' + esc(a.nama) + (a.v ? VBADGE : '') + '</div><div class="s">' + esc(alumniLabel(a)) + '</div></div>' +
+    (a.publik ? '<span class="pillx">Publik</span>' : (a.bolehBuka ? '' : ic('lock'))) + '</div>').join('') + '</div></div>' : '';
+  h += L.length ? grp('Alumni Santri', L.filter(a => a.asal !== 'Guru')) + grp('Alumni Dewan Guru', L.filter(a => a.asal === 'Guru')) : '<div class="card">' + empty('Belum ada alumni.', 'grad') + '</div>';
+  view(h);
+}
+/* Admin: pengajuan menghubungi alumni */
+function openKontakAlumni() { push('Pengajuan Hubungi Alumni', pKontakAlumni, { sub: 'Persetujuan Admin' }); }
+async function pKontakAlumni() {
+  const t = loading(4); const L = await api('kontakAlumni.list'); if (!alive(t)) return;
+  const st = { Menunggu: 'w', Diterima: 'ok', Ditolak: 'no', Dicabut: 'no' };
+  view(L.length ? '<div class="card"><div class="list">' + L.map(r => '<div class="it" style="cursor:default;flex-wrap:wrap"><div class="grow" style="min-width:0"><div class="t">' + esc(r.pemohonNama) + ' → ' + esc(r.alumniNama) + '</div>' +
+    '<div class="s">' + esc(r.alasan) + '</div><div class="s">' + tgl(r.waktu) + (r.oleh ? ' • diputus ' + esc(r.oleh) : '') + '</div></div><span class="st ' + (st[r.status] || '') + '">' + esc(r.status) + '</span>' +
+    (r.status === 'Menunggu' ? '<div class="row" style="width:100%;margin-top:8px;gap:8px"><button class="btn sm grow" onclick="putusKontak(\'' + r.id + '\',true)">Terima</button><button class="btn sec sm grow" onclick="putusKontak(\'' + r.id + '\',false)">Tolak</button></div>'
+      : r.status === 'Diterima' ? '<div class="row" style="width:100%;margin-top:8px"><button class="btn sec sm grow" onclick="putusKontak(\'' + r.id + '\',false,true)">Cabut Izin</button></div>' : '') + '</div>').join('') + '</div></div>'
+    : '<div class="card">' + empty('Belum ada pengajuan.', 'chat') + '</div>');
+}
+async function putusKontak(id, terima, cabut) { try { await rawApi('kontakAlumni.putuskan', { id: id, terima: terima, cabut: !!cabut }); S.fetchedAt = {}; toast(terima ? 'Pengajuan diterima.' : cabut ? 'Izin dicabut.' : 'Pengajuan ditolak.', 'ok'); refresh(); } catch (e) { toast(e.message, 'err'); } }
+
+/* Halaman-halaman untuk alumni */
+(function () {
+  const AL = fn => function () { if (isAlumni()) return alumniTolak(); return fn.apply(this, arguments); };
+  openDaftarGuru = AL(openDaftarGuru); openHaris = AL(openHaris); openAsrama = AL(openAsrama); openKabilah = AL(openKabilah);
+  openPengumuman = AL(openPengumuman); openCatatanHaris = AL(openCatatanHaris); openKelasSaya = AL(openKelasSaya);
+  const ok = openKelas; openKelas = function (i) { if (isAlumni()) return alumniTolak('Alumni hanya dapat melihat daftar kelas, tidak dapat melihat data santri.'); return ok(i); };
+  const ro = openRoster; openRoster = function () { if (isAlumni()) return alumniTolak(); return ro.apply(this, arguments); };
+
+  const bK = PAGES.kelas;
+  PAGES.kelas = async function () {
+    if (!isAlumni()) return bK();
+    view('<div class="quick q3">' + qa('grad', 'Daftar Kelas', 'openDaftarKelas()') + qa('users', 'Daftar Guru', 'openDaftarGuru()') + qa('shield', 'Daftar Haris', 'openHaris()') +
+      qa('home', 'Daftar Asrama', 'openAsrama()') + qa('flag', 'Daftar Kabilah', 'openKabilah()') + qa('mega', 'Pengumuman', 'openPengumuman()') + '</div>' +
+      '<div class="card"><div class="list"><div class="it" onclick="openDaftarAlumni()"><div class="av sm" style="background:#fef3c7;color:#92400e">' + ic('grad') + '</div><div class="grow"><div class="t">Daftar Alumni</div><div class="s">Santri & dewan guru alumni</div></div>' + ic('right') + '</div></div></div>');
+  };
+  const bA = PAGES.absen;
+  PAGES.absen = async function () { if (!isAlumni()) return bA(); view(noAkses('Absen & Izin tidak tersedia untuk alumni.')); };
+  const bAk = PAGES.akademik;
+  PAGES.akademik = async function () {
+    if (!isAlumni()) return bAk();
+    if ((S.B.user || me()).alumni_asal !== 'Santri') return view(noAkses('Akademik tidak tersedia untuk alumni dewan guru.'));
+    const t = loading(3); let P0;
+    try { P0 = await api('raport.periods', {}); } catch (e) { if (alive(t)) view(errBox(e.message)); return; }
+    if (!alive(t)) return;
+    view('<div class="sec"><h3>Raport Saya</h3></div>' + (P0.length ? '<div class="card"><div class="list">' + P0.map(x => '<div class="it" style="cursor:default"><div class="ic">' + ic('grad') + '</div><div class="grow"><div class="t">Semester ' + esc(x.semester) + ' • ' + esc(x.tahun_ajaran) + '</div><div class="s">' + esc(x.kelas) + '</div></div>' +
+      '<button class="btn sm" onclick="pdf(\'raport.pdf\',' + esc(JSON.stringify({ kelas: x.kelas, tahun_ajaran: x.tahun_ajaran, semester: x.semester })) + ',this)">' + ic('dl') + ' PDF</button></div>').join('') + '</div></div>'
+      : '<div class="card">' + empty('Belum ada data raport.', 'grad') + '</div>') + '<div class="small muted" style="margin:0 4px">Sebagai alumni, menu Akademik hanya menampilkan raport Anda.</div>');
+  };
+  const bB = PAGES.beranda;
+  PAGES.beranda = async function () {
+    if (!isAlumni()) return bB();
+    const t = loading(5); const d = await api('dashboard'); if (!alive(t)) return;
+    const u = me(); S.unread = d.unread; topBar();
+    const a = d.alumni || {};
+    const tanggal = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+    let h = '<div class="banner"><div class="row" style="align-items:flex-start;position:relative;z-index:1">' + avatar(u) +
+      '<div class="grow"><div class="hi">Ahlan wa Sahlan,</div><div class="nm">' + esc(u.nama) + vb(u) + '</div><div class="un">@' + esc(u.username) + '</div></div></div>' +
+      '<div class="tags"><span class="tag gk">' + ic('grad') + ' Alumni</span><span class="tag">' + esc(alumniLabel(a)) + '</span></div><div class="dt">' + ic('cal') + esc(tanggal) + '</div></div>';
+    h += '<div class="quick">' + qa('grad', 'Daftar Alumni', 'openDaftarAlumni()') + qa('chat', 'Room Chat', 'openChat()', d.unread) +
+      qa('repeat', esc(istilah()), "alumniTolak('" + esc(istilah()) + " hanya untuk santri dan dewan guru yang masih aktif di dayah. Sebagai alumni, menu ini tidak dapat diakses.')") + qa('post', 'Postingan', 'openPostingan()', jmlBaru('post')) + '</div>';
+    h += '<div class="sec"><h3>Ringkasan Hari Ini</h3></div><div class="grid2">' + stat('users', 'c1', d.jumlahSantri, 'Jumlah Santri') + stat('grad', 'c2', d.jumlahGuru, 'Jumlah Guru') +
+      stat('check', 'c3', d.hadir, 'Santri Hadir') + stat('door', 'c4', '-', 'Santri Izin/Sakit') + '</div>';
+    if (d.portal) h += '<div class="sec"><h3><span class="live-dot"></span>Live Portal</h3>' + (d.portalMore ? '<button class="link" onclick="openPortal()">Lihat lainnya</button>' : '') + '</div><div class="card portal" id="livePortal">' + portalRows(d.portal) + '</div>';
+    view(h); showInstallBar();
+    if (d.portal) S.polls.pagePortal = setInterval(livePortalTick, 20000);
+  };
+})();
 </script>
 </body>
 </html>
